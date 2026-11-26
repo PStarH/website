@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:site": "node scripts/check-site.mjs",
+    "check:dist": "node scripts/check-dist.mjs",
+    "check:syntax": "node --check src/data/work.js && node --check src/data/articlesAndPapers.js && node --check src/router/router.js && node --check scripts/check-site.mjs && node --check scripts/check-dist.mjs"
   },
   "dependencies": {
     "@iconify/vue": "^5.0.0",
