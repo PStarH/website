@@ -6,8 +6,12 @@
         v-for="item in items"
         :key="item.title"
         class="article-card-mobile"
+        role="link"
+        tabindex="0"
         :style="{ cursor: 'pointer' }"
         @click="open(item)"
+        @keydown.enter="open(item)"
+        @keydown.space.prevent="open(item)"
       >
         <div class="article-header-mobile">
           <div class="article-title-mobile"><b>{{ item.title }}</b></div>
