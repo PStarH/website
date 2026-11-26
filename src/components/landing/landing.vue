@@ -1949,8 +1949,8 @@ const createStarEffect = (event, techName) => {
               </p>
               <div class="hero-proof">
                 <span><strong>573</strong> agent trials audited</span>
-                <span><strong>1,539</strong> runtime tests</span>
-                <span><strong>130</strong> recovery contracts</span>
+                <span><strong>1,539</strong> tests passing</span>
+                <span><strong>130</strong> recovery assertions</span>
               </div>
               <div class="hero-actions">
                 <button class="hero-cta is-primary" @click="router.push('/work')">
