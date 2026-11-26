@@ -1,7 +1,8 @@
 <script setup>
 import { ref, onMounted, onUnmounted, computed, inject, nextTick, watchEffect, defineAsyncComponent } from 'vue'
-import { ChevronRight } from 'lucide-vue-next'
+import { ArrowRight, ChevronRight } from 'lucide-vue-next'
 import { useRouter } from 'vue-router'
+import SelectedWork from './SelectedWork.vue'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
@@ -28,7 +29,7 @@ const lenisOptions = {
   wheelMultiplier: 1.2, // Faster wheel scrolling (was 1.0)
 }
 
-const roles = ref(['Full-stack Developer', 'AI Enthusiast', 'Data Analyst', 'NLP Developer', 'Creative Coder', 'Algorithm Designer', 'Automation Guru'])
+const roles = ref(['Systems Engineer', 'Evaluation Researcher', 'Security Auditor', 'Local-first Builder', 'Algorithm Designer', 'Code Poet'])
 const currentRoleIndex = ref(0)
 const typedText = ref('')
 const showCursor = ref(true)
@@ -44,23 +45,22 @@ const avatarContainer = ref(null)
 const ratingHistory = ref([])
 
 const skills = ref([
-  { name: 'Full-stack Developer', type: 'info' },
-  { name: 'AI Enthusiast', type: 'success' },
-  { name: 'Data Analyst', type: 'warning' },
-  { name: 'Innovator', type: 'primary' }
+  { name: 'Agent systems', type: 'info' },
+  { name: 'Evaluation', type: 'success' },
+  { name: 'Security', type: 'warning' },
+  { name: 'Local-first', type: 'primary' }
 ])
 
 const stats = ref([
   { label: 'Started Coding', value: '2017', icon: '🚀', type: 'static' },
   { label: 'Years of Coding', value: '8+', icon: '💻', type: 'static' },
   { label: 'Public Repos', value: '...', icon: '📦', type: 'github', key: 'repos' },
+  { label: 'Original Repos', value: '...', icon: '🧭', type: 'github', key: 'openSourceProjects' },
   { label: 'Total Stars', value: '...', icon: '⭐', type: 'github', key: 'stars' },
   { label: 'Total Forks', value: '...', icon: '🍴', type: 'github', key: 'forks' },
-  { label: 'Lines of Code', value: '...', icon: '📝', type: 'github', key: 'linesOfCode' },
-  { label: 'Open Source Projects Participated', value: '...', icon: '🌟', type: 'github', key: 'openSourceProjects' },
-  { label: 'Participated Projects Stars', value: '...', icon: '✨', type: 'static', key: 'participatedProjectsStars' },
-  { label: 'Contributions Made', value: '...', icon: '📈', type: 'github', key: 'contributions' },
-  { label: 'Languages Used', value: '...', icon: '🛠️', type: 'github', key: 'languages' },
+  { label: 'Followers', value: '...', icon: '👥', type: 'github', key: 'followers' },
+  { label: 'Recent Public Events', value: '...', icon: '📈', type: 'github', key: 'contributions' },
+  { label: 'Primary Languages', value: '...', icon: '🛠️', type: 'github', key: 'languages' },
   { label: 'CF Problems Solved', value: '...', icon: '🔥', type: 'codeforces', key: 'solvedProblems' },
   { label: 'CF Max Rating', value: '...', icon: '⚡', type: 'codeforces', key: 'maxRating' },
   { label: 'CF Current Rating', value: '...', icon: '🎯', type: 'codeforces', key: 'currentRating' }
@@ -171,6 +171,7 @@ const snapToNearestSection = () => {
     const contentSections = Array.from(document.querySelectorAll('.content-sections > *'))
     sections = [
       document.querySelector('.hero-section'),
+      document.querySelector('.selected-work-section'),
       document.querySelector('.pyramid-section'),
       ...contentSections
     ].filter(Boolean)
@@ -603,52 +604,25 @@ async function fetchGitHubStats(forceRefresh = false) {
       console.warn('Could not fetch contributions data:', error)
     }
 
-    // Get language data and lines of code statistics
-    const languagesSet = new Set()
-    let totalLinesOfCode = 0
-    
-    // Filter open source projects (exclude forked repositories, only count original projects)
+    // Use only fields that the API actually returns. No LOC estimate and no
+    // hand-counted third-party star totals.
     const originalRepos = reposData.filter(repo => !repo.fork)
     const openSourceProjects = originalRepos.length
-    
-    // Total stars from participated open source projects (manually counted data)
-    const participatedProjectsStars = 110900 // 110.9K stars
-    
-    for (const repo of reposData) {
-      if (repo.language) {
-        languagesSet.add(repo.language)
-      }
-      // To get more detailed language information, we can fetch language statistics for each repository
-      try {
-        const repoLangsResponse = await fetch(`https://api.github.com/repos/${githubUsername}/${repo.name}/languages`)
-        if (repoLangsResponse.ok) {
-          const repoLangs = await repoLangsResponse.json()
-          Object.keys(repoLangs).forEach(lang => languagesSet.add(lang))
-          // Accumulate lines of code (GitHub API returns bytes, we need to estimate lines)
-          totalLinesOfCode += Object.values(repoLangs).reduce((sum, bytes) => sum + bytes, 0)
-        }
-      } catch (error) {
-        // Ignore language fetching errors for individual repositories
-      }
-    }
+    const languagesSet = new Set(reposData.map(repo => repo.language).filter(Boolean))
 
-    // Convert bytes to approximate lines of code (average ~30 bytes per line)
-    const estimatedLinesOfCode = Math.round(totalLinesOfCode / 30)
-
-    // Calculate statistics
     const publicRepos = userData.public_repos
+    const followers = userData.followers
     const totalStars = reposData.reduce((sum, repo) => sum + repo.stargazers_count, 0)
     const totalForks = reposData.reduce((sum, repo) => sum + repo.forks_count, 0)
-    const totalContributions = contributions > 0 ? contributions * 10 : 100 // Estimate total contributions (multiply by 10 as approximation)
+    const totalContributions = contributions
     const totalLanguages = languagesSet.size
 
     const statsData = { 
       publicRepos, 
+      followers,
       totalStars, 
       totalForks, 
-      estimatedLinesOfCode,
       openSourceProjects,
-      participatedProjectsStars,
       totalContributions, 
       totalLanguages 
     }
@@ -658,7 +632,7 @@ async function fetchGitHubStats(forceRefresh = false) {
     const cacheData = {
       data: statsData,
       timestamp: currentTimestamp,
-      version: '1.0' // Version for cache invalidation if needed
+      version: '2.0' // Bumped after removing estimated LOC and participated-star totals
     }
     localStorage.setItem(cacheKey, JSON.stringify(cacheData))
     
@@ -672,14 +646,13 @@ async function fetchGitHubStats(forceRefresh = false) {
     console.error('Error fetching GitHub stats:', error)
     // Use fallback data if API call fails
     const fallbackData = { 
-      publicRepos: 29, 
-      totalStars: 160, 
-      totalForks: 9, 
-      estimatedLinesOfCode: 16790000,
-      openSourceProjects: 24,
-      participatedProjectsStars: 110900,
-      totalContributions: 120, 
-      totalLanguages: 22
+      publicRepos: 52,
+      followers: 2,
+      totalStars: 202,
+      totalForks: 12,
+      openSourceProjects: 35,
+      totalContributions: 83,
+      totalLanguages: 7
     }
     updateStatsWithData(fallbackData, true)
     
@@ -832,31 +805,28 @@ async function fetchCodeforcesStats(forceRefresh = false) {
 
 // Update statistics data
 function updateStatsWithData(data, isFallback = false) {
-  const { publicRepos, totalStars, totalForks, estimatedLinesOfCode, openSourceProjects, participatedProjectsStars, totalContributions, totalLanguages } = data
+  const { publicRepos, followers, totalStars, totalForks, openSourceProjects, totalContributions, totalLanguages } = data
   
   stats.value = stats.value.map(stat => {
     if (stat.type === 'github') {
       switch (stat.key) {
         case 'repos':
           return { ...stat, value: publicRepos.toString() }
+        case 'followers':
+          return { ...stat, value: followers.toString() }
         case 'stars':
           return { ...stat, value: totalStars.toString() }
         case 'forks':
           return { ...stat, value: totalForks.toString() }
-        case 'linesOfCode':
-          return { ...stat, value: `${Math.round(estimatedLinesOfCode/1000)}K` }
         case 'openSourceProjects':
           return { ...stat, value: openSourceProjects.toString() }
         case 'contributions':
-          return { ...stat, value: `${totalContributions}+` }
+          return { ...stat, value: totalContributions.toString() }
         case 'languages':
           return { ...stat, value: totalLanguages.toString() }
         default:
           return stat
       }
-    } else if (stat.type === 'static' && stat.key === 'participatedProjectsStars') {
-      // Handle static "Participated Projects Stars"
-      return { ...stat, value: `${Math.round(participatedProjectsStars/1000)}K` }
     }
     return stat
   })
@@ -1972,11 +1942,25 @@ const createStarEffect = (event, techName) => {
                 <span class="typed-role">{{ typedText }}<span class="cursor"
                     :class="{ 'cursor-visible': showCursor }"></span></span>
               </div>
-              <p class="description" style="font-weight: bold;">
-                Building the future through code at SCIE. As a CS innovator
-                passionate about AI research, I transform complex challenges into breakthrough solutions. My
-                mission is creating technology that changes the world, one algorithm at a time.
+              <p class="description">
+                I build and audit local-first AI agent systems. My work sits at the boundary between
+                agent runtimes, external side effects, and evaluation: make the boundary explicit,
+                attach evidence, and report what failed.
               </p>
+              <div class="hero-proof">
+                <span><strong>573</strong> agent trials audited</span>
+                <span><strong>1,539</strong> runtime tests</span>
+                <span><strong>130</strong> recovery contracts</span>
+              </div>
+              <div class="hero-actions">
+                <button class="hero-cta is-primary" @click="router.push('/work')">
+                  Selected work
+                  <ArrowRight :size="16" />
+                </button>
+                <button class="hero-cta" @click="router.push('/work/pi-rsi-harness')">
+                  Read the harness audit
+                </button>
+              </div>
               <div class="skills-container">
                 <n-tag v-for="(skill, index) in skills" :key="skill.name" :type="skill.type" class="skill-tag"
                   :data-index="index">
@@ -1992,6 +1976,8 @@ const createStarEffect = (event, techName) => {
         
       </div>
     </section>
+
+    <SelectedWork />
 
     <!-- Statistics Pyramid Section -->
     <section class="pyramid-section" id="statisticsSection">
@@ -2537,8 +2523,64 @@ const createStarEffect = (event, techName) => {
   font-size: 18px;
   font-style: bold;
   line-height: 1.6;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
   color: v-bind("isDarkMode ? '#E0E0E0' : '#333333'");
+}
+
+.hero-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0 0 18px;
+  color: v-bind("isDarkMode ? '#9E9E9E' : '#666666'");
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+
+.hero-proof strong {
+  color: #008CFF;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid v-bind("isDarkMode ? 'rgba(255, 255, 255, 0.22)' : 'rgba(0, 0, 0, 0.18)'");
+  border-radius: 999px;
+  background: transparent;
+  color: v-bind("isDarkMode ? '#F0F0F0' : '#1A1A1A'");
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.hero-cta:hover {
+  border-color: #008CFF;
+  color: #008CFF;
+}
+
+.hero-cta.is-primary {
+  border-color: #008CFF;
+  background: #008CFF;
+  color: #ffffff;
+}
+
+.hero-cta.is-primary:hover {
+  background: #0070d6;
+  color: #ffffff;
 }
 
 /* Status indicator styles */
@@ -3415,6 +3457,16 @@ const createStarEffect = (event, techName) => {
 
   .description {
     font-size: 16px;
+  }
+
+  .hero-proof {
+    gap: 4px 12px;
+    font-size: 10px;
+  }
+
+  .hero-cta {
+    padding: 8px 12px;
+    font-size: 12px;
   }
 
   .skills-container {

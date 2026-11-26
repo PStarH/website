@@ -1,21 +1,23 @@
 <script setup>
 import { ref, onMounted, computed, inject } from 'vue'
-import { ChevronRight } from 'lucide-vue-next'
+import { ArrowRight, ChevronRight } from 'lucide-vue-next'
 import { useRouter } from 'vue-router'
+import SelectedWork from './SelectedWork.vue'
 import mArticleResearch from './mArticleResearch.vue'
 import mAwards from './mAwards.vue'
 
 const router = useRouter()
-const roles = ref(['Full-stack Developer', 'AI Enthusiast', 'Data Analyst'])
+const roles = ref(['Systems Engineer', 'Evaluation Researcher', 'Security Auditor', 'Local-first Builder'])
 const currentRoleIndex = ref(0)
 const typedText = ref('')
 const showCursor = ref(true)
 const isDarkMode = inject('isDarkMode', ref(true))
 
 const skills = [
-  { name: 'Full-stack Development', type: 'success', icon: 'code' },
-  { name: 'Artificial Intelligence', type: 'info', icon: 'brain' },
-  { name: 'Data Analysis', type: 'warning', icon: 'bar-chart' },
+  { name: 'Agent systems', type: 'info', icon: 'code' },
+  { name: 'Evaluation', type: 'success', icon: 'brain' },
+  { name: 'Security', type: 'warning', icon: 'bar-chart' },
+  { name: 'Local-first', type: 'primary', icon: 'code' },
 ]
 
 onMounted(() => {
@@ -65,8 +67,8 @@ const gradientStyle = computed(() => ({
 
 <template>
   <div class="homepage">
-    <n-grid :cols="24" :x-gap="24">
-      <n-gi :span="16">
+    <n-grid :cols="1">
+      <n-gi>
         <div class="intro">
           <h1 class="name" :style="gradientStyle">Hello, I'm Xinghan Pan!</h1>
           <n-flex :justify="'center'">
@@ -79,11 +81,24 @@ const gradientStyle = computed(() => ({
                 :class="{ 'cursor-visible': showCursor }">|</span></span>
           </div>
           <p class="description">
-            Currently studying at Shenzhen College of International Education, I'm a passionate computer science student
-            dedicated to learning algorithms and exploring the frontiers of artificial intelligence. My drive to
-            innovate
-            in these fields makes me eager to contribute to and thrive in small but impactful projects.
+            I build and audit local-first AI agent systems. My work sits at the boundary between
+            agent runtimes, external side effects, and evaluation: make the boundary explicit,
+            attach evidence, and report what failed.
           </p>
+          <div class="hero-proof">
+            <span><strong>573</strong> agent trials audited</span>
+            <span><strong>1,539</strong> runtime tests</span>
+            <span><strong>130</strong> recovery contracts</span>
+          </div>
+          <div class="hero-actions">
+            <button class="hero-cta is-primary" @click="router.push('/work')">
+              Selected work
+              <ArrowRight :size="16" />
+            </button>
+            <button class="hero-cta" @click="router.push('/work/pi-rsi-harness')">
+              Read the harness audit
+            </button>
+          </div>
           <div class="skills">
             <n-tag v-for="skill in skills" :key="skill.name" :type="skill.type" class="skill-tag">
               <template #icon>
@@ -95,6 +110,7 @@ const gradientStyle = computed(() => ({
         </div>
       </n-gi>
     </n-grid>
+    <SelectedWork />
     <n-divider />
     <div class="projects-section">
       <h2 :style="gradientStyle">Projects I've Worked On</h2>
@@ -128,9 +144,9 @@ const gradientStyle = computed(() => ({
   max-width: 1080px;
   margin: 24px 0;
   flex: 1;
-  padding: 24 px 0;
   margin: 0 auto;
   width: 100%;
+  box-sizing: border-box;
 }
 
 .intro {
@@ -185,8 +201,64 @@ const gradientStyle = computed(() => ({
 .description {
   font-size: 18px;
   line-height: 1.6;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
   color: v-bind("isDarkMode ? '#E0E0E0' : '#333333'");
+}
+
+.hero-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0 0 18px;
+  color: v-bind("isDarkMode ? '#9E9E9E' : '#666666'");
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+
+.hero-proof strong {
+  color: #008CFF;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid v-bind("isDarkMode ? 'rgba(255, 255, 255, 0.22)' : 'rgba(0, 0, 0, 0.18)'");
+  border-radius: 999px;
+  background: transparent;
+  color: v-bind("isDarkMode ? '#F0F0F0' : '#1A1A1A'");
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.hero-cta:hover {
+  border-color: #008CFF;
+  color: #008CFF;
+}
+
+.hero-cta.is-primary {
+  border-color: #008CFF;
+  background: #008CFF;
+  color: #ffffff;
+}
+
+.hero-cta.is-primary:hover {
+  background: #0070d6;
+  color: #ffffff;
 }
 
 .skills {
@@ -243,6 +315,16 @@ const gradientStyle = computed(() => ({
 
   .description {
     font-size: 16px;
+  }
+
+  .hero-proof {
+    gap: 4px 12px;
+    font-size: 10px;
+  }
+
+  .hero-cta {
+    padding: 8px 12px;
+    font-size: 12px;
   }
 
   .skills {

@@ -38,6 +38,14 @@ export const articlesAndPapers = [
 
   // Articles (appear after papers)
   {
+    title: "Coding-Agent Harness Evidence: what 573 trials actually measured",
+    type: "article",
+    description:
+      "A local measurement audit of result contracts, cost concentration, intervention interference, and the claims that remain unrun. Full case study with figures.",
+    url: "/work/pi-rsi-harness",
+    external: false,
+  },
+  {
     title: "Prediction for AI in 2025: The Dawn of an new AI era?",
     type: "article",
     description:
