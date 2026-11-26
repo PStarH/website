@@ -1,8 +1,17 @@
 <script setup>
-import { inject, ref } from 'vue'
+import { inject, ref, onMounted, onUnmounted } from 'vue'
 import { flagshipWork, methodNotes, readingContract } from '@/data/work.js'
 
 const isDarkMode = inject('isDarkMode', ref(true))
+const previousTitle = document.title
+
+onMounted(() => {
+  document.title = 'Selected Work — Xinghan Pan'
+})
+
+onUnmounted(() => {
+  document.title = previousTitle
+})
 </script>
 
 <template>
