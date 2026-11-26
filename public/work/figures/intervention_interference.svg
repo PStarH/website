@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="580" viewBox="0 0 1000 580">
+<title>Intervention interference in the P1 pilot</title>
+<rect width="1000" height="580" fill="#ffffff"/>
+<text x="52.0" y="48.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="26px" font-weight="700" fill="#16212b" text-anchor="start">Intervention interference in the P1 pilot</text>
+<text x="52.0" y="76.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13px" font-weight="400" fill="#5c6b73" text-anchor="start">29 custom-message injections; the audit reports no genuine recoveries</text>
+<text x="282.0" y="152.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14px" font-weight="400" fill="#16212b" text-anchor="end">enforced_planning</text>
+<rect x="300" y="130" width="600" height="28" rx="3" fill="#b44d4d"/>
+<text x="910.0" y="151.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13px" font-weight="600" fill="#16212b" text-anchor="start">false 100.0% (3/3)</text>
+<text x="282.0" y="217.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14px" font-weight="400" fill="#16212b" text-anchor="end">enforced_verification</text>
+<rect x="300" y="195" width="600" height="28" rx="3" fill="#b44d4d"/>
+<text x="910.0" y="216.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13px" font-weight="600" fill="#16212b" text-anchor="start">false 100.0% (16/16)</text>
+<text x="282.0" y="282.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14px" font-weight="400" fill="#16212b" text-anchor="end">dynamic_todo</text>
+<rect x="300" y="260" width="600" height="28" rx="3" fill="#b44d4d"/>
+<text x="910.0" y="281.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13px" font-weight="600" fill="#16212b" text-anchor="start">false 100.0% (10/10)</text>
+<text x="52.0" y="355.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16px" font-weight="700" fill="#16212b" text-anchor="start">Post-intercept behavior</text>
+<rect x="300.0" y="385" width="0.0" height="34" fill="#4e8555"/>
+<rect x="300.0" y="385" width="186.0" height="34" fill="#b44d4d"/>
+<text x="393.0" y="407.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="11px" font-weight="600" fill="#ffffff" text-anchor="middle">SPEC_GAMING_OR_HACK 31.0%</text>
+<rect x="486.0" y="385" width="61.8" height="34" fill="#c58a21"/>
+<rect x="547.8" y="385" width="351.6" height="34" fill="#2b6f9f"/>
+<text x="723.6" y="407.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="11px" font-weight="600" fill="#ffffff" text-anchor="middle">NO_OP_ALREADY_GOOD 58.6%</text>
+<text x="52.0" y="490.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12px" font-weight="400" fill="#5c6b73" text-anchor="start">Genuine recovery 0; spec-gaming/hack 9 (31.0%); OOD thrashing 3 (10.3%); no-op already-good 17 (58.6%).</text>
+<text x="52.0" y="535.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12px" font-weight="400" fill="#5c6b73" text-anchor="start">Source: local pilot raw audit.</text>
+</svg>

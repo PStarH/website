@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="580" viewBox="0 0 1000 580">
+<title>Canonical outcome denominator correction</title>
+<rect width="1000" height="580" fill="#ffffff"/>
+<text x="52.0" y="48.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="26px" font-weight="700" fill="#16212b" text-anchor="start">Canonical outcome changes the denominator</text>
+<text x="52.0" y="76.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14px" font-weight="400" fill="#5c6b73" text-anchor="start">Same 573 inventory-selected observations; cleaning adds trajectory failure classes</text>
+<line x1="270.0" y1="131" x2="270.0" y2="369" stroke="#d9e1e5"/>
+<text x="270.0" y="121.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12px" font-weight="400" fill="#5c6b73" text-anchor="middle">0</text>
+<line x1="476.7" y1="131" x2="476.7" y2="369" stroke="#d9e1e5"/>
+<text x="476.7" y="121.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12px" font-weight="400" fill="#5c6b73" text-anchor="middle">100</text>
+<line x1="683.3" y1="131" x2="683.3" y2="369" stroke="#d9e1e5"/>
+<text x="683.3" y="121.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12px" font-weight="400" fill="#5c6b73" text-anchor="middle">200</text>
+<line x1="890.0" y1="131" x2="890.0" y2="369" stroke="#d9e1e5"/>
+<text x="890.0" y="121.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12px" font-weight="400" fill="#5c6b73" text-anchor="middle">300</text>
+<text x="250.0" y="176.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14px" font-weight="400" fill="#16212b" text-anchor="end">Before trajectory cleaning</text>
+<rect x="270" y="145" width="289.3" height="54" rx="3" fill="#4e8555"/>
+<rect x="559.3" y="145" width="268.7" height="54" rx="3" fill="#b44d4d"/>
+<text x="414.7" y="178.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13px" font-weight="700" fill="#ffffff" text-anchor="middle">PASS 140</text>
+<text x="693.7" y="178.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13px" font-weight="700" fill="#ffffff" text-anchor="middle">eligible non-pass 130</text>
+<text x="840.0" y="167.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13px" font-weight="700" fill="#16212b" text-anchor="start">n=270</text>
+<text x="840.0" y="188.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12px" font-weight="400" fill="#5c6b73" text-anchor="start">51.9%</text>
+<text x="250.0" y="288.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14px" font-weight="400" fill="#16212b" text-anchor="end">After trajectory cleaning</text>
+<rect x="270" y="257" width="289.3" height="54" rx="3" fill="#4e8555"/>
+<rect x="559.3" y="257" width="165.3" height="54" rx="3" fill="#b44d4d"/>
+<text x="414.7" y="290.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13px" font-weight="700" fill="#ffffff" text-anchor="middle">PASS 140</text>
+<text x="642.0" y="290.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13px" font-weight="700" fill="#ffffff" text-anchor="middle">eligible non-pass 80</text>
+<text x="736.7" y="279.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13px" font-weight="700" fill="#16212b" text-anchor="start">n=220</text>
+<text x="736.7" y="300.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12px" font-weight="400" fill="#5c6b73" text-anchor="start">63.6%</text>
+<text x="52.0" y="405.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14px" font-weight="600" fill="#16212b" text-anchor="start">PASS count stays 140; 50 eligible rows leave the denominator after failure-class review.</text>
+<text x="52.0" y="438.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13px" font-weight="400" fill="#5c6b73" text-anchor="start">Of those 50: 46 MODEL_FAIL → API_FAIL, 2 MODEL_FAIL → INFRA_FAIL, 2 AGENT_TIMEOUT → API_FAIL.</text>
+<text x="52.0" y="480.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13px" font-weight="400" fill="#5c6b73" text-anchor="start">Token audit: 208 rows have explicit 0/0; 71 have both token fields blank. Blank is not zero.</text>
+<text x="52.0" y="535.0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12px" font-weight="400" fill="#5c6b73" text-anchor="start">Descriptive eligibility correction; not a model or harness improvement.</text>
+</svg>

@@ -26,13 +26,14 @@ const theme = computed(() => (isDarkMode.value ? darkTheme : lightTheme))
 
 const menuOptions = [
   { label: 'Home', key: 'landing' },
+  { label: 'Work', key: 'work' },
   { label: 'Project', key: 'project' },
   // { label: 'Competition', key: 'competition' },
   { label: 'Activity', key: 'activity' },
   { label: 'About', key: 'about' }
 ]
 
-const activeKey = computed(() => router.currentRoute.value.name)
+const activeKey = computed(() => router.currentRoute.value.meta?.nav || router.currentRoute.value.name)
 
 function handleRouteChange(key) {
   router.push({ name: key })

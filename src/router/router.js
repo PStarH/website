@@ -13,6 +13,18 @@ const routes = [
                 component: () => store.state.display.isMobile ? import('../components/landing/mLanding.vue') : import('../components/landing/landing.vue')
             },
             {
+                path: "work",
+                name: "work",
+                component: () => import('../components/work/WorkIndex.vue')
+            },
+            {
+                path: "work/:slug",
+                name: "work-detail",
+                component: () => import('../components/work/WorkDetail.vue'),
+                props: true,
+                meta: { nav: 'work' }
+            },
+            {
                 path: "project",
                 name: "project",
                 component: () => store.state.display.isMobile ? import('../components/project/landing/mLanding.vue') : import('../components/project/landing/landing.vue')
