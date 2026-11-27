@@ -162,9 +162,10 @@ onUnmounted(() => {
               <span class="contrib-role">Contributor</span>
             </div>
             <p>
-              Three commits merged upstream: an AVX-512 test guard, split-tag tool-call delivery,
-              and trunk quant profiles. Three more sit on review branches: DSML tool-call parsing,
-              a HARP-cache close guard, and a preflight fix. The public repository is at v3.2.0.
+              Thirteen PRs merged upstream, including an AVX-512 test guard, split-tag tool-call
+              delivery, trunk quant profiles, native FNV-1a hashing, and HARP-cache close and
+              preflight guards. The DSML tool-call parser remains an unmerged review branch.
+              The public repository is at v3.2.0.
             </p>
             <div class="contrib-foot">
               <span>CPU inference engine</span>
