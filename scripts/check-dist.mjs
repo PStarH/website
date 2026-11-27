@@ -64,11 +64,11 @@ for (const item of required) {
 const figureFiles = existsSync(join(dist, 'work/figures'))
   ? readdirSync(join(dist, 'work/figures')).filter((name) => name.endsWith('.svg'))
   : []
-if (figureFiles.length < 5) failures.push(`expected 5 figure SVGs, found ${figureFiles.length}`)
+if (figureFiles.length < 5) failures.push(`expected at least 5 figure SVGs, found ${figureFiles.length}`)
 
 const jsFiles = files.filter((file) => file.endsWith('.js'))
 const bundle = jsFiles.map((file) => readFileSync(file, 'utf8')).join('\n')
-const slugs = ['praetor', 'unprompted', 'pi-rsi-harness', 'proofline', 'qbank-gate']
+const slugs = ['praetor', 'unprompted', 'pi-rsi-harness', 'proofline', 'qbank-gate', 'harness-atlas']
 for (const slug of slugs) {
   if (!bundle.includes(slug)) failures.push(`case study slug "${slug}" missing from built JS`)
 }

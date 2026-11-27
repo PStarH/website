@@ -62,6 +62,11 @@ export const flagshipWork = [
         href: "https://pstarh.github.io/praetor-docs/",
         external: true,
       },
+      {
+        label: "Compensations package",
+        href: "https://github.com/PStarH/commander-compensations",
+        external: true,
+      },
     ],
     thesis:
       "An agent retry is not a recovery protocol. When a write leaves the process, the useful state is not success or failure; it is unknown.",
@@ -737,7 +742,173 @@ export const methodNotes = [
   },
 ];
 
-export const allWork = [...flagshipWork, ...methodNotes];
+export const researchNotes = [
+  {
+    slug: "harness-atlas",
+    order: "06",
+    axis: "Research",
+    category: "Agent evaluation",
+    title: "The Unchosen Harness",
+    subtitle: "A measurement autopsy of agent-harness factors.",
+    summary:
+      "217 recorded attempts, 158 valid. A pre-registered plan, an exploratory execution, and two defaults that the benchmark scored as ordinary task failures.",
+    status: "Local analysis · confirmatory replication unrun",
+    period: "2026",
+    stack: ["Python", "Terminal-Bench 2.1", "Pi 1.5.2", "Harbor"],
+    metrics: [
+      {
+        value: "217",
+        label: "recorded attempts",
+        note: "158 valid; 59 invalid across five stages",
+      },
+      {
+        value: "0",
+        label: "positive matched effects",
+        note: "11 estimable factors; 6 zero, 5 negative",
+      },
+      {
+        value: "93.2×",
+        label: "token-cost spread",
+        note: "same task, valid single-factor arms",
+      },
+    ],
+    links: [
+      {
+        label: "pi-rsi corpus",
+        href: "/work/pi-rsi-harness",
+        external: false,
+      },
+    ],
+    thesis:
+      "A benchmark score is produced by a harness. If the harness defaults are unlogged, the score may measure the default, not the model.",
+    sections: [
+      {
+        type: "lead",
+        text: "This is a local analysis of the pi-rsi corpus, not a leaderboard submission. The frozen snapshot contains 217 recorded attempts, 158 valid and 59 invalid. The pre-registration postdates the ceilinged pilot and the 16-task screen; the confirmatory Stage B replication has zero attempts. Every number below is descriptive.",
+      },
+      {
+        type: "heading",
+        text: "What was measured",
+      },
+      {
+        type: "table",
+        caption: "Five exploratory stages and one unrun confirmatory stage.",
+        columns: ["Stage", "Design", "Attempts", "Valid", "What it can answer"],
+        rows: [
+          ["Stage 1", "13 genomes × 2 tasks, one trial per cell", "29", "20", "Matched ON−G0 effects on a ceilinged pilot"],
+          ["Stage 2", "10 pairs × 2 tasks", "29", "15", "Pair interactions on the same pilot"],
+          ["Stage 3", "Hard-task probe, two cells", "2", "0", "Whether the pilot can escape its ceiling"],
+          ["Stage A", "G0 screen over 16 tasks", "74 frozen (76 live)", "41", "Discriminating-task yield and route strata"],
+          ["Phase 1a", "14 arms × 6 tasks, one campaign", "83", "82", "Exploratory component screen"],
+          ["Stage B", "Pre-registered 14-arm replication, K=3", "0", "0", "Not run"],
+          ["Total", "Not pooled into one pass rate", "217", "158", "A map, not a meta-analysis"],
+        ],
+      },
+      {
+        type: "heading",
+        text: "The pilot hit a ceiling",
+      },
+      {
+        type: "paragraph",
+        text: "Both G0 cells passed 2/2, so the two-task pilot had no room to show an improvement. Of 11 estimable factors, 6 matched ON−G0 effects are exactly zero and 5 are negative. The mean matched effect is −0.318, the range is −1.00 to 0.00, and the smallest exact two-sided sign-test p is 0.50. The pilot can detect losses; it cannot establish that any factor helps.",
+      },
+      {
+        type: "figure",
+        src: "/work/figures/harness_factor_forest.svg",
+        alt: "Forest plot of matched ON minus G0 effects for 11 harness factors. Six effects are zero and five are negative; TG1 has no estimate because both trials were malformed.",
+        caption:
+          "Figure 1. Matched single-factor effects are all zero or negative. The pooled ON−OFF reference is row-weighted over heterogeneous OFF arms, not a causal estimate. TG1 has no estimate because both trials produced malformed tool calls.",
+      },
+      {
+        type: "paragraph",
+        text: "The same ceiling shapes Stage 2. All ten pair arms passed every valid cell, so every estimable pair−G0 effect is 0.0 and every estimable interaction is 0.0. That zero is a bound produced by the ceiling, not evidence that interactions are absent. Five of the ten adaptive-rejection-sampler arms are missing under the frozen classification, so half the intended two-task pair comparisons do not exist.",
+      },
+      {
+        type: "heading",
+        text: "The task screen fell short of its gate",
+      },
+      {
+        type: "paragraph",
+        text: "Stage A screened 16 tasks. The frozen snapshot has 3 qualifiers: extract-elf 1/3, polyglot-rust-c 1/3, and write-compressor 2/3. Five tasks were ceiling, five were too hard, two had insufficient valid trials, and one had no valid trial. In the frozen snapshot, only 2 of the intended 5 categories are represented; 12 of 15 task rates are exactly 0 or 1. The live ledger records 4/10 after later reruns; the frozen snapshot stays at 3/10 because it predates the two valid fails that move configure-git-webserver to 1/3. Stage B does not start.",
+      },
+      {
+        type: "figure",
+        src: "/work/figures/harness_stage_a_rates.svg",
+        alt: "Stage A G0 pass rates by task and route layer, with Wilson confidence intervals and a 0.30 to 0.70 qualifier band. Most tasks sit at 0 or 1.",
+        caption:
+          "Figure 2. Stage A G0 pass rates by task and campaign route. Each row is one task-route cell; route groups are sequential campaigns, not randomized arms. The frozen snapshot qualified 3 tasks against a 10-task target; the live ledger records 4. Stage B has not run.",
+      },
+      {
+        type: "heading",
+        text: "Route variance is visible, not identifiable",
+      },
+      {
+        type: "paragraph",
+        text: "Raw G0 pass rates differ by route layer: Moxuna strict 11/21 (0.524), Molicat 4/7 (0.571), Moxuna weighted 4/12 (0.333), Mazal 1/1 (1.000), and Hiyo-CDN 0 valid trials from 12 attempts. The raw spread is 0.667. But 14 of 15 tasks with valid data appear under only one route layer. The one same-task cross-layer contrast is path-tracing: 0/1 on Molicat versus 0/2 on Moxuna weighted, difference 0.000, Newcombe 95% CI [−0.658, +0.793], Fisher p = 1.00. The data cannot support a claim that route variance is larger than factor effects, or the reverse.",
+      },
+      {
+        type: "heading",
+        text: "Cost does not track pass",
+      },
+      {
+        type: "paragraph",
+        text: "On adaptive-rejection-sampler, valid single-factor arms span 34,102 to 3,179,468 total tokens, a 93.2× spread at a fixed task. The cheapest arms fail (SK2 34,102; SK1 35,197). The most expensive arm passes (SA1 3,179,468). The G0 baseline is 1,612,310. Across the five pairs valid on both tasks, total tokens span 1.53M to 5.78M (3.77×) and all five pairs pass 2/2. One trial per arm; the pattern is descriptive, not a ranking of efficiency.",
+      },
+      {
+        type: "figure",
+        src: "/work/figures/harness_token_cost.svg",
+        alt: "Two-panel chart: single-factor token cost on adaptive-rejection-sampler spans 93 times, and the five complete pair arms span 3.77 times while all pass.",
+        caption:
+          "Figure 3. Token cost spans 93.2× at a fixed task. Cheap arms can be cheap because they surrender early. The pair panel includes only the five pairs valid on both tasks; all five pass 2/2.",
+      },
+      {
+        type: "heading",
+        text: "Two defaults nobody chose",
+      },
+      {
+        type: "paragraph",
+        text: "The largest long-horizon failures were associated with defaults outside the arm definitions. Pi 1.5.2 sets a 16,384-token output cap for a model that does not declare one; Harbor does not override it. Five cells in Stage 1 and Stage 2 stopped at exactly 16,384 output tokens. The frozen analysis calls them invalid infrastructure rows; the pre-registration calls a stop at the arm's own configured cap a valid failure. The two codings are both reported and they change four pair effects from 0.00 to −0.50.",
+      },
+      {
+        type: "paragraph",
+        text: "A second, weaker signal is a gateway request-body ceiling. In one 30-minute gateway log, all 31 successful Pi requests were at or below 4.72 MB, while six failing requests were around 5.13–5.14 MB. That is an observational byte separation across different requests, not a dose-response measurement. The log is not shipped, so the page treats it as a hypothesis rather than a measured limit.",
+      },
+      {
+        type: "heading",
+        text: "What is not claimed",
+      },
+      {
+        type: "table",
+        caption: "The negative result is part of the result.",
+        columns: ["Claim", "Status"],
+        rows: [
+          ["A harness factor improved pass probability", "Not supported; no positive matched effect on the ceilinged pilot"],
+          ["Routing-layer variance exceeds factor variance", "Not identifiable; route is nested within task for 14/15 tasks"],
+          ["Stage B replication ran", "False; the pre-registered K=3 replication has zero attempts"],
+          ["Token cost identifies efficient arms", "False; cheap arms can be cheap because they surrender"],
+          ["The 16,384 output cap is a model failure", "Classification-dependent; frozen invalid versus pre-registered valid fail"],
+          ["The ~5 MB request-body ceiling is a measured limit", "Observational hypothesis; the gateway log is not shipped"],
+          ["HarnessAtlas is a public artifact package", "False; local analysis only; no public repository or dataset link"],
+        ],
+      },
+      {
+        type: "callout",
+        title: "Boundary",
+        text: "Frozen read-only snapshot of the pi-rsi corpus; 217 attempts, 158 valid. The pre-registration postdates the ceilinged pilot and the 16-task screen. Phase 1a ran one campaign, not the required three. Stage B has zero attempts. The analysis makes no network or provider call. No public repository or dataset link exists yet; this page is the published narrative, not an artifact release.",
+      },
+      {
+        type: "heading",
+        text: "Why publish an autopsy",
+      },
+      {
+        type: "paragraph",
+        text: "The useful output is not a leaderboard position. It is a measurement protocol: report invalid trials and denominators; log per-trial provider and output caps; report request bytes and cache tokens; report cost per pass, not tokens alone; pre-register and replicate; and state which comparisons are not identifiable. A harness audit that cannot show its own failure modes is just another score.",
+      },
+    ],
+  },
+];
+
+export const allWork = [...flagshipWork, ...methodNotes, ...researchNotes];
 
 export function getWorkBySlug(slug) {
   return allWork.find((item) => item.slug === slug) || null;

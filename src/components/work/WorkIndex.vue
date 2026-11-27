@@ -1,6 +1,6 @@
 <script setup>
 import { inject, ref, onMounted, onUnmounted } from 'vue'
-import { flagshipWork, methodNotes, readingContract } from '@/data/work.js'
+import { flagshipWork, methodNotes, readingContract, researchNotes } from '@/data/work.js'
 
 const isDarkMode = inject('isDarkMode', ref(true))
 const previousTitle = document.title
@@ -29,6 +29,7 @@ onUnmounted(() => {
         <div class="index-meta">
           <span>Four flagship cases</span>
           <span>One method note</span>
+          <span>One research note</span>
           <span>Every number traceable to a retained artifact</span>
         </div>
       </header>
@@ -106,6 +107,92 @@ onUnmounted(() => {
             <span class="read-more">Read case <span aria-hidden="true">→</span></span>
           </div>
         </router-link>
+      </section>
+
+      <section class="research-section" aria-labelledby="research-title">
+        <div class="section-heading">
+          <div class="section-kicker" id="research-title">Research note</div>
+          <p>A measurement autopsy of the harness that produced the score.</p>
+        </div>
+
+        <router-link
+          v-for="item in researchNotes"
+          :key="item.slug"
+          :to="`/work/${item.slug}`"
+          class="work-card is-method"
+        >
+          <div class="card-top">
+            <span class="card-index">{{ item.order }}</span>
+            <span class="card-axis">{{ item.axis }}</span>
+          </div>
+
+          <h2>{{ item.title }}</h2>
+          <p class="card-subtitle">{{ item.subtitle }}</p>
+          <p class="card-summary">{{ item.summary }}</p>
+
+          <div class="card-metrics">
+            <div v-for="metric in item.metrics" :key="metric.label" class="card-metric">
+              <div class="card-metric-value">{{ metric.value }}</div>
+              <div class="card-metric-label">{{ metric.label }}</div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <span>{{ item.status }}</span>
+            <span class="read-more">Read note <span aria-hidden="true">→</span></span>
+          </div>
+        </router-link>
+      </section>
+
+      <section class="contrib-section" aria-labelledby="contrib-title">
+        <div class="section-heading">
+          <div class="section-kicker" id="contrib-title">Public contributions</div>
+          <p>Public repositories with a narrow, checkable claim.</p>
+        </div>
+
+        <div class="contrib-grid">
+          <a
+            href="https://github.com/synchopate/llama-modchip"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contrib-card"
+          >
+            <div class="contrib-top">
+              <span class="contrib-name">llama-modchip</span>
+              <span class="contrib-role">Contributor</span>
+            </div>
+            <p>
+              Three commits merged upstream: an AVX-512 test guard, split-tag tool-call delivery,
+              and trunk quant profiles. Three more sit on review branches: DSML tool-call parsing,
+              a HARP-cache close guard, and a preflight fix. The public repository is at v3.2.0.
+            </p>
+            <div class="contrib-foot">
+              <span>CPU inference engine</span>
+              <span>Repository ↗</span>
+            </div>
+          </a>
+
+          <a
+            href="https://github.com/PStarH/commander-compensations"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contrib-card"
+          >
+            <div class="contrib-top">
+              <span class="contrib-name">@commander/compensations</span>
+              <span class="contrib-role">Author</span>
+            </div>
+            <p>
+              A companion package for Praetor sagas: pre-built compensations for Stripe, GitHub,
+              Slack and other external writes. The package encodes the inverse action so a failed
+              saga does not leave an unowned side effect.
+            </p>
+            <div class="contrib-foot">
+              <span>TypeScript package</span>
+              <span>Repository ↗</span>
+            </div>
+          </a>
+        </div>
       </section>
 
       <section class="pending-section" aria-labelledby="pending-title">
@@ -377,8 +464,77 @@ onUnmounted(() => {
   white-space: nowrap;
 }
 
-.method-section {
+.method-section,
+.research-section,
+.contrib-section {
   margin-top: 64px;
+}
+
+.contrib-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.contrib-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 190px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.contrib-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+}
+
+.contrib-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.contrib-name {
+  font-family: 'Montserrat', 'Inter', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.contrib-role {
+  color: var(--faint);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contrib-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.contrib-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 18px;
+  color: var(--faint);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
 }
 
 .section-heading {
@@ -498,6 +654,10 @@ onUnmounted(() => {
   }
 
   .work-list {
+    grid-template-columns: 1fr;
+  }
+
+  .contrib-grid {
     grid-template-columns: 1fr;
   }
 

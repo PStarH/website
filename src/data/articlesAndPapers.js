@@ -46,6 +46,14 @@ export const articlesAndPapers = [
     external: false,
   },
   {
+    title: "The Unchosen Harness: a measurement autopsy of agent-harness factors",
+    type: "article",
+    description:
+      "217 recorded attempts, 158 valid, zero positive matched effects on a ceilinged pilot. A research note on invalid trials, route variance, token cost, and the defaults that shaped the score.",
+    url: "/work/harness-atlas",
+    external: false,
+  },
+  {
     title: "Prediction for AI in 2025: The Dawn of an new AI era?",
     type: "article",
     description:
