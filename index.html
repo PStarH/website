@@ -1,30 +1,1072 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  <title>Xinghan Pan — Agent Systems & Evaluation</title>
+  <title>Xinghan Pan — Agent Systems, Local-first Tools & Experiments</title>
   <meta
     name="description"
-    content="Local-first AI agent systems, recovery protocols, and empirical evaluation. Case studies with measured boundaries, not feature lists."
+    content="Xinghan Pan's personal archive: agent systems, local-first tools, open-source patches, papers and interactive experiments."
   />
-  <meta property="og:title" content="Xinghan Pan — Agent Systems & Evaluation" />
+  <meta property="og:title" content="Xinghan Pan — Agent Systems, Local-first Tools & Experiments" />
   <meta
     property="og:description"
-    content="Systems and evidence, with the measurements attached. Selected work on agent side effects, local runtime boundaries, evaluation contracts, and replayable evidence."
+    content="Thirty-five original repositories, 23 merged upstream PRs, two RWKV papers, and empirical agent-harness audits — with the watercolor gallery, piano projects and scrapbook blog."
   />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#1E1E2E" />
+  <meta name="theme-color" content="#F3EBDD" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Ma+Shan+Zheng&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/site/styles.css" />
 </head>
-
 <body>
-  <div id="app"></div>
-  <script type="module" src="/src/main.js"></script>
-</body>
+  <div class="studio-paper-light" aria-hidden="true"></div>
+  <div class="paper-grain-overlay" aria-hidden="true"></div>
 
+  <!-- HIDDEN CAT ASSETS FOR 4-FRAME WALK CYCLE + SIT -->
+  <img id="cat-sit-img" src="./assets/cat_sit.png" alt="" style="display:none;" />
+  <img id="cat-walk-0" src="./assets/cat_walk_0.png" alt="" style="display:none;" />
+  <img id="cat-walk-1" src="./assets/cat_walk_1.png" alt="" style="display:none;" />
+  <img id="cat-walk-2" src="./assets/cat_walk_2.png" alt="" style="display:none;" />
+  <img id="cat-walk-3" src="./assets/cat_walk_3.png" alt="" style="display:none;" />
+
+  <!-- GLOBAL TOP NAVIGATION -->
+  <header class="site-header" id="site-header">
+    <button type="button" class="brand-btn" data-page="experience">Xinghan Pan</button>
+    <nav class="nav-links" aria-label="Primary">
+      <button type="button" class="nav-link is-active" data-page="experience">Gallery</button>
+      <button type="button" class="nav-link" data-page="experience-map">Experience</button>
+      <button type="button" class="nav-link" data-page="projects">Projects</button>
+      <button type="button" class="nav-link" data-page="blog">Blog</button>
+      <button type="button" class="nav-link" data-page="about">About</button>
+    </nav>
+    <button type="button" class="reignite-nav" id="hud-replay-btn" aria-label="Switch Language">CN</button>
+  </header>
+
+  <!-- ============================================================
+       PAGE 0: EXPERIENCE (WESTERN WATERCOLOR GALLERY + 3D CAT)
+       ============================================================ -->
+  <div id="view-experience">
+    <div id="space-stage" aria-hidden="true">
+      <!-- Scene 0: 16-Frame Small-Scale Living Oak Tree Watercolor Film (Back-View Coder Under Canopy + Unique Animal Actions & Real Exits) -->
+      <div class="vignette-layer" id="vig-0">
+        <div class="vignette-stack">
+          <img class="vignette-img" id="oak-base" src="./assets/watermarked_img_11029728883862626484.jpg" alt="" />
+          <img class="vignette-img vig-frame fast-cut" id="oak-coder-in" src="./assets/watermarked_img_8911442988079789956.jpg" alt="" />
+          <img class="vignette-img vig-frame fast-cut" id="oak-coder-sit" src="./assets/watermarked_img_5641647199770272839.jpg" alt="" />
+          <img class="vignette-img vig-frame fast-cut" id="oak-coder-bonk" src="./assets/watermarked_img_6557176328219297375.jpg" alt="" />
+          <img class="vignette-img vig-frame fast-cut" id="oak-coder-out" src="./assets/watermarked_img_16412065088434127157.jpg" alt="" />
+          <img class="vignette-img vig-frame fast-cut" id="oak-fox-in" src="./assets/watermarked_img_18007570617987001221.jpg" alt="" />
+          <img class="vignette-img vig-frame fast-cut" id="oak-fox-act" src="./assets/watermarked_img_457270096895188708.jpg" alt="" />
+          <img class="vignette-img vig-frame fast-cut" id="oak-fox-out" src="./assets/watermarked_img_17944252290656523778.jpg" alt="" />
+          <img class="vignette-img vig-frame fast-cut" id="oak-collie-in" src="./assets/watermarked_img_5221740057497460850.jpg" alt="" />
+          <img class="vignette-img vig-frame fast-cut" id="oak-collie-act" src="./assets/watermarked_img_16135865469252297315.jpg" alt="" />
+          <img class="vignette-img vig-frame fast-cut" id="oak-collie-out" src="./assets/watermarked_img_8858220443664700510.jpg" alt="" />
+          <img class="vignette-img vig-frame fast-cut" id="oak-rp-in" src="./assets/watermarked_img_8326486720467136110.jpg" alt="" />
+          <img class="vignette-img vig-frame fast-cut" id="oak-rp-act" src="./assets/watermarked_img_5044829098901400191.jpg" alt="" />
+          <img class="vignette-img vig-frame fast-cut" id="oak-rp-out" src="./assets/watermarked_img_15031599991523329089.jpg" alt="" />
+          <img class="vignette-img vig-frame fast-cut" id="oak-cat-in" src="./assets/watermarked_img_492251518949768797.jpg" alt="" />
+          <img class="vignette-img vig-frame fast-cut" id="oak-cat-act" src="./assets/watermarked_img_8990706434363769942.jpg" alt="" />
+          <!-- Friendly cursor-cat meeting frames -->
+          <img class="vignette-img vig-frame fast-cut" id="oak-fox-cat" src="./assets/oak_fox_cat.jpg" alt="" />
+          <img class="vignette-img vig-frame fast-cut" id="oak-collie-cat" src="./assets/oak_collie_cat.jpg" alt="" />
+          <img class="vignette-img vig-frame fast-cut" id="oak-rp-cat" src="./assets/oak_rp_cat.jpg" alt="" />
+          <img class="vignette-img vig-frame fast-cut" id="oak-cat-cat" src="./assets/oak_cat_cat.jpg" alt="" />
+        </div>
+      </div>
+
+      <!-- Scene 1: 6-Frame Silky Hand-Painted Watercolor Sunrise + Real Painted Ocean Tide -->
+      <div class="vignette-layer" id="vig-1">
+        <div class="vignette-stack">
+          <img class="vignette-img" id="beach-0" src="./assets/watermarked_img_13282107342186824592.jpg" alt="" />
+          <img class="vignette-img vig-frame" id="beach-1" src="./assets/watermarked_img_9202681982026845084.jpg" alt="" />
+          <img class="vignette-img vig-frame" id="beach-2" src="./assets/watermarked_img_11185731451907119238.jpg" alt="" />
+          <img class="vignette-img vig-frame" id="beach-3" src="./assets/watermarked_img_11593057081284658030.jpg" alt="" />
+          <img class="vignette-img vig-frame" id="beach-4" src="./assets/watermarked_img_1537203176258237525.jpg" alt="" />
+          <img class="vignette-img vig-frame" id="beach-5" src="./assets/watermarked_img_17951874103197962119.jpg" alt="" />
+        </div>
+      </div>
+
+      <!-- Scene 2: Coastal Lighthouse (Real Repainted Day -> Sunset Dusk -> Starry Night + Volumetric Fresnel Beam) -->
+      <div class="vignette-layer" id="vig-2">
+        <div class="vignette-stack">
+          <img class="vignette-img" id="lh-day" src="./assets/watermarked_img_10874872047361862403.jpg" alt="" />
+          <img class="vignette-img vig-frame" id="lh-dusk" src="./assets/watermarked_img_1346306676067111344.jpg" alt="" />
+          <img class="vignette-img vig-frame" id="lh-night" src="./assets/watermarked_img_6638329811072649439.jpg" alt="" />
+        </div>
+      </div>
+
+      <!-- Scene 3: Qianhai Stone Park Blue Hour -->
+      <div class="vignette-layer" id="vig-3">
+        <img class="vignette-img" src="./assets/watermarked_img_4007539860910684776.jpg" alt="" />
+      </div>
+    </div>
+
+    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+    <canvas id="lh-gl" aria-hidden="true"></canvas>
+
+    <!-- Natural in-painting interactive hotspots (anchored directly to elements inside each watercolor) -->
+    <div id="artifacts-layer">
+      <!-- Scene 0: Oak tree root -> Dedicated Experience 3D Map Page -->
+      <button type="button" class="scene-hotspot" data-open-page="experience-map" data-bx="50" data-by="64" data-scene="0">
+        <span class="hotspot-ring" aria-hidden="true"></span>
+        <span class="hotspot-label">Experience</span>
+      </button>
+
+      <!-- Scene 1: Beach sunrise runner -> Projects -->
+      <button type="button" class="scene-hotspot" data-open-page="projects" data-bx="63" data-by="64" data-scene="1">
+        <span class="hotspot-ring" aria-hidden="true"></span>
+        <span class="hotspot-label">Projects</span>
+      </button>
+
+      <!-- Scene 2: Coastal lighthouse on the cliff -> Blog -->
+      <button type="button" class="scene-hotspot" data-open-page="blog" data-blog-tab="all" data-bx="73" data-by="51" data-scene="2">
+        <span class="hotspot-ring" aria-hidden="true"></span>
+        <span class="hotspot-label">Blog</span>
+      </button>
+
+      <!-- Scene 3: Quiet coastal rocks by the seafront silhouettes -> About & Contact -->
+      <button type="button" class="scene-hotspot is-night" data-open-page="about" data-bx="70" data-by="72" data-scene="3">
+        <span class="hotspot-ring" aria-hidden="true"></span>
+        <span class="hotspot-label">About &amp; Contact</span>
+      </button>
+    </div>
+
+    <div class="poetic-rail">
+      <div class="stanza-viewport">
+        <div class="stanza" data-stanza="0">
+          <p class="stanza-lines">Xinghan Pan.<br/>Agent systems, local-first tools,<br/>and small web products.</p>
+          <p class="stanza-credit">01 · Home</p>
+        </div>
+        <div class="stanza" data-stanza="1">
+          <p class="stanza-lines">Five selected builds from 35 repos,<br/>plus 23 merged upstream PRs<br/>and two RWKV papers.</p>
+          <p class="stanza-credit">02 · Projects</p>
+        </div>
+        <div class="stanza" data-stanza="2">
+          <p class="stanza-lines">Notes on coding agents,<br/>frontend craft, RAG, and models—<br/>written from actual builds.</p>
+          <p class="stanza-credit">03 · Blog</p>
+        </div>
+        <div class="stanza" data-stanza="3">
+          <p class="stanza-lines">Freedom, curiosity, exploration.<br/>Always happy to talk,<br/>collaborate, or help out.</p>
+          <p class="stanza-credit">04 · About &amp; Contact</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="anchor-nav" aria-label="Scene anchors">
+      <button type="button" class="anchor-btn is-active" data-anchor="0">
+        <span class="anchor-label">Home</span>
+        <span class="anchor-pip" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="anchor-btn" data-anchor="1">
+        <span class="anchor-label">Projects</span>
+        <span class="anchor-pip" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="anchor-btn" data-anchor="2">
+        <span class="anchor-label">Blog</span>
+        <span class="anchor-pip" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="anchor-btn" data-anchor="3">
+        <span class="anchor-label">About</span>
+        <span class="anchor-pip" aria-hidden="true"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ============================================================
+       PAGE 0B: DEDICATED EXPERIENCE 3D MAP PAGE
+       ============================================================ -->
+  <section class="page-view" id="view-experience-map" aria-label="Experience Open Horizons 3D Globe">
+    <img id="globe-tex-img" src="./assets/globe_watercolor_tex.jpg" alt="" style="display:none;" />
+    <div class="exp-atlas-shell" id="exp-atlas-shell">
+      <div class="exp-globe-stage">
+        <canvas id="exp-globe-gl"></canvas>
+        <canvas id="exp-globe-overlay"></canvas>
+      </div>
+
+      <!-- Quiet editorial masthead (matching our poetic gallery rail — zero buttons, zero SaaS pills) -->
+      <header class="freedom-masthead">
+        <h1 class="freedom-title">Open Horizons</h1>
+
+      </header>
+
+      <!-- Quiet understated chapter links to the 5 special anchor cities -->
+      <nav class="anchor-story-strip" id="anchor-story-strip" aria-label="Core life chapters">
+        <button type="button" class="anchor-story-link" data-anchor-city="beijing"><span class="star-dot">✦</span><span>Beijing</span></button>
+        <button type="button" class="anchor-story-link" data-anchor-city="shenzhen"><span class="star-dot">✦</span><span>Shenzhen</span></button>
+        <button type="button" class="anchor-story-link" data-anchor-city="xiamen"><span class="star-dot">✦</span><span>Xiamen</span></button>
+        <button type="button" class="anchor-story-link" data-anchor-city="taizhou"><span class="star-dot">✦</span><span>Taizhou</span></button>
+        <button type="button" class="anchor-story-link" data-anchor-city="hongkong"><span class="star-dot">✦</span><span>Hong Kong</span></button>
+      </nav>
+
+      <!-- Editorial Monograph Folio (anchor chapters & vintage postage stamps) -->
+      <aside class="freedom-postcard" id="freedom-postcard">
+        <button type="button" class="postcard-close" id="postcard-close" aria-label="Close">×</button>
+        <div class="postcard-art-wrap" id="postcard-art-wrap">
+          <img class="postcard-art-img" id="postcard-art-img" alt="" />
+        </div>
+        <div class="postcard-inner">
+          <div class="postcard-head">
+            <h2 class="postcard-city" id="atlas-detail-title">Shenzhen · 深圳</h2>
+            <span class="postcard-year-hero" id="postcard-year-hero"></span>
+          </div>
+          <div class="postcard-meta-line">
+            <span class="postcard-badge is-anchor" id="postcard-badge"></span>
+            <span class="postcard-meta-sep" aria-hidden="true">·</span>
+            <span class="postcard-coords" id="atlas-detail-coords">22.54° N · 114.06° E</span>
+          </div>
+          <div class="postcard-ledger" id="postcard-ledger"></div>
+          <div class="postcard-stamp-wrap" id="postcard-stamp-wrap">
+            <img class="postcard-travel-stamp" id="postcard-travel-stamp" alt="" />
+          </div>
+          <p class="postcard-note" id="atlas-detail-body"></p>
+          <div class="postcard-colophon" id="postcard-colophon"></div>
+        </div>
+      </aside>
+      <div class="stamp-lightbox" id="stamp-lightbox" aria-hidden="true">
+        <img id="stamp-lightbox-img" alt="" />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE 1: DEDICATED PROJECTS PAGE (PIANO-BOOK INTERACTIVE STAGE)
+       ============================================================ -->
+  <section class="page-view" id="view-projects" aria-label="Projects Piano Stage">
+    <div class="io-piano-page">
+      <!-- Upper-center: Exact IceyOrange/Piano warm-ivory 5-line musical staff + our own cat -->
+      <div class="io-staff-stage">
+        <svg class="io-staff-svg" viewBox="0 0 1120 132" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g stroke="#FEF6E4" stroke-opacity="0.72" stroke-width="1.35">
+            <path d="M18 38 Q320 36 620 38.5 T1102 37.5" />
+            <path d="M18 54 Q320 52.5 620 54.5 T1102 53.5" />
+            <path d="M18 70 Q320 68.5 620 70.5 T1102 69.5" />
+            <path d="M18 86 Q320 84.5 620 86.5 T1102 85.5" />
+            <path d="M18 102 Q320 100.5 620 102.5 T1102 101.5" />
+          </g>
+          <g stroke="#FEF6E4" stroke-opacity="0.6" stroke-width="1.5">
+            <line x1="20" y1="38" x2="20" y2="102" />
+            <line x1="395" y1="38" x2="395" y2="102" />
+            <line x1="748" y1="38" x2="748" y2="102" />
+            <line x1="1100" y1="38" x2="1100" y2="102" />
+          </g>
+          <!-- Treble clef & 3/4 waltz time signature (Merry-Go-Round of Life) -->
+          <text x="34" y="94" fill="#FEF6E4" font-family="Playfair Display, Georgia, serif" font-size="78" opacity="0.94">𝄞</text>
+          <text x="86" y="76" fill="#D4A574" font-family="Playfair Display, Georgia, serif" font-size="25">♭</text>
+          <text x="100" y="56" fill="#D4A574" font-family="Playfair Display, Georgia, serif" font-size="25">♭</text>
+          <text x="128" y="67" fill="#FEF6E4" font-family="Playfair Display, Georgia, serif" font-size="28" font-weight="600">3</text>
+          <text x="128" y="96" fill="#FEF6E4" font-family="Playfair Display, Georgia, serif" font-size="28" font-weight="600">4</text>
+          <!-- Hand-drawn notes along the staff -->
+          <g fill="#FEF6E4" stroke="#FEF6E4" stroke-width="1.8" stroke-linecap="round">
+            <ellipse cx="192" cy="106" rx="7" ry="5" transform="rotate(-18 192 106)" />
+            <line x1="198" y1="104" x2="198" y2="62" />
+            <ellipse cx="250" cy="86" rx="7" ry="5" transform="rotate(-18 250 86)" />
+            <line x1="256" y1="84" x2="256" y2="42" />
+            <ellipse cx="308" cy="70" rx="7" ry="5" transform="rotate(-18 308 70)" />
+            <line x1="314" y1="68" x2="314" y2="28" />
+            <ellipse cx="446" cy="54" rx="7" ry="5" fill="none" stroke-width="2.1" transform="rotate(-18 446 54)" />
+            <line x1="440" y1="56" x2="440" y2="98" />
+            <circle cx="460" cy="54" r="2.2" stroke="none" />
+            <ellipse cx="668" cy="54" rx="7" ry="5" transform="rotate(-18 668 54)" />
+            <line x1="662" y1="56" x2="662" y2="96" />
+            <ellipse cx="708" cy="62" rx="7" ry="5" transform="rotate(-18 708 62)" />
+            <line x1="702" y1="64" x2="702" y2="104" />
+            <ellipse cx="812" cy="70" rx="7" ry="5" transform="rotate(-18 812 70)" />
+            <line x1="806" y1="72" x2="806" y2="112" />
+            <ellipse cx="896" cy="78" rx="7" ry="5" fill="none" stroke-width="2.1" transform="rotate(-18 896 78)" />
+            <line x1="902" y1="76" x2="902" y2="36" />
+            <circle cx="910" cy="78" r="2.2" stroke="none" />
+            <ellipse cx="1014" cy="70" rx="7" ry="5" transform="rotate(-18 1014 70)" />
+            <line x1="1020" y1="68" x2="1020" y2="30" />
+          </g>
+        </svg>
+
+        <!-- Our own sitting black cat perched right on the staff (click to play Merry-Go-Round of Life) -->
+        <button type="button" class="io-cat-btn" id="piano-cat-btn" aria-label="Play Merry-Go-Round of Life">
+          <img class="io-cat-img" src="./assets/cat_sit.png" alt="Cat on musical staff" />
+          <span class="cat-float-note n1" aria-hidden="true">♪</span>
+          <span class="cat-float-note n2" aria-hidden="true">♫</span>
+        </button>
+      </div>
+
+      <!-- Open midnight-navy breathing space: the piano keys below ARE the books themselves! -->
+
+      <!-- Open Book Reader Modal (pops cleanly when a book is pulled) -->
+      <div class="book-stand-wrap io-book-modal" id="book-stand-wrap" aria-live="polite">
+        <div class="book-cover">
+          <div class="book-spread" id="book-spread"></div>
+        </div>
+      </div>
+
+      <!-- Bottom full-width exact IceyOrange/Piano hand-drawn 24-key piano keyboard -->
+      <div class="io-piano-wrapper">
+        <div class="io-piano-container" id="piano-keyboard" role="group" aria-label="Interactive Piano Keyboard"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE 2: DEDICATED BLOG WINDOW (UNIFIED WATERCOLOR ROOM + READABLE RIBBONS + REAL OLIVE BOOK)
+       ============================================================ -->
+  <section class="page-view" id="view-blog" aria-label="Blog and Writing">
+    <div class="jz-page">
+
+      <div class="jz-wrap">
+        <!-- HERO: OPEN STITCHED NOTEBOOK + 3 CONTINUOUS STICKY-NOTE HOME SLOTS -->
+        <div class="jz-notebook">
+          <div class="jz-ribbon-l" aria-hidden="true"></div>
+          <div class="jz-ribbon-r" aria-hidden="true"></div>
+          <div class="jz-nb-inner">
+            <div class="jz-nb-top">
+              <div>
+                <p class="jz-sig">XINGHAN :)</p>
+                <p class="jz-role" id="jz-role">Student · Builder · Writer</p>
+                <h1 class="jz-headline" id="jz-headline">
+                  <span id="jz-hl-prefix">Ideas should feel</span><br>
+                  <span class="jz-cycle-wrap" id="jz-cycle-wrap">
+                    <span class="jz-cycle-word is-active">clear.</span>
+                    <span class="jz-cycle-word">alive.</span>
+                    <span class="jz-cycle-word">honest.</span>
+                    <span class="jz-cycle-word">free.</span>
+                  </span>
+                </h1>
+                <p class="jz-loc" id="jz-loc">Hong Kong · Shenzhen • GMT +8:00</p>
+              </div>
+              <div class="jz-sketch-box" aria-hidden="true">
+                <div class="jz-sketch-bar">
+                  <span id="jz-sketch-file">UNTITLED.MD</span>
+                  <div class="jz-sketch-dots"><span></span><span></span><span></span></div>
+                </div>
+                <div class="jz-sketch-art" style="padding:0;">
+                  <img src="./assets/blog_room_lying_iridium.jpg" alt="Sunlit Beijing window desk watercolor" style="width:100%;height:158px;object-fit:cover;display:block;" />
+                </div>
+              </div>
+            </div>
+
+            <div class="jz-nb-crease" aria-hidden="true"></div>
+
+            <!-- Lower Page: Geometry Slots for the 3 Continuous Flying Sticky Notes -->
+            <div class="jz-nb-bottom">
+              <p class="jz-three-heading" id="jz-three-heading">3 things I keep doing</p>
+              <div class="jz-notes-trio">
+                <div class="jz-note jz-note-spiral jz-note-slot" id="jz-home-slot-0"></div>
+                <div class="jz-note jz-note-torn jz-note-slot" id="jz-home-slot-1"></div>
+                <div class="jz-note jz-note-kraft jz-note-slot" id="jz-home-slot-2"></div>
+              </div>
+              <p class="jz-three-legend" id="jz-three-legend">01 Model Architecture · 02 Trustworthy Agents · 03 Frontend Craft</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCROLL SECTION 2: 2 FLANKING NON-RECTANGULAR SCRAPBOOK COLUMNS + CENTER CONVERGING STICKY NOTES -->
+        <div class="jz-gallery-zone" id="jz-gallery-zone">
+          <div class="jz-col jz-col-left" id="jz-col-left"></div>
+          <div class="jz-sticky-lane">
+            <div class="jz-stack-box" id="jz-stack-anchor" style="visibility:hidden;pointer-events:none;"></div>
+          </div>
+          <div class="jz-col jz-col-right" id="jz-col-right"></div>
+        </div>
+
+        <!-- SCROLL SECTION 3: CLOSING WATERCOLOR NOTEBOOK CARD (ENLARGED, NO RADIO LIST) -->
+        <div class="jz-check-card">
+          <div>
+            <h2 class="jz-check-kicker" id="jz-check-kicker">Always building &amp; writing.</h2>
+            <p class="jz-check-lead" id="jz-check-lead">Always happy to trade notes on model architectures, trustworthy agents, or tactile interfaces — drop by anytime.</p>
+            <button class="jz-chat-btn" type="button" id="jz-chat-btn">let's chat!</button>
+            <div class="jz-check-footnote">
+              <span id="jz-papers-label">PAPERS:</span>
+              <a href="https://arxiv.org/abs/2502.15485" target="_blank" rel="noopener">RWKV-7 (arXiv) ↗</a>
+              <a href="https://arxiv.org/abs/2502.14620" target="_blank" rel="noopener">Linear Attention (arXiv) ↗</a>
+              <a href="https://medium.com/@sampan090611" target="_blank" rel="noopener">Medium ↗</a>
+            </div>
+          </div>
+          <div class="jz-check-frame">
+            <span class="jz-washi is-sage" aria-hidden="true" style="top:-9px;right:26px;"></span>
+            <img class="jz-check-art-img" src="./assets/watermarked_img_4186063342870176808.jpg" alt="Open watercolor sketchbook beside a sunlit coastal window" />
+            <span class="jz-check-cap" id="jz-check-cap">OPEN NOTEBOOK · HKG ↔ SZX</span>
+          </div>
+        </div>
+
+        <!-- FOOTER: CONTINUOUS MARQUEE + SIGNATURE -->
+        <div class="jz-footer">
+          
+          <p class="jz-foot-sig">XINGHAN :)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-view" id="view-article" aria-label="Blog article">
+    <div class="article-shell">
+      <article>
+        <button type="button" class="article-back" id="article-back-top">← Back to Blog</button>
+        <p class="article-meta">BLOG · NO. 01 · 2026.11 · 6 MIN READ</p>
+        <h1 class="article-h1">去掉前端的“AI 味”：高频用 AI 写界面的实战原则</h1>
+
+        <div class="article-body" id="article-body">
+          <p>现在用 AI 写一个能跑起来的前端页面只要几分钟，但绝大多数成品一眼就能看出浓重的“AI 味”：满屏大圆角卡片、泛滥的渐变发光、整齐划一的三栏特性介绍、没人看的小字说明，以及点下去就生硬闪烁的交互。</p>
+          <p>很多人以为多换几个提示词就能解决，换来换去却只是换了套配色。真正的问题在于，AI 擅长把代码拼正确，却没有“人坐在屏幕前用产品”的体感——它不在乎用户的眼睛会不会累，不在乎鼠标划过去会不会误触，也不在乎页面里塞了多少废话。</p>
+          <p>高频用 AI 迭代过大量不同类型的前端项目后，我发现不同网站去掉“AI 味”的发力点完全不同。先用一句话概括三类常见场景的核心目标：</p>
+          <ul>
+            <li><strong>功能型产品 UI：注意力和便捷性。</strong>守住用户的注意力，用顺手、无阻碍的交互把每一步操作的成本压到最低。</li>
+            <li><strong>官网与文档站：真实感与低理解成本。</strong>用真实的产品结构和运转逻辑说话，删掉一切浮夸的包装和套话。</li>
+            <li><strong>艺术与叙事类网站：沉浸感与空间连续性。</strong>藏起网页工具的痕迹，用真实的材质和连贯的画面流动带着访客走完体验。</li>
+          </ul>
+          <p>下面按场景和底层基本功，拆解真正能落地的实战原则。</p>
+
+          <h2 id="sec-1">一、功能型产品 UI：一切服从“注意力和便捷性”</h2>
+          <p>AI 写工具类界面时，最大的病根是用“做宣传页”的思路去画“干活的界面”——到处塞大圆角、厚边框和装饰元素，把真正需要处理的信息挤在角落。做好工具界面，必须死守四条原则。</p>
+
+          <h3>原则一：把注意力当成稀缺资源，界面默认应该保持安静</h3>
+          <p>AI 写页面总怕留白显得简陋，于是习惯性往每个角落塞副标题、小图标、装饰角标和重复的状态标签。但对每天要盯着工具处理任务的人来说，多出来的每一个视觉元素都在消耗精力。好的工具界面应该是<strong>高信息密度、低视觉噪音</strong>：平时保持克制和安静，靠清晰的字号、字重和对齐把信息铺开，只在真正需要人介入的节点给出视觉信号。</p>
+          <ul>
+            <li><strong>砍掉解释性废话</strong>：能靠排版层级和按钮位置让人看懂的功能，绝不在下面附两行没人读的灰色小字。</li>
+            <li><strong>收拢高频提醒</strong>：后台任务频繁变动时，绝不一条接一条弹出提示框打断当前心流，而是把同类动态自动合并，收进一条安静的活动时间线里，只在需要人工拍板时轻声提醒。</li>
+          </ul>
+
+          <h3>原则二：保持物理连续性，消灭视觉断层</h3>
+          <p>界面里最隐蔽的疲劳来源，是毫无过渡的“瞬移”。AI 写的交互经常是硬切——点一下按钮，旧模块瞬间消失，新模块凭空冒出来。每一次硬切，大脑都被迫重新扫描整个页面来确认自己在哪儿。</p>
+          <p>真正的“丝滑”不是到处加花哨动画，而是<strong>让屏幕里的元素像现实世界的物体一样，有来处、有去处、有惯性</strong>，让眼睛能顺着运动轨迹自然跟住变化。</p>
+          <ul>
+            <li><strong>控件状态的连续过渡</strong>：切换标签页时，用一个带弹簧阻尼感的指示条平滑滑过去，而不是生硬地换个底色；侧边栏展开或列表重新排序时，让周围的元素顺着受力方向自然让位。</li>
+            <li><strong>能就地操作就绝不弹窗</strong>：修改一条标题、调整一项参数，直接在当前位置点开就能改，不要动不动弹出一个盖住全屏的窗口把上下文切断。弹窗往往是懒得设计连贯流程的遮羞布。</li>
+          </ul>
+
+          <h3>原则三：为“不精准的人类操作”做好容错</h3>
+          <p>AI 写代码时，默认用户像机器一样精准——鼠标永远走直线、每次都能点中图标正中心、绝不会手滑。但真实的人操作鼠标和触摸板总是又快又糙。真正让用户觉得“这软件真顺手”的，是藏在边缘情况里的交互容错。</p>
+          <ul>
+            <li><strong>给多级悬浮菜单加安全三角区</strong>：当鼠标从一级选项斜着移向展开的二级菜单时，路径难免会擦过旁边的其他选项。如果代码里不做三角形的安全区判定，子菜单瞬间就会闪退，极其恼人。</li>
+            <li><strong>扩大实际点击热区</strong>：遇到精致的小图标或关闭按钮，视觉上可以小巧，但代码里的可点击区域必须比图标本身更大一圈，避免用户点空。</li>
+            <li><strong>尊重已打开的状态</strong>：用户手动点开的详情卡片或展开面板，绝不要因为鼠标不小心移出边界就自作聪明地自动收起。</li>
+            <li><strong>守住流畅度底线</strong>：哪怕面对成千上万条数据，也要做好按需渲染和滚动优化，确保拖拽、筛选和滚动始终跟手不掉帧。流畅本身就是最强的便捷性。</li>
+          </ul>
+
+          <h3>原则四：系统状态必须透明，把控制权交给人</h3>
+          <p>如今大量智能工具的界面偷懒到只剩一个输入框加一句“处理中”。但人天然不信任黑盒——越看不清背后发生了什么，用户越需要反复检查，反而增加了操作负担。好的工具界面会把系统读取了哪些上下文、准备执行什么动作、哪些敏感操作需要人工确认，用清晰的操作记录摊在台面上，让每一步都看得见、能叫停、可撤回。</p>
+
+          <h2 id="sec-2">二、官网与文档站：追求“真实感与低理解成本”</h2>
+          <p>用 AI 生成项目官网时，如果不加干预，它几乎百分百会吐出一份“注水演示文稿”：首屏一句宏大口号配两个按钮，下面并排三张带图标的特性卡片，再配几句假大空的文案。读者每天见几十个这样的页面，扫一眼就会直接关掉。</p>
+
+          <h3>原则一：用真实运转自证，取代套路化的宣传卡片</h3>
+          <p>不要指望靠三段小字把用户说服。读者点进官网的前五秒，只想搞清楚一件事：这东西到底怎么工作、和我有什么关系。与其堆砌“更高效、更智能、更安全”这种废话卡片，不如直接把产品的核心架构流转、真实操作界面，或者一个伸手就能试的微型交互搬到首屏。<strong>让读者亲眼看到系统运转三秒钟，胜过写三屏推销文案。</strong></p>
+
+          <h3>原则二：动效只服务于交互，同时严查几何比例</h3>
+          <p>AI 做官网最容易犯两个毛病。一是“多动症”——让静态卡片不停漂浮、呼吸、发光，把读者视线搅得心烦意乱，而真正该让人上手体验的展示区却是一张不能点的死图。正确的原则完全相反：<strong>静态信息必须稳稳停在原地，只在鼠标介入或真实数据流动时给出精准的物理反馈。</strong></p>
+          <p>二是“几何失衡”。因为 AI 写完代码并不会像人一样盯着渲染后的屏幕审视，页面里经常冒出离谱的比例灾难：比如两侧空出大片莫名其妙的死白边、拉得奇长无比的指示箭头，或者原本为了增加趣味放上去的互动元素尺寸失控，灵动瞬间变成惊悚。这些问题靠提示词很难一次防住，必须靠人眼一屏一屏揪出来修剪。</p>
+
+          <h3>原则三：给文案去套话，用克制换信任</h3>
+          <p>哪怕界面改得再干净，只要文案里还留着“赋能”“重新定义”“不仅……更是……”这类高密度套话，或者生硬的翻译腔和尴尬的竞品拉踩，页面的“AI 味”立刻就会满格。最直接的改法是写完后直接砍掉一半形容词：不替读者下“令人惊叹”这类情绪结论，只用短句讲清楚具体解决了什么痛点、底层怎么实现、能力边界在哪里。表达越克制，专业度越强。</p>
+
+          <h2 id="sec-3">三、艺术与叙事类网站：守住“沉浸感与空间连续性”</h2>
+          <p>做个人展示站、互动书信页或故事型网站时，AI 最大的局限在于它放不下“做标准网页”的惯性。只要访客脑子里闪过“我正在逛一个带菜单的网站”这个念头，艺术感和情绪就彻底断了。</p>
+
+          <h3>原则一：消解网页骨架，让画面本身承担交互</h3>
+          <p>常规的顶部导航栏、屏幕底下写着“向下滑动探索”的引导废话、满屏通用的线框小图标，全都是打破沉浸感的元凶。在叙事型页面里，应该把这些工具痕迹尽量藏起来。</p>
+          <ul>
+            <li><strong>用空间动线代替菜单跳转</strong>：线性故事可以直接拿掉顶部导航栏，让视线顺着画面节奏自然推进；必须切换博客、作品集或个人简介等独立板块时，通过顺滑的锚点转场把人带过去，而不是冷冰冰地整页刷新。</li>
+            <li><strong>用具体景物代替通用图标</strong>：展示过往作品或互动入口时，与其摆一排千篇一律的标准图标，不如用画面里本来就存在的自然景物、文字排版或真实素材来承接点击。</li>
+          </ul>
+
+          <h3>原则二：材质要真实，不够格的特效果断砍掉</h3>
+          <p>AI 偏爱极度平滑的高光渐变、毛玻璃和厚重阴影，这种偷懒的装饰手法堆在一起，只会显出廉价的塑料感。真正有温度的质感往往来自真实的物理肌理——比如粗糙的纸张纹理、利落的字体对比和真实的素材本身。</p>
+          <p>更考验判断力的是<strong>懂得止损</strong>：像复杂的火焰烧灼、水墨晕染这类门槛极高的视觉效果，如果受限于浏览器性能或渲染精度做不到影院级质感，绝对不要硬留一个掉帧、塑料的半吊子版本充门面。果断删掉不够格的特效，切换回干净克制的视觉风格，整个站点的质感反而会立刻提上一个档次。</p>
+
+          <h3>原则三：尊重阅读节奏，把巧思藏在主线之外</h3>
+          <p>不要用强制滚屏劫持用户的节奏，也不要用弹窗打断情绪。真正让人觉得“这网站是活人用心打磨的”，往往是藏在主线之外、克制又意外的小细节——比如鼠标停在某个有纪念意义的数字上时浮现的微弱星芒，或者角落里点开才能看见的一句俏皮注释。不强行塞到读者脸上，被偶然发现时才最有温度。</p>
+
+          <h2 id="sec-4">四、贯穿所有场景的底层基本功：视觉对齐与排版秩序</h2>
+          <p>就算交互再顺滑、文案再克制，只要排版和对齐差了那几像素，页面立刻就会透出一股廉价的“拼装感”。AI 写排版最大的死穴，是<strong>只认数学坐标，不认人眼感受</strong>。要把排版从“代码没报错”拉到“耐看、沉稳”，必须守住三条原则。</p>
+
+          <h3>原则一：信“视觉对齐”，不要迷信“数学居中”</h3>
+          <p>计算机是按矩形外框算中点的，但人眼是按图形的视觉重心和墨水分布来判断齐不齐的。遇到非对称图形或大小字混排，照搬标准居中一定会露怯。</p>
+          <ul>
+            <li><strong>异形图标的视觉重心偏移</strong>：一个向右指的三角形播放键，数学上放在圆形按钮正中心时，人眼看过去一定会觉得偏左，因为三角形的重心靠左。必须手动向右微调一两个像素，看着才算真的居中。</li>
+            <li><strong>嵌套圆角必须同心</strong>：大卡片里套小按钮、弹窗里套输入框时，如果内外层随手给一样的圆角半径，四个转角的缝隙就会一头粗一头细。让内层圆角等于外层圆角减去两层之间的间距，拐角才会顺眼。</li>
+            <li><strong>大标题与小正文的左侧视觉线</strong>：超大号标题字形左侧自带的细微留白，会让它在视觉上比下面的小号正文往里缩了一截。对大字号做极细微的向左补偿，整条垂直中轴线才会像刀切一样利落。</li>
+          </ul>
+
+          <h3>原则二：靠间距和字重建立层级，别靠画盒子硬隔</h3>
+          <p>AI 特别喜欢给每一组信息都套一层带底色、带边框、带阴影的卡片，结果页面变成“大盒子套中盒子、中盒子套小盒子”，边框线条比内容还抢眼。高级的排版靠<strong>间距的疏密关系</strong>和<strong>清晰的字体对比</strong>，让眼睛自然分出轻重缓急。</p>
+          <ul>
+            <li><strong>内部紧凑、外部疏离</strong>：标题和紧跟它的正文之间距离一定要小，两个独立模块之间的留白要明显拉大。只要疏密拉开了，根本不需要画分割线，人脑在半秒内就能分清归属关系。</li>
+            <li><strong>少用厚重卡片，多用克制的细线与小圆角</strong>：偏工具和工程气质的界面，拿掉浮夸的投影和大圆角，改用一像素细线和克制的小圆角，把空间还给内容本身。</li>
+            <li><strong>守住动态数字与阅读行宽的规矩</strong>：仪表盘、倒计时和表格里的数字必须启用等宽数字排版，否则数值一跳动，整行文字都会跟着左右乱晃；正文行宽也要克制，把一段字撑满宽屏读起来极其费眼。</li>
+          </ul>
+
+          <h3>原则三：减少对齐轴线，绝不放任文案和容器互相打架</h3>
+          <p>页面显得乱，往往不是元素太多，而是对齐的基准线太多——上面居中、中间左对齐、右下角又冒出一排右对齐，视线在屏幕里来回弹跳。同时，AI 极少测试极端长度的文案，换一句长点的中文，版面立刻崩坏。</p>
+          <ul>
+            <li><strong>整屏统一对齐基准</strong>：同一块视野内，尽量把元素收束到一到两条清晰的垂直对齐线上，减少无意义的居中和错落，版面瞬间就会沉稳下来。</li>
+            <li><strong>消灭孤字、硬折行与贴边撞墙</strong>：标题最后一行孤零零掉下一个字、按钮里的短词被挤成两行、文字快要贴到边框上，这些都是最显眼的半成品破绽，必须在写页面时直接用字数约束、安全内边距和省略规则兜住。</li>
+          </ul>
+
+          <h2 id="sec-5">五、用 AI 做出一流前端，真正拉开差距的是工作方式</h2>
+          <p>很多团队用 AI 写前端越写越像模板，不是因为模型不行，而是还在用“靠运气抽卡”的方式指挥 AI。在高频实战中，真正决定上限的是下面三个工程习惯：</p>
+          <p><strong>第一，把模糊审美翻译成硬性工程约束。</strong>对 AI 说“做得高级一点、丝滑一点、有设计感”几乎毫无用处，它只会给你套更多渐变和阴影。必须把要求拆解成模型能严格执行的规则：禁止装饰性三栏卡片、状态切换必须带阻尼过渡、多级菜单必须做安全三角区、能就地编辑就不许用弹窗、嵌套圆角保持同心。约束越具体，生成下限越高。</p>
+          <p><strong>第二，永远在真实浏览器里测手感，建立“生成—审视”的视觉闭环。</strong>AI 写出来的代码常常语法完美，一到真实环境立刻穿帮：嵌入其他平台时顶部被裁切、页面滚不动、装饰图挡住输入框、换个屏幕宽度排版挤成一团。每一版都必须拉起可交互原型，乱晃鼠标、猛滑滚轮、缩放窗口把边界打穿；如果使用编程智能体打磨界面，也可以配合开源的 Stageshow 技能包，把设计约束和自动逐帧视觉自检接进工作流里，逼着模型睁眼审视自己画出来的结果。</p>
+          <p><strong>第三，让 AI 负责生成速度，让人死守“删除权”。</strong>AI 天生倾向于做加法，给它十分钟，它能往页面里塞进二十个组件和十种动效。高水平 AI 编程里最有含金量的动作，往往不是让它“再多加点细节”，而是极速跑出原型之后，站在真实用户的视角上做残酷的减法——砍掉多余的小字、删掉不稳的特效、合并零散的交互、重写浮夸的文案。</p>
+          <p>当一个页面被删剪、打磨到最后，屏幕上留下的每一个元素、每一段过渡、每一句文字，都能清楚回答“它为什么非留在这里不可”时，所谓的“AI 味”自然就彻底消失了。</p>
+        </div>
+
+        <footer class="page-footer">
+          <button type="button" class="text-link" style="background:none;border-top:none;border-left:none;border-right:none;cursor:pointer;" id="article-back-bottom">← Back to Blog</button>
+          <span>XINGHAN PAN · 2026</span>
+        </footer>
+      </article>
+
+      <aside class="article-toc" aria-label="Table of contents">
+        <p class="toc-label">CONTENTS</p>
+        <div class="toc-list" id="toc-list">
+          <button type="button" class="toc-btn is-active" data-sec="sec-1">一、功能型产品 UI</button>
+          <button type="button" class="toc-btn" data-sec="sec-2">二、官网与文档站</button>
+          <button type="button" class="toc-btn" data-sec="sec-3">三、艺术与叙事类网站</button>
+          <button type="button" class="toc-btn" data-sec="sec-4">四、视觉对齐与排版秩序</button>
+          <button type="button" class="toc-btn" data-sec="sec-5">五、工作方式与删除权</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE 3: DEDICATED ABOUT & CONTACT PAGE
+       ============================================================ -->
+  <section class="page-view" id="view-about" aria-label="About and Contact">
+    <!-- Dedicated SVG Boiling-Line Filter (170ms stop-motion seed wobble, zero canvas) -->
+    <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+      <defs>
+        <filter id="locker-boil" x="-6%" y="-6%" width="112%" height="112%">
+          <feTurbulence id="lk-boil-turb" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.65" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+
+    <div class="lk-stage">
+      <header class="lk-header">
+        <h1 class="lk-title" id="lk-title">Xinghan's Studio Locker</h1>
+      </header>
+
+      <div class="lk-unit-wrap" id="lk-unit-wrap">
+        <div class="lk-bays">
+
+          <!-- ========== LOCKER 01: ABOUT & CRAFT ========== -->
+          <div class="lk-bay" data-bay="0">
+            <div class="lk-interior">
+              <div class="lk-shelf">
+                <div class="lk-item" data-note="about" tabindex="0" role="button" aria-label="Open About note">
+                  <!-- Hand-drawn Cobalt-Ink Passport & Student ID Notebook -->
+                  <svg viewBox="0 0 160 120" fill="none" stroke="#213A86" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M26 24 Q80 19 132 25 L136 98 Q82 103 24 97 Z" fill="#FAF8F2"/>
+                    <path d="M36 22 L36 98" stroke-width="1.8"/>
+                    <rect x="52" y="38" width="28" height="32" fill="#DCEAF6"/>
+                    <circle cx="66" cy="49" r="6" fill="#FAF8F2"/>
+                    <path d="M57 66 Q66 57 75 66"/>
+                    <path d="M88 44 L122 43 M88 54 L118 53 M88 64 L114 63 M52 82 L120 81" stroke-width="1.7"/>
+                    <path d="M28 92 L35 85 M28 84 L35 77 M28 76 L35 69" stroke-width="1.2" stroke-opacity="0.5"/>
+                  </svg>
+                  <span class="lk-item-tag" data-i18n-lk="tag-about">About Me</span>
+                </div>
+              </div>
+              <div class="lk-shelf">
+                <div class="lk-item" data-note="craft" tabindex="0" role="button" aria-label="Open Interests and Craft note">
+                  <!-- Hand-drawn Coffee Cup + Sketchbook + Cat Ear Doodle -->
+                  <svg viewBox="0 0 160 120" fill="none" stroke="#213A86" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 88 L98 86 L92 104 L18 105 Z" fill="#FAF8F2"/>
+                    <path d="M26 70 L102 68 L98 86 L22 88 Z" fill="#DCEAF6"/>
+                    <path d="M104 60 Q105 98 122 98 Q139 98 140 60 Z" fill="#FAF8F2"/>
+                    <path d="M140 68 Q152 68 151 80 Q150 90 139 89"/>
+                    <path d="M114 48 Q112 40 116 34 M126 46 Q124 38 128 32" stroke-width="1.6"/>
+                    <path d="M46 56 C44 40 50 32 60 32 C70 32 76 40 74 56 Z" fill="#FAF8F2"/>
+                    <path d="M48 36 L45 24 L56 32 M72 36 L75 24 L64 32"/>
+                    <circle cx="56" cy="43" r="1.8" fill="#213A86"/>
+                    <circle cx="64" cy="43" r="1.8" fill="#213A86"/>
+                  </svg>
+                  <span class="lk-item-tag" data-i18n-lk="tag-craft">Tastes &amp; Roots</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lk-door" data-door="0" role="button" tabindex="0" aria-label="Toggle Locker 01">
+              <div class="lk-door-front">
+                
+            <svg class="lk-door-svg" viewBox="0 0 260 480" preserveAspectRatio="none" fill="none" stroke="#213A86" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Wobbly inner frame -->
+              <path class="lk-draw" d="M12 14 Q130 10 248 15 Q251 240 247 466 Q130 470 13 465 Q9 240 12 14 Z" stroke-width="2.1" stroke-opacity="0.72"/>
+              <!-- Top ventilation louvers (hand-drawn slightly uneven) -->
+              <path class="lk-draw" d="M62 46 Q130 43 198 47" stroke-width="3.2"/>
+              <path class="lk-draw" d="M64 60 Q130 57 196 61" stroke-width="3.2"/>
+              <path class="lk-draw" d="M63 74 Q132 71 197 75" stroke-width="3.2"/>
+              <path class="lk-draw" d="M65 88 Q128 85 195 89" stroke-width="3.2"/>
+              <!-- Cross-hatching shadow under louvers -->
+              <path class="lk-draw" d="M66 51 L74 54 M96 50 L104 54 M130 50 L138 54 M164 51 L172 54 M184 52 L192 55" stroke-width="1.2" stroke-opacity="0.5"/>
+              <!-- Recessed hand-drawn handle on right edge -->
+              <path class="lk-draw" d="M214 212 Q230 211 236 214 Q238 242 235 270 Q224 272 214 269 Q211 240 214 212 Z" fill="#C4DCF0" stroke-width="2.4"/>
+              <path class="lk-draw" d="M224 226 Q226 242 224 256" stroke-width="3.2"/>
+              <circle class="lk-draw" cx="225" cy="200" r="4.5" fill="#FAF8F2" stroke-width="2"/>
+              <!-- Left door hinges -->
+              <path class="lk-draw" d="M4 98 L16 98 L16 124 L4 124" fill="#B7D4EC" stroke-width="2.2"/>
+              <path class="lk-draw" d="M4 352 L16 352 L16 378 L4 378" fill="#B7D4EC" stroke-width="2.2"/>
+              <!-- Bottom louvers -->
+              <path class="lk-draw" d="M64 388 Q130 385 196 389" stroke-width="3.0"/>
+              <path class="lk-draw" d="M63 402 Q132 399 197 403" stroke-width="3.0"/>
+              <path class="lk-draw" d="M65 416 Q128 413 195 417" stroke-width="3.0"/>
+              <!-- Subtle ballpoint corner cross-hatching -->
+              <path class="lk-draw" d="M18 456 L30 444 M26 458 L42 442 M38 458 L50 446" stroke-width="1.2" stroke-opacity="0.45"/>
+            </svg>
+                <span class="lk-door-num">01</span>
+                <span class="lk-door-label" data-i18n-lk="door-0">ABOUT</span>
+
+                <!-- Draggable Hand-Drawn Stickers on Door 01 -->
+                <div class="lk-sticker" style="left:18px;top:116px;width:62px;" data-init-rot="-6">
+                  <svg viewBox="0 0 80 76" fill="none" stroke="#213A86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 60 C12 36 20 22 40 22 C60 22 68 36 64 60 Z" fill="#FAF8F2"/>
+                    <path d="M22 26 L16 8 L34 21 M58 26 L64 8 L46 21" fill="#FAF8F2"/>
+                    <circle cx="32" cy="39" r="2.6" fill="#213A86"/>
+                    <circle cx="48" cy="39" r="2.6" fill="#213A86"/>
+                    <path d="M37 46 Q40 50 43 46"/>
+                    <path d="M12 42 L22 43 M12 49 L22 48 M58 43 L68 42 M58 48 L68 49" stroke-width="1.6"/>
+                  </svg>
+                </div>
+
+                <div class="lk-sticker" style="left:64px;top:222px;width:58px;" data-init-rot="-4">
+                  <svg viewBox="0 0 76 76" fill="none" stroke="#213A86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M38 10 L44 28 L64 29 L48 41 L54 60 L38 49 L22 60 L28 41 L12 29 L32 28 Z" fill="#FBECC8"/>
+                    <path d="M32 34 L36 38 M42 36 L46 32" stroke-width="1.4"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== LOCKER 02: SKILLS & SELECTED WORK ========== -->
+          <div class="lk-bay" data-bay="1">
+            <div class="lk-interior">
+              <div class="lk-shelf">
+                <div class="lk-item" data-note="skills" tabindex="0" role="button" aria-label="Open Skills note">
+                  <!-- Hand-drawn Vinyl Record Player ("SKILLS", inspired by center locker!) -->
+                  <svg viewBox="0 0 164 118" fill="none" stroke="#213A86" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 42 Q82 38 148 42 L152 94 Q82 99 12 94 Z" fill="#FAF8F2"/>
+                    <path d="M22 40 L26 20 Q82 16 138 20 L142 40" fill="#DCEAF6"/>
+                    <ellipse cx="74" cy="68" rx="34" ry="18" fill="#213A86" fill-opacity="0.14"/>
+                    <ellipse cx="74" cy="68" rx="22" ry="11"/>
+                    <ellipse cx="74" cy="68" rx="8" ry="4" fill="#FAF8F2"/>
+                    <path d="M126 52 L106 72" stroke-width="2.6"/>
+                    <circle cx="128" cy="52" r="5" fill="#FAF8F2"/>
+                    <circle cx="132" cy="82" r="4" fill="#FAF8F2"/>
+                    <path d="M40 30 L124 30" stroke-width="1.5" stroke-dasharray="4 4"/>
+                  </svg>
+                  <span class="lk-item-tag" data-i18n-lk="tag-skills">Skills</span>
+                </div>
+              </div>
+              <div class="lk-shelf">
+                <div class="lk-item" data-note="work" tabindex="0" role="button" aria-label="Open Selected Work note">
+                  <!-- Hand-drawn Selected Work Crate & Stacked Books -->
+                  <svg viewBox="0 0 164 118" fill="none" stroke="#213A86" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 44 Q82 40 142 44 L138 102 Q82 106 26 102 Z" fill="#FBECC8"/>
+                    <path d="M24 62 Q82 59 140 62 M25 82 Q82 79 139 82" stroke-width="1.8"/>
+                    <path d="M36 43 L38 18 L54 18 L54 43 M58 43 L60 12 L78 14 L76 43 M84 43 L88 20 L108 22 L104 43 M112 43 L118 24 L130 26 L124 43" fill="#FAF8F2"/>
+                    <rect x="54" y="66" width="56" height="14" fill="#FAF8F2"/>
+                    <path d="M62 73 L102 73" stroke-width="2"/>
+                  </svg>
+                  <span class="lk-item-tag" data-i18n-lk="tag-work">Selected Work</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lk-door" data-door="1" role="button" tabindex="0" aria-label="Toggle Locker 02">
+              <div class="lk-door-front">
+                
+            <svg class="lk-door-svg" viewBox="0 0 260 480" preserveAspectRatio="none" fill="none" stroke="#213A86" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Wobbly inner frame -->
+              <path class="lk-draw" d="M12 14 Q130 10 248 15 Q251 240 247 466 Q130 470 13 465 Q9 240 12 14 Z" stroke-width="2.1" stroke-opacity="0.72"/>
+              <!-- Top ventilation louvers (hand-drawn slightly uneven) -->
+              <path class="lk-draw" d="M62 46 Q130 43 198 47" stroke-width="3.2"/>
+              <path class="lk-draw" d="M64 60 Q130 57 196 61" stroke-width="3.2"/>
+              <path class="lk-draw" d="M63 74 Q132 71 197 75" stroke-width="3.2"/>
+              <path class="lk-draw" d="M65 88 Q128 85 195 89" stroke-width="3.2"/>
+              <!-- Cross-hatching shadow under louvers -->
+              <path class="lk-draw" d="M66 51 L74 54 M96 50 L104 54 M130 50 L138 54 M164 51 L172 54 M184 52 L192 55" stroke-width="1.2" stroke-opacity="0.5"/>
+              <!-- Recessed hand-drawn handle on right edge -->
+              <path class="lk-draw" d="M214 212 Q230 211 236 214 Q238 242 235 270 Q224 272 214 269 Q211 240 214 212 Z" fill="#C4DCF0" stroke-width="2.4"/>
+              <path class="lk-draw" d="M224 226 Q226 242 224 256" stroke-width="3.2"/>
+              <circle class="lk-draw" cx="225" cy="200" r="4.5" fill="#FAF8F2" stroke-width="2"/>
+              <!-- Left door hinges -->
+              <path class="lk-draw" d="M4 98 L16 98 L16 124 L4 124" fill="#B7D4EC" stroke-width="2.2"/>
+              <path class="lk-draw" d="M4 352 L16 352 L16 378 L4 378" fill="#B7D4EC" stroke-width="2.2"/>
+              <!-- Bottom louvers -->
+              <path class="lk-draw" d="M64 388 Q130 385 196 389" stroke-width="3.0"/>
+              <path class="lk-draw" d="M63 402 Q132 399 197 403" stroke-width="3.0"/>
+              <path class="lk-draw" d="M65 416 Q128 413 195 417" stroke-width="3.0"/>
+              <!-- Subtle ballpoint corner cross-hatching -->
+              <path class="lk-draw" d="M18 456 L30 444 M26 458 L42 442 M38 458 L50 446" stroke-width="1.2" stroke-opacity="0.45"/>
+            </svg>
+                <span class="lk-door-num">02</span>
+                <span class="lk-door-label" data-i18n-lk="door-1">SKILLS &amp; WORK</span>
+
+                <!-- Draggable Hand-Drawn Stickers on Door 02 -->
+                <div class="lk-sticker" style="left:18px;top:118px;width:74px;" data-init-rot="-3">
+                  <svg viewBox="0 0 96 58" fill="none" stroke="#213A86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 10 Q48 6 88 12 L84 48 Q46 53 10 46 Z" fill="#FBECC8"/>
+                    <text x="48" y="34" text-anchor="middle" font-family="Caveat, cursive" font-size="21" font-weight="700" fill="#213A86" stroke="none">BUILD FREE</text>
+                  </svg>
+                </div>
+                <div class="lk-sticker" style="left:78px;top:196px;width:60px;" data-init-rot="7">
+                  <svg viewBox="0 0 80 76" fill="none" stroke="#213A86" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 42 L68 14 L50 64 L36 44 Z" fill="#FAF8F2"/>
+                    <path d="M68 14 L36 44 L34 58 L43 49"/>
+                  </svg>
+                </div>
+                <div class="lk-sticker" style="left:20px;top:248px;width:64px;" data-init-rot="-5">
+                  <svg viewBox="0 0 86 68" fill="none" stroke="#213A86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 14 L68 14 L72 52 L14 52 Z" fill="#FAF8F2"/>
+                    <path d="M24 24 L40 34 L24 42 M46 42 L62 42" stroke-width="2.4"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== LOCKER 03: BEYOND WORK ========== -->
+          <div class="lk-bay" data-bay="2">
+            <div class="lk-interior">
+              <!-- Top Shelf: Locker Cork Pinboard with 4 Fun-Fact Sticky Notes -->
+              <div class="lk-shelf lk-board-shelf">
+                <div class="lk-pinboard lk-item" aria-label="Fun facts pinboard">
+                  <span class="lk-pinboard-head" data-i18n-lk="ff-board-head">FUN FACTS</span>
+                  <button type="button" class="lk-ff-note" data-note="ff1" style="background:#FDF2B8;--ff-rot:-3.6deg;--pin-col:#C84B31;" aria-label="Open fun fact 01">
+                    <span class="lk-ff-num">01</span>
+                  </button>
+                  <button type="button" class="lk-ff-note" data-note="ff2" style="background:#D9ECFA;--ff-rot:3.2deg;--pin-col:#213A86;" aria-label="Open fun fact 02">
+                    <span class="lk-ff-num">02</span>
+                  </button>
+                  <button type="button" class="lk-ff-note" data-note="ff3" style="background:#FADFD4;--ff-rot:2.4deg;--pin-col:#D17B2A;" aria-label="Open fun fact 03">
+                    <span class="lk-ff-num">03</span>
+                  </button>
+                  <button type="button" class="lk-ff-note" data-note="ff4" style="background:#DEF2DF;--ff-rot:-2.8deg;--pin-col:#3B7A57;" aria-label="Open fun fact 04">
+                    <span class="lk-ff-num">04</span>
+                  </button>
+                  <button type="button" class="lk-ff-note" data-note="ff5" style="background:#EFE3F7;--ff-rot:-2.1deg;--pin-col:#6B4C9A;" aria-label="Open fun fact 05">
+                    <span class="lk-ff-num">05</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Bottom Shelf: Realistic Physical Locker Cubby (Leaning Racket + Standing/Stacked Books + Radio + Tilted Phone) -->
+              <div class="lk-shelf lk-cubby-shelf">
+                <div class="lk-cubby-stage">
+                  <!-- 1. Sport: Tall Squash Racket leaning realistically against the left locker wall + Football & Squash ball at base -->
+                  <div class="lk-item lk-cubby-prop lk-prop-sport" data-note="sports" tabindex="0" role="button" aria-label="Sport note">
+                    <svg viewBox="0 0 82 132" fill="none" stroke="#213A86" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" style="width:100%;">
+                      <!-- Contact shadow on locker floor -->
+                      <ellipse cx="44" cy="124" rx="28" ry="5" fill="#213A86" fill-opacity="0.16" stroke="none"/>
+                      <!-- Squash Racket leaning tall against left inner wall -->
+                      <g transform="rotate(-11 32 76)">
+                        <ellipse cx="28" cy="34" rx="17" ry="26" fill="#FAF8F2" stroke-width="2.3"/>
+                        <path d="M17 18 L17 50 M23 11 L23 57 M28 9 L28 59 M33 11 L33 57 M39 18 L39 50" stroke-width="0.95" stroke-opacity="0.58"/>
+                        <path d="M12 24 L44 24 M11 33 L45 33 M12 42 L44 42 M15 50 L41 50" stroke-width="0.95" stroke-opacity="0.58"/>
+                        <path d="M19 56 L25 78 L31 78 L37 56" fill="#DCEAF6"/>
+                        <path d="M25 78 L24 121 L32 121 L31 78 Z" fill="#FBECC8"/>
+                        <path d="M24 90 L32 87 M24 99 L32 96 M24 108 L32 105 M24 116 L32 113" stroke-width="1.35"/>
+                      </g>
+                      <!-- Football resting right at the base -->
+                      <circle cx="57" cy="106" r="16.5" fill="#FAF8F2" stroke-width="2.1"/>
+                      <polygon points="57,99 63,103 60.5,110 53.5,110 51,103" fill="#213A86" fill-opacity="0.82"/>
+                      <path d="M57 99 L57 89.5 M63 103 L72 99.5 M60.5 110 L66 118.5 M53.5 110 L48 118.5 M51 103 L42 99.5" stroke-width="1.35"/>
+                      <!-- Tiny double-yellow-dot squash ball -->
+                      <circle cx="33" cy="119" r="4.6" fill="#213A86"/>
+                      <circle cx="31.8" cy="118.2" r="0.95" fill="#FBECC8" stroke="none"/>
+                      <circle cx="34.2" cy="118.2" r="0.95" fill="#FBECC8" stroke="none"/>
+                    </svg>
+                    <span class="lk-item-tag" data-i18n-lk="tag-sports">Sport</span>
+                  </div>
+
+                  <!-- 2. Books: Upright standing books + diagonally leaning book + flat front book (real shelf placement!) -->
+                  <div class="lk-item lk-cubby-prop lk-prop-books" data-note="books" tabindex="0" role="button" aria-label="Open Book Stack">
+                    <svg viewBox="0 0 86 106" fill="none" stroke="#213A86" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width:100%;">
+                      <ellipse cx="43" cy="99" rx="36" ry="4.5" fill="#213A86" fill-opacity="0.16" stroke="none"/>
+                      <!-- Standing tall hardcover 1 -->
+                      <rect x="8" y="24" width="14" height="72" rx="2" fill="#DCEAF6"/>
+                      <path d="M11 36 L19 36 M11 78 L19 78" stroke-width="1.3"/>
+                      <!-- Standing medium hardcover 2 -->
+                      <rect x="22" y="34" width="13" height="62" rx="2" fill="#FBECC8"/>
+                      <path d="M25 48 L32 48 M25 82 L32 82" stroke-width="1.3"/>
+                      <!-- Standing slender book 3 -->
+                      <rect x="35" y="28" width="11" height="68" rx="1.8" fill="#F5D8CE"/>
+                      <path d="M38 40 L43 40" stroke-width="1.3"/>
+                      <!-- Leaning book resting diagonally against the standing row -->
+                      <g transform="rotate(19 53 66)">
+                        <rect x="49" y="36" width="13" height="60" rx="2" fill="#FAF8F2"/>
+                        <path d="M52 48 L59 48 M52 54 L59 54" stroke-width="1.2"/>
+                      </g>
+                      <!-- Flat paperback resting in front with ribbon bookmark -->
+                      <path d="M40 86 L80 84 L82 96 L42 97 Z" fill="#E3EFE3"/>
+                      <path d="M48 91 L72 90" stroke-width="1.2"/>
+                      <path d="M70 84 L73 76 L76 84" fill="#C84B31" stroke="#213A86" stroke-width="1.2"/>
+                    </svg>
+                    <span class="lk-item-tag" data-i18n-lk="tag-books">Books</span>
+                  </div>
+
+                  <!-- 3. Vintage Radio sitting solidly on the locker shelf -->
+                  <div class="lk-item lk-cubby-prop lk-prop-radio" data-note="radio" tabindex="0" role="button" aria-label="Open Radio Playlist">
+                    <svg viewBox="0 0 74 88" fill="none" stroke="#213A86" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width:100%;">
+                      <ellipse cx="37" cy="81" rx="28" ry="4" fill="#213A86" fill-opacity="0.16" stroke="none"/>
+                      <!-- Telescopic antenna angled up -->
+                      <path d="M18 35 L54 10" stroke-width="1.8"/>
+                      <circle cx="55.5" cy="9" r="2.4" fill="#FBECC8"/>
+                      <!-- Radio chassis -->
+                      <rect x="8" y="35" width="58" height="44" rx="6" fill="#FAF8F2"/>
+                      <rect x="13" y="42" width="27" height="29" rx="3.5" fill="#DCEAF6"/>
+                      <path d="M17 48 L36 48 M17 54 L36 54 M17 60 L36 60 M17 66 L36 66" stroke-width="1.2"/>
+                      <circle cx="52" cy="50" r="6.5" fill="#FBECC8"/>
+                      <path d="M52 50 L56 46" stroke-width="1.5"/>
+                      <circle cx="52" cy="64" r="4" fill="#DCEAF6"/>
+                    </svg>
+                    <span class="lk-item-tag" data-i18n-lk="tag-radio">Radio</span>
+                  </div>
+
+                  <!-- 4. Pocket Phone propped naturally against the right wall -->
+                  <div class="lk-item lk-cubby-prop lk-prop-phone" data-phone="1" tabindex="0" role="button" aria-label="Pick up interactive phone">
+                    <svg viewBox="0 0 54 78" fill="none" stroke="#213A86" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width:100%;">
+                      <ellipse cx="27" cy="72" rx="17" ry="3.5" fill="#213A86" fill-opacity="0.16" stroke="none"/>
+                      <g transform="rotate(7 27 40)">
+                        <rect x="11" y="10" width="32" height="58" rx="6.5" fill="#213A86"/>
+                        <rect x="14.5" y="14.5" width="25" height="49" rx="4" fill="#FAF8F2"/>
+                        <rect x="17.5" y="19.5" width="8.5" height="8.5" rx="2" fill="#FBECC8"/>
+                        <rect x="28" y="19.5" width="8.5" height="8.5" rx="2" fill="#DCEAF6"/>
+                        <rect x="17.5" y="31" width="19" height="12" rx="2.5" fill="#F5D8CE"/>
+                        <path d="M21 51 L33 51" stroke-width="2"/>
+                      </g>
+                      <path d="M7 17 L3 13 M47 16 L51 12" stroke-width="1.5" stroke="#A6432B"/>
+                    </svg>
+                    <span class="lk-item-tag" data-i18n-lk="tag-phone">Phone</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lk-door" data-door="2" role="button" tabindex="0" aria-label="Toggle Locker 03">
+              <div class="lk-door-front">
+            <svg class="lk-door-svg" viewBox="0 0 260 480" preserveAspectRatio="none" fill="none" stroke="#213A86" stroke-linecap="round" stroke-linejoin="round">
+              <path class="lk-draw" d="M12 14 Q130 10 248 15 Q251 240 247 466 Q130 470 13 465 Q9 240 12 14 Z" stroke-width="2.1" stroke-opacity="0.72"/>
+              <path class="lk-draw" d="M62 46 Q130 43 198 47" stroke-width="3.2"/>
+              <path class="lk-draw" d="M64 60 Q130 57 196 61" stroke-width="3.2"/>
+              <path class="lk-draw" d="M63 74 Q132 71 197 75" stroke-width="3.2"/>
+              <path class="lk-draw" d="M65 88 Q128 85 195 89" stroke-width="3.2"/>
+              <path class="lk-draw" d="M66 51 L74 54 M96 50 L104 54 M130 50 L138 54 M164 51 L172 54 M184 52 L192 55" stroke-width="1.2" stroke-opacity="0.5"/>
+              <path class="lk-draw" d="M214 212 Q230 211 236 214 Q238 242 235 270 Q224 272 214 269 Q211 240 214 212 Z" fill="#C4DCF0" stroke-width="2.4"/>
+              <path class="lk-draw" d="M224 226 Q226 242 224 256" stroke-width="3.2"/>
+              <circle class="lk-draw" cx="225" cy="200" r="4.5" fill="#FAF8F2" stroke-width="2"/>
+              <path class="lk-draw" d="M4 98 L16 98 L16 124 L4 124" fill="#B7D4EC" stroke-width="2.2"/>
+              <path class="lk-draw" d="M4 352 L16 352 L16 378 L4 378" fill="#B7D4EC" stroke-width="2.2"/>
+              <path class="lk-draw" d="M64 388 Q130 385 196 389" stroke-width="3.0"/>
+              <path class="lk-draw" d="M63 402 Q132 399 197 403" stroke-width="3.0"/>
+              <path class="lk-draw" d="M65 416 Q128 413 195 417" stroke-width="3.0"/>
+              <path class="lk-draw" d="M18 456 L30 444 M26 458 L42 442 M38 458 L50 446" stroke-width="1.2" stroke-opacity="0.45"/>
+            </svg>
+                <span class="lk-door-num">03</span>
+                <span class="lk-door-label" data-i18n-lk="door-2">BEYOND WORK</span>
+
+                <!-- Draggable Hand-Drawn Stickers on Door 03 -->
+                <div class="lk-sticker" style="left:20px;top:120px;width:62px;" data-init-rot="-5">
+                  <svg viewBox="0 0 76 76" fill="none" stroke="#213A86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="38" cy="38" r="24" fill="#FAF8F2"/>
+                    <path d="M38 18 L43 33 L58 38 L43 43 L38 58 L33 43 L18 38 L33 33 Z" fill="#FBECC8"/>
+                    <circle cx="38" cy="38" r="3" fill="#213A86"/>
+                  </svg>
+                </div>
+                <div class="lk-sticker" style="left:66px;top:198px;width:72px;" data-init-rot="6">
+                  <svg viewBox="0 0 92 54" fill="none" stroke="#213A86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 12 Q46 8 86 13 L84 44 Q46 48 8 43 Z" fill="#FAF8F2"/>
+                    <text x="46" y="33" text-anchor="middle" font-family="Caveat, cursive" font-size="19" font-weight="700" fill="#213A86" stroke="none">OFF DUTY</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== LOCKER 04: CONTACT & LINKS ========== -->
+          <div class="lk-bay" data-bay="3">
+            <div class="lk-interior">
+              <div class="lk-shelf">
+                <div class="lk-item" data-note="contact" tabindex="0" role="button" aria-label="Open Contact note">
+                  <!-- Hand-drawn Classic Typewriter ("CONTACT", inspired by ref!) -->
+                  <svg viewBox="0 0 164 118" fill="none" stroke="#213A86" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M46 18 L118 18 L116 54 L48 54 Z" fill="#FAF8F2"/>
+                    <path d="M58 30 L106 30 M58 40 L94 40" stroke-width="1.6"/>
+                    <path d="M22 54 Q82 50 142 54 L148 98 Q82 103 16 98 Z" fill="#DCEAF6"/>
+                    <path d="M30 66 L134 66" stroke-width="2.4"/>
+                    <circle cx="44" cy="78" r="4" fill="#FAF8F2"/><circle cx="60" cy="78" r="4" fill="#FAF8F2"/>
+                    <circle cx="76" cy="78" r="4" fill="#FAF8F2"/><circle cx="92" cy="78" r="4" fill="#FAF8F2"/>
+                    <circle cx="108" cy="78" r="4" fill="#FAF8F2"/><circle cx="122" cy="78" r="4" fill="#FAF8F2"/>
+                    <path d="M54 90 L110 90" stroke-width="3.2"/>
+                  </svg>
+                  <span class="lk-item-tag" data-i18n-lk="tag-contact">Contact</span>
+                </div>
+              </div>
+              <div class="lk-shelf">
+                <div class="lk-item" data-note="links" tabindex="0" role="button" aria-label="Open Links postcard">
+                  <!-- Hand-drawn Postcard & Stamp Stack ("LINKS") -->
+                  <svg viewBox="0 0 164 118" fill="none" stroke="#213A86" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M24 30 Q84 26 140 31 L138 96 Q82 100 22 95 Z" fill="#FAF8F2"/>
+                    <path d="M84 36 L84 88" stroke-width="1.6" stroke-dasharray="3 3"/>
+                    <rect x="112" y="38" width="18" height="22" fill="#FBECC8"/>
+                    <path d="M94 72 L128 72 M94 82 L124 82" stroke-width="1.7"/>
+                    <path d="M34 48 L56 64 L76 48 M34 48 L76 48 L76 76 L34 76 Z" fill="#DCEAF6"/>
+                  </svg>
+                  <span class="lk-item-tag" data-i18n-lk="tag-links">Links &amp; Mail</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lk-door" data-door="3" role="button" tabindex="0" aria-label="Toggle Locker 04">
+              <div class="lk-door-front">
+                
+            <svg class="lk-door-svg" viewBox="0 0 260 480" preserveAspectRatio="none" fill="none" stroke="#213A86" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Wobbly inner frame -->
+              <path class="lk-draw" d="M12 14 Q130 10 248 15 Q251 240 247 466 Q130 470 13 465 Q9 240 12 14 Z" stroke-width="2.1" stroke-opacity="0.72"/>
+              <!-- Top ventilation louvers (hand-drawn slightly uneven) -->
+              <path class="lk-draw" d="M62 46 Q130 43 198 47" stroke-width="3.2"/>
+              <path class="lk-draw" d="M64 60 Q130 57 196 61" stroke-width="3.2"/>
+              <path class="lk-draw" d="M63 74 Q132 71 197 75" stroke-width="3.2"/>
+              <path class="lk-draw" d="M65 88 Q128 85 195 89" stroke-width="3.2"/>
+              <!-- Cross-hatching shadow under louvers -->
+              <path class="lk-draw" d="M66 51 L74 54 M96 50 L104 54 M130 50 L138 54 M164 51 L172 54 M184 52 L192 55" stroke-width="1.2" stroke-opacity="0.5"/>
+              <!-- Recessed hand-drawn handle on right edge -->
+              <path class="lk-draw" d="M214 212 Q230 211 236 214 Q238 242 235 270 Q224 272 214 269 Q211 240 214 212 Z" fill="#C4DCF0" stroke-width="2.4"/>
+              <path class="lk-draw" d="M224 226 Q226 242 224 256" stroke-width="3.2"/>
+              <circle class="lk-draw" cx="225" cy="200" r="4.5" fill="#FAF8F2" stroke-width="2"/>
+              <!-- Left door hinges -->
+              <path class="lk-draw" d="M4 98 L16 98 L16 124 L4 124" fill="#B7D4EC" stroke-width="2.2"/>
+              <path class="lk-draw" d="M4 352 L16 352 L16 378 L4 378" fill="#B7D4EC" stroke-width="2.2"/>
+              <!-- Bottom louvers -->
+              <path class="lk-draw" d="M64 388 Q130 385 196 389" stroke-width="3.0"/>
+              <path class="lk-draw" d="M63 402 Q132 399 197 403" stroke-width="3.0"/>
+              <path class="lk-draw" d="M65 416 Q128 413 195 417" stroke-width="3.0"/>
+              <!-- Subtle ballpoint corner cross-hatching -->
+              <path class="lk-draw" d="M18 456 L30 444 M26 458 L42 442 M38 458 L50 446" stroke-width="1.2" stroke-opacity="0.45"/>
+            </svg>
+                <span class="lk-door-num">04</span>
+                <span class="lk-door-label" data-i18n-lk="door-3">CONTACT</span>
+
+                <!-- Draggable Hand-Drawn Stickers on Door 03 -->
+                <div class="lk-sticker" style="left:18px;top:116px;width:60px;" data-init-rot="5">
+                  <svg viewBox="0 0 78 78" fill="none" stroke="#213A86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="39" cy="34" r="10" fill="#DCEAF6"/>
+                    <path d="M39 10 Q45 20 39 24 Q33 20 39 10 Z M58 20 Q54 30 47 28 Q50 20 58 20 Z M62 39 Q52 44 49 38 Q54 32 62 39 Z M52 54 Q43 52 43 44 Q50 45 52 54 Z M26 54 Q28 45 35 44 Q35 52 26 54 Z M16 39 Q24 32 29 38 Q26 44 16 39 Z M20 20 Q28 20 31 28 Q24 30 20 20 Z" fill="#FAF8F2"/>
+                    <path d="M39 44 Q38 60 32 70" stroke-width="2.2"/>
+                  </svg>
+                </div>
+                <div class="lk-sticker" style="left:72px;top:172px;width:66px;" data-init-rot="-6">
+                  <svg viewBox="0 0 88 54" fill="none" stroke="#213A86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 12 Q44 8 82 13 L80 44 Q44 48 8 43 Z" fill="#FAF8F2"/>
+                    <text x="44" y="33" text-anchor="middle" font-family="Caveat, cursive" font-size="22" font-weight="700" fill="#213A86" stroke="none">SAY HI :)</text>
+                  </svg>
+                </div>
+                <div class="lk-sticker" style="left:28px;top:242px;width:58px;" data-init-rot="4">
+                  <svg viewBox="0 0 76 76" fill="none" stroke="#213A86" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 48 C18 32 24 22 38 22 C52 22 58 32 54 48 L50 60 L26 60 Z" fill="#FAF8F2"/>
+                    <path d="M20 26 C12 28 12 40 20 42 M56 26 C64 28 64 40 56 42"/>
+                    <circle cx="32" cy="36" r="2.2" fill="#213A86"/>
+                    <circle cx="44" cy="36" r="2.2" fill="#213A86"/>
+                    <path d="M36 42 Q38 45 40 42"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Interactive Pocket Phone Modal (Games · Anime · Shows) -->
+    <div class="lk-phone-backdrop" id="lk-phone-backdrop" aria-hidden="true">
+      <div class="lk-phone-device" role="dialog" aria-modal="true" aria-label="Xinghan's Pocket Phone">
+        <div class="lk-phone-screen">
+          <div class="lk-phone-status">
+            <span>HKG · 5G</span>
+            <span class="lk-phone-notch" aria-hidden="true"></span>
+            <button type="button" class="lk-phone-close" id="lk-phone-close" aria-label="Put phone down">✕</button>
+          </div>
+          <div class="lk-phone-tabs" id="lk-phone-tabs">
+            <button type="button" class="lk-phone-tab is-active" data-ptab="games">🎮 Games</button>
+            <button type="button" class="lk-phone-tab" data-ptab="anime">📺 Anime</button>
+            <button type="button" class="lk-phone-tab" data-ptab="movies">🎬 Films</button>
+          </div>
+          <div class="lk-phone-content" id="lk-phone-content"></div>
+          <div class="lk-phone-homebar" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hand-Drawn Note / Postcard Popup -->
+    <div class="lk-note-backdrop" id="lk-note-backdrop" aria-hidden="true">
+      <div class="lk-note-paper" id="lk-note-paper" role="dialog" aria-modal="true">
+        <span class="lk-note-tape" aria-hidden="true"></span>
+        <button type="button" class="lk-note-close" id="lk-note-close" aria-label="Close note">✕</button>
+        <p class="lk-note-kicker" id="lk-note-kicker">LOCKER NOTE</p>
+        <h2 class="lk-note-title" id="lk-note-title">About Xinghan</h2>
+        <div class="lk-note-body" id="lk-note-body"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       OPENING WHITE PAPER + ACES POROUS-CHAR WEBGL FIRE BURN
+       ============================================================ -->
+  <div id="paper-stage" aria-label="Opening paper">
+    <canvas id="burn-gl" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block;"></canvas>
+    <canvas id="burn-canvas"></canvas>
+    <div class="paper-terminal-wrap" id="paper-terminal-wrap">
+      <div class="paper-terminal" id="paper-terminal"></div>
+    </div>
+  </div>
+
+
+
+
+  <!-- CONTINUOUS SCROLL-CHOREOGRAPHED 3 STICKY NOTES (Notebook -> Converge -> Center Stack -> Flip!) -->
+  <div id="jz-flying-notes-layer" aria-label="3 things I keep doing">
+    <div class="jz-fly-note" id="jz-fly-note-0" data-shape="spiral" data-idx="0">
+      <div class="jz-fly-inner">
+        <p class="jz-stack-num">1</p>
+        <p class="jz-stack-txt" id="jz-stack-txt-0">Model architectures</p>
+      </div>
+      <svg class="jz-fly-sparks" viewBox="0 0 260 190" fill="none" stroke="#A6432B" stroke-width="2.2" stroke-linecap="round">
+        <path d="M40 12 L30 0 M130 8 L130 0 M220 14 L232 2 M12 90 L0 88 M248 92 L260 88"/>
+      </svg>
+    </div>
+    <div class="jz-fly-note" id="jz-fly-note-1" data-shape="torn" data-idx="1">
+      <div class="jz-fly-inner">
+        <p class="jz-stack-num">2</p>
+        <p class="jz-stack-txt" id="jz-stack-txt-1">Trustworthy agents</p>
+      </div>
+      <svg class="jz-fly-sparks" viewBox="0 0 260 190" fill="none" stroke="#A6432B" stroke-width="2.2" stroke-linecap="round">
+        <path d="M40 12 L30 0 M130 8 L130 0 M220 14 L232 2 M12 90 L0 88 M248 92 L260 88"/>
+      </svg>
+    </div>
+    <div class="jz-fly-note" id="jz-fly-note-2" data-shape="kraft" data-idx="2">
+      <div class="jz-fly-inner">
+        <svg class="jz-paperclip" viewBox="0 0 24 38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M8 10 L8 27 C8 32 16 32 16 27 L16 8 C16 3 6 3 6 8 L6 23 C6 26 12 26 12 23 L12 11"/>
+        </svg>
+        <p class="jz-stack-num">3</p>
+        <p class="jz-stack-txt" id="jz-stack-txt-2">Tactile web &amp; UI</p>
+      </div>
+      <svg class="jz-fly-sparks" viewBox="0 0 260 190" fill="none" stroke="#A6432B" stroke-width="2.2" stroke-linecap="round">
+        <path d="M40 12 L30 0 M130 8 L130 0 M220 14 L232 2 M12 90 L0 88 M248 92 L260 88"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/src/site/app.js"></script>
+</body>
 </html>
