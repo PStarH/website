@@ -1182,8 +1182,13 @@
       setT("jz-stack-sub-1", "LangChain · Claude Code Subagents", "LangChain 安全 · Claude Code 子智能体");
       setT("jz-stack-sub-2", "No AI Slop · Vue 3.6 Vapor Mode", "去 AI 味前端原则 · Vue 3.6 Vapor");
       setT("jz-three-legend", "01 Model Architecture · 02 Trustworthy Agents · 03 Frontend Craft", "01 拆解模型架构 · 02 打磨智能体 · 03 琢磨前端质感");
-      setT("jz-check-kicker", "Always building & writing.", "一直在写，也一直在造。");
+      setT("jz-check-kicker", "Saw my blog and want to talk?", "看了我的 Blog，想聊聊？");
       setT("jz-check-lead", "Always happy to trade notes on model architectures, trustworthy agents, or tactile interfaces — drop by anytime.", "无论是模型底层架构、智能体工程，还是有手感的前端界面，都欢迎随时来聊聊。");
+      setT("jz-check-quiz-title", "A quick check", "先问三个问题");
+      setT("jz-check-q1", "Is it useful to people's everyday lives?", "你的点子对人们的日常生活实用吗？");
+      setT("jz-check-q2", "Does it bring a genuinely new angle?", "它有没有带来新的角度或创新？");
+      setT("jz-check-q3", "Do you need help building it?", "你需要帮助把它做出来吗？");
+      setT("jz-check-q4", "All of it is welcome — let's talk.", "都可以来聊。");
       setT("jz-chat-btn", "let's chat!", "来聊聊天！");
       setT("jz-sketch-file", "UNTITLED.MD", "未命名.MD");
       setT("jz-check-cap", "OPEN NOTEBOOK · HKG ↔ SZX", "摊开的手账 · 香港 ↔ 深圳");
@@ -5353,14 +5358,14 @@
             "The Three-Body Problem",
             "The Giver",
             "Scythe",
-            "With Her Eyes (Liu Cixin I)",
-            "The Sea of Dreams (Liu Cixin II)",
-            "Full-Spectrum Barrage Jamming",
-            "朝闻道",
-            "The Poetry Cloud",
-            "The Wandering Earth",
-            "Taking Care of God",
-            "Supernova Era",
+            "With Her Eyes — Liu Cixin short fiction I",
+            "- Full-Spectrum Barrage Jamming",
+            "- 朝闻道",
+            "- The Poetry Cloud",
+            "The Sea of Dreams — Liu Cixin short fiction II",
+            "- The Wandering Earth",
+            "- Taking Care of God",
+            "- Supernova Era",
             "Project Hail Mary",
             "Stories of Your Life and Others",
             "Exhalation",
@@ -5378,13 +5383,13 @@
             "The Giver（记忆传授人）",
             "Scythe",
             "带上她的眼睛（刘慈欣短篇集Ⅰ）",
+            "- 全频带阻塞干扰",
+            "- 朝闻道",
+            "- 诗云",
             "梦之海（刘慈欣短篇集Ⅱ）",
-            "全频带阻塞干扰",
-            "朝闻道",
-            "诗云",
-            "流浪地球",
-            "赡养上帝",
-            "超新星纪元",
+            "- 流浪地球",
+            "- 赡养上帝",
+            "- 超新星纪元",
             "挽救计划",
             "你一生的故事",
             "呼吸",
@@ -5816,13 +5821,13 @@
       const STANZAS = {
         en: [
           ["Hi, I'm Xinghan Pan.<br/>I've been to a few places,<br/>for study, work, and a bit of exploring :)", "01 · Home"],
-          ["I care about how technology works,<br/>and who it works for 0.o?<br/>I build to help anyone and explore what's possible.", "02 · Projects"],
+          ["I care about how technology works,<br/>and who it works for <span class='stanza-emoji'>0.o?</span><br/>I build to help anyone and explore what's possible.", "02 · Projects"],
           ["Things I've been trying to understand,<br/>ideas worth writing down,<br/>and questions that lead to more questions. Σ(⊙▽⊙\"a", "03 · Blog"],
           ["Beyond what I build:<br/>freedom, curiosity, exploration,<br/>and the everyday that makes me me.<br/><br/>Happy to talk, build together, or help out.", "04 · About & Contact"]
         ],
         zh: [
           ["我去过挺多地方，<br/>不论是去玩，去学习，或是去工作，<br/>探索新事物还挺有意思的 ^_^", "01 · 首页"],
-          ["我对科技如何工作感到好奇，<br/>也在乎它为谁工作 0.o?<br/>我的项目旨在帮助任何人以及探索无限可能", "02 · 作品"],
+          ["我对科技如何工作感到好奇，<br/>也在乎它为谁工作 <span class='stanza-emoji'>0.o?</span><br/>我的项目旨在帮助任何人以及探索无限可能", "02 · 作品"],
           ["记录一些值得琢磨的事。<br/>关于技术，关于设计，<br/>也关于那些还没有答案的问题 Σ(⊙▽⊙\"a", "03 · 随笔"],
           ["做过的事之外，<br/>是兴趣、想法和日常。<br/>自由、好奇、探索。<br/>它们都是我的一部分。<br/><br/>欢迎来和我聊聊你的点子！", "04 · 关于与联系"]
         ]

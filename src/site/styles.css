@@ -6561,3 +6561,50 @@
       color: #B84B32;
       opacity: 1;
     }
+
+    /* The closing check card: a short checklist instead of an image */
+    .jz-check-list-frame {
+      justify-content: flex-start !important;
+      align-items: stretch !important;
+      transform: rotate(1deg);
+    }
+    .jz-check-quiz { width: 100%; }
+    .jz-check-quiz-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 19px;
+      color: #A6432B;
+      margin: 0 0 12px;
+    }
+    .jz-check-quiz-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .jz-check-quiz-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 2px;
+      border-bottom: 1.3px dashed rgba(166, 67, 43, 0.26);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: #2A2723;
+    }
+    .jz-check-quiz-item .jz-check-box { margin-top: 1px; }
+    .jz-check-quiz-foot {
+      margin: 14px 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16px;
+      color: #A6432B;
+    }
+
+    /* Make the 0 in 0.o? unmistakably a zero */
+    .stanza-emoji {
+      font-family: var(--font-mono);
+      font-size: 0.72em;
+      letter-spacing: 0;
+      color: #4A463E;
+    }
