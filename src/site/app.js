@@ -24,32 +24,32 @@
       },
       {
         num: "03",
-        name: "VisiLens",
-        year: "2025 · 57 ★ · Python / TS",
-        summary: "A local-first viewer for large CSV, Parquet, JSONL, Excel and SQLite files — nothing is uploaded.",
-        summaryZh: "本地优先的大型 CSV / Parquet / JSONL / Excel / SQLite 浏览器——文件不上传。",
-        detail: "FastAPI + WebSocket backend wrapping VisiData; React 19 + TanStack Virtual frontend with server-side sort/filter and row-slice streaming. Ships as vdweb on PyPI (0.2.0), with CI and docs in five languages.",
-        detailZh: "FastAPI + WebSocket 后端封装 VisiData；React 19 + TanStack Virtual 前端，支持服务端排序 / 过滤与按行切片传输。已发布 PyPI 包 vdweb（0.2.0），带 CI 与五种语言文档。",
-        url: "https://github.com/PStarH/VisiLens"
+        name: "llama-modchip · upstream",
+        year: "2026 · C++ / Metal · 13 PRs",
+        summary: "Thirteen merged PRs into a CPU/Metal inference engine for frontier MoE models.",
+        summaryZh: "向一个面向前沿 MoE 模型的 CPU/Metal 推理引擎提交并合并了 13 个 PR。",
+        detail: "Contributor #2 on synchopate/llama-modchip (1.4k stars): HARP radix prefix cache (native FNV-1a hashing, O(1) parent tracking, collision eviction), EAKV quantization, vectorized RoPE, macOS vm_stat memory accounting, trunk-q4/q5 profiles, and SSE tool-call fixes.",
+        detailZh: "synchopate/llama-modchip（1.4k stars）贡献者第 2：HARP 基数前缀缓存（原生 FNV-1a 哈希、O(1) 父节点追踪、冲突驱逐）、EAKV 量化、向量化 RoPE、macOS vm_stat 内存核算、trunk-q4/q5 配置与 SSE 工具调用修复。",
+        url: "https://github.com/synchopate/llama-modchip"
       },
       {
         num: "04",
-        name: "NIManager",
-        year: "2026 · Python",
-        summary: "A self-hosted NVIDIA NIM key pool with OpenAI-compatible routing.",
-        summaryZh: "自托管的 NVIDIA NIM 密钥池，带 OpenAI 兼容路由。",
-        detail: "FastAPI service with sliding-window RPM accounting, a four-state key lifecycle (active / rate-limited / unhealthy / disabled), background health checks, SQLite persistence and SSE passthrough. Small and self-contained — admin endpoints are currently unauthenticated, so treat it as a local tool.",
-        detailZh: "FastAPI 服务：滑动窗口 RPM 计数、四态密钥生命周期（active / rate-limited / unhealthy / disabled）、后台健康检查、SQLite 持久化与 SSE 透传。小巧自包含——admin 接口目前未鉴权，适合作本地工具。",
-        url: "https://github.com/PStarH/NIManager"
+        name: "trnrt · upstream",
+        year: "2026 · Python / Trainium · 3 PRs",
+        summary: "Three merged PRs into an AWS Trainium serving engine for million-token context.",
+        summaryZh: "向一个面向百万 token 上下文的 AWS Trainium 推理引擎提交并合并了 3 个 PR。",
+        detail: "Contributor #4 on RunanywhereAI/trnrt (1.6k stars): moved JSON parsing and prefix-tree walks off the router event loop, added incremental O(n) streaming tool-argument parsing, and 400-level validation for malformed tools / parallel_tool_calls.",
+        detailZh: "RunanywhereAI/trnrt（1.6k stars）贡献者第 4：把 JSON 解析与前缀树遍历移出 router 事件循环，加入增量 O(n) 流式工具参数解析，并对畸形 tools / parallel_tool_calls 做 400 级校验。",
+        url: "https://github.com/RunanywhereAI/trnrt"
       },
       {
         num: "05",
         name: "MoodNotes",
         year: "2025 · Vue / Electron",
-        summary: "A local-first diary app for desktop, built with Vue 3 and Electron.",
-        summaryZh: "基于 Vue 3 与 Electron 的本地优先桌面日记应用。",
-        detail: "55 commits, v1.0.5; rich text, moods/weather, habits, charts, search, media, backup and zh/en i18n, with data kept in IndexedDB. Hardened Electron defaults: contextIsolation, an IPC channel whitelist, path-traversal checks, a SHA-256 media manifest and atomic writes. No automated test suite yet.",
-        detailZh: "55 次提交，v1.0.5；富文本、心情/天气、习惯、图表、搜索、媒体、备份与中英双语，数据保存在 IndexedDB。Electron 安全默认值：contextIsolation、IPC 通道白名单、路径穿越校验、SHA-256 媒体清单与原子写入。目前还没有自动化测试。",
+        summary: "A local-first diary I built for myself — a quiet place for moods, habits and small things.",
+        summaryZh: "给自己做的一个本地优先日记应用——安静地记下心情、习惯和日常的小事。",
+        detail: "The goal was never a productivity system, but a calm, private space that works offline: rich text, moods/weather, habits, charts, search, media, backups and zh/en, kept in IndexedDB. Built with Vue 3 + Electron, with contextIsolation, an IPC whitelist, path checks and atomic writes — a diary should feel safe first.",
+        detailZh: "初心不是做一套生产力系统，而是一个安静、私密、离线可用的地方：富文本、心情/天气、习惯、图表、搜索、媒体、备份与中英双语，数据只存在本地 IndexedDB。用 Vue 3 + Electron 实现，打开 contextIsolation、IPC 白名单、路径校验与原子写入——日记首先应该让人安心。",
         url: "https://github.com/PStarH/MoodNotes"
       }
     ];
@@ -294,9 +294,9 @@
         { id: "C4", label: null, bookIdx: -1 },
         { id: "D4", label: "unprompted", bookIdx: 1 },
         { id: "E4", label: null, bookIdx: -1 },
-        { id: "F4", label: "VisiLens", bookIdx: 2 },
+        { id: "F4", label: "llama-modchip", bookIdx: 2 },
         { id: "G4", label: null, bookIdx: -1 },
-        { id: "A4", label: "NIManager", bookIdx: 3 },
+        { id: "A4", label: "trnrt", bookIdx: 3 },
         { id: "B4", label: null, bookIdx: -1 },
         { id: "C5", label: "MoodNotes", bookIdx: 4 },
         { id: "D5", label: null, bookIdx: -1 },
@@ -724,9 +724,9 @@
           { id: "G3", x: 101.75,  w: 109.08, top: 562.0, notchL: 99.75,  notchR: 212.82, bookIdx: 0,  label: "Praetor", labelZh: "Praetor", hatch: true },
           { id: "A3", x: 214.82,  w: 107.00, top: 560.5, notchL: 212.82, notchR: 323.82, bookIdx: -1, label: null, paw: true, hatch: true },
           { id: "B3", x: 325.82,  w: 107.00, top: 561.5, notchL: 323.82, notchR: null,   bookIdx: 1,  label: "unprompted", labelZh: "unprompted" },
-          { id: "C4", x: 436.82,  w: 108.95, top: 560.5, notchL: null,   notchR: 547.78, bookIdx: 2,  label: "VisiLens", labelZh: "VisiLens", hatch: true },
+          { id: "C4", x: 436.82,  w: 108.95, top: 560.5, notchL: null,   notchR: 547.78, bookIdx: 2,  label: "modchip", labelZh: "modchip", hatch: true },
           { id: "D4", x: 549.78,  w: 103.78, top: 563.0, notchL: 547.78, notchR: 655.56, bookIdx: -1, label: null },
-          { id: "E4", x: 657.56,  w: 102.00, top: 561.5, notchL: 655.56, notchR: null,   bookIdx: 3,  label: "NIM", labelZh: "NIM" },
+          { id: "E4", x: 657.56,  w: 102.00, top: 561.5, notchL: 655.56, notchR: null,   bookIdx: 3,  label: "trnrt", labelZh: "trnrt" },
           { id: "F4", x: 763.56,  w: 94.00,  top: 562.0, notchL: null,   notchR: 859.56, bookIdx: -1, label: null },
           { id: "G4", x: 861.56,  w: 121.00, top: 559.5, notchL: 859.56, notchR: 984.56, bookIdx: 4,  label: "MoodNotes", labelZh: "MoodNotes" },
           { id: "A4", x: 986.56,  w: 116.89, top: 561.5, notchL: 984.56, notchR: 1105.45,bookIdx: -1, label: null },
@@ -1166,8 +1166,9 @@
         </a>`;
       };
 
-      colL.innerHTML = SCRAPBOOK_ITEMS.filter((_, i) => i % 2 === 0).map((it, k) => cardHTML(it, k * 2)).join("");
-      colR.innerHTML = SCRAPBOOK_ITEMS.filter((_, i) => i % 2 === 1).map((it, k) => cardHTML(it, k * 2 + 1)).join("");
+      const orderedBlog = [...SCRAPBOOK_ITEMS].sort((a, b) => (a.theme - b.theme));
+      colL.innerHTML = orderedBlog.filter((_, i) => i % 2 === 0).map((it, k) => cardHTML(it, k * 2)).join("");
+      colR.innerHTML = orderedBlog.filter((_, i) => i % 2 === 1).map((it, k) => cardHTML(it, k * 2 + 1)).join("");
 
       const setT = (id, en, zh) => { const el = document.getElementById(id); if (el) el.textContent = isZh ? zh : en; };
       setT("jz-role", "Student · Builder · Writer", "学生 · 创造者 · 写作者");
@@ -1185,7 +1186,6 @@
       setT("jz-check-lead", "Always happy to trade notes on model architectures, trustworthy agents, or tactile interfaces — drop by anytime.", "无论是模型底层架构、智能体工程，还是有手感的前端界面，都欢迎随时来聊聊。");
       setT("jz-chat-btn", "let's chat!", "来聊聊天！");
       setT("jz-sketch-file", "UNTITLED.MD", "未命名.MD");
-      setT("jz-papers-label", "PAPERS:", "论文：");
       setT("jz-check-cap", "OPEN NOTEBOOK · HKG ↔ SZX", "摊开的手账 · 香港 ↔ 深圳");
       const linearPaper = document.querySelector('.jz-check-footnote a[href*="2502.14620"]');
       if (linearPaper) linearPaper.textContent = isZh ? "线性注意力 (arXiv) ↗" : "Linear Attention (arXiv) ↗";
@@ -4455,23 +4455,6 @@
           gl.disableVertexAttribArray(wpLoc);
           gl.depthMask(true);
 
-          // PASS 3: Extruded 3D Laser-Cut Terraced Contour Relief Slices & Miniature Architecture (ALWAYS SOLID & ILLUMINATED!)
-          gl.useProgram(reliefProg);
-          gl.uniformMatrix4fv(gl.getUniformLocation(reliefProg, "uMVP"), false, curMVP);
-          gl.uniform3f(gl.getUniformLocation(reliefProg, "uCamPos"), camEye[0], camEye[1], camEye[2]);
-          const rpLoc = gl.getAttribLocation(reliefProg, "aPos");
-          gl.bindBuffer(gl.ARRAY_BUFFER, reliefVbo); gl.enableVertexAttribArray(rpLoc); gl.vertexAttribPointer(rpLoc, 3, gl.FLOAT, false, 0, 0);
-          const rnLoc = gl.getAttribLocation(reliefProg, "aNorm");
-          gl.bindBuffer(gl.ARRAY_BUFFER, reliefNbo); gl.enableVertexAttribArray(rnLoc); gl.vertexAttribPointer(rnLoc, 3, gl.FLOAT, false, 0, 0);
-          const rcLoc = gl.getAttribLocation(reliefProg, "aCol");
-          gl.bindBuffer(gl.ARRAY_BUFFER, reliefCbo); gl.enableVertexAttribArray(rcLoc); gl.vertexAttribPointer(rcLoc, 3, gl.FLOAT, false, 0, 0);
-          const reLoc = gl.getAttribLocation(reliefProg, "aEdge");
-          gl.bindBuffer(gl.ARRAY_BUFFER, reliefEdgebo); gl.enableVertexAttribArray(reLoc); gl.vertexAttribPointer(reLoc, 1, gl.FLOAT, false, 0, 0);
-          gl.drawArrays(gl.TRIANGLES, 0, reliefVertCount);
-          gl.disableVertexAttribArray(rpLoc);
-          gl.disableVertexAttribArray(rnLoc);
-          gl.disableVertexAttribArray(rcLoc);
-          gl.disableVertexAttribArray(reLoc);
           drewGL = true;
         }
         lastDrewGL = drewGL;
@@ -4563,10 +4546,8 @@
           const N = latLonToVec(p.lat, p.lon);
           const camDirDot = (N[0]*camEye[0] + N[1]*camEye[1] + N[2]*camEye[2]) / (Math.hypot(camEye[0], camEye[1], camEye[2]) || 1);
           if (specimenT < 0.5 && camDirDot < 0.04) return;
-          const peakH = lastDrewGL
-            ? (p.tier === "anchor" ? 1.022 : (p.tier === "travel" ? 1.015 : 1.008))
-            : 1.0;
-          const headH = peakH + (p.tier === "anchor" ? 0.016 : (p.tier === "travel" ? 0.010 : 0.004));
+          const peakH = 1.0;
+          const headH = 1.0;
           const bp = project3D([N[0]*peakH, N[1]*peakH, N[2]*peakH]);
           const hp = project3D([N[0]*headH, N[1]*headH, N[2]*headH]);
           if (!bp || !hp) return;
@@ -4631,12 +4612,13 @@
             ctx.strokeStyle = "#2C4A5E"; ctx.lineWidth = 1.5;
             ctx.beginPath(); ctx.arc(hx, hy, (isAct ? 5.2 : (isHov ? 4.6 : 3.6)) * pulse, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
           } else {
-            wpPos = drawCityWaypoint(place.id, hx, hy, wpK);
-            if (!wpPos) {
-              ctx.strokeStyle = isAct ? "#B84B32" : "rgba(154, 108, 48, 0.80)"; ctx.lineWidth = isAct ? 1.6 : 1.15;
-              ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(hx, hy); ctx.stroke();
-              drawCompassStar(hx, hy, (isAct ? 8.4 : (isHov ? 7.4 : 6.2)) * pulse, isAct ? "#B84B32" : "#E8C678", isAct ? "#FAF8F2" : "#5A4224");
-            }
+            ctx.fillStyle = isAct ? "#B84B32" : "#E8C678";
+            ctx.strokeStyle = "rgba(250, 248, 242, 0.92)";
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.arc(bx, by, (isAct ? 5.4 : (isHov ? 4.8 : 4.0)) * pulse, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
           }
 
           if (isAct || isHov) {
@@ -5116,18 +5098,18 @@
           bodyEn: `<ul class="lk-note-list">
               <li><a href="https://github.com/PStarH/Praetor" target="_blank" rel="noopener">Praetor ↗</a> — Approval &amp; recovery plane for agent actions that mutate external systems (2,004 commits, 649 tests, alpha).</li>
               <li><a href="https://github.com/PStarH/unprompted" target="_blank" rel="noopener">unprompted ↗</a> — Local-first proactive agent; 12 connectors, digest-bound authority, 234 tests.</li>
-              <li><a href="https://github.com/PStarH/VisiLens" target="_blank" rel="noopener">VisiLens (57 ★) ↗</a> — Local-first viewer for large CSV / Parquet / JSONL / SQLite files; <code>vdweb</code> on PyPI.</li>
-              <li><a href="https://github.com/PStarH/MoodNotes" target="_blank" rel="noopener">MoodNotes ↗</a> — Local-first Electron diary; hardened IPC, backup migration, no test suite yet.</li>
-              <li><a href="https://github.com/PStarH/NIManager" target="_blank" rel="noopener">NIManager ↗</a> — Self-hosted NIM key pool; RPM accounting, SQLite, SSE passthrough.</li>
-              <li><a href="https://github.com/PStarH" target="_blank" rel="noopener">Research &amp; OSS ↗</a> — Two solo-authored RWKV preprints; 13 merged PRs in llama-modchip, 3 in trnrt.</li>
+              <li><a href="https://github.com/synchopate/llama-modchip" target="_blank" rel="noopener">llama-modchip ↗</a> — 13 merged PRs; contributor #2 on the CPU/Metal frontier-MoE inference engine.</li>
+              <li><a href="https://github.com/RunanywhereAI/trnrt" target="_blank" rel="noopener">trnrt ↗</a> — 3 merged PRs; contributor #4 on the Trainium million-token serving engine.</li>
+              <li><a href="https://github.com/PStarH/MoodNotes" target="_blank" rel="noopener">MoodNotes ↗</a> — A local-first Electron diary built for myself; hardened IPC, backup migration.</li>
+              <li><a href="https://github.com/PStarH" target="_blank" rel="noopener">Research ↗</a> — Two solo-authored RWKV arXiv preprints.</li>
             </ul>`,
           bodyZh: `<ul class="lk-note-list">
               <li><a href="https://github.com/PStarH/Praetor" target="_blank" rel="noopener">Praetor ↗</a> — 面向外部系统写入的智能体审批与恢复平面（2,004 次提交、649 个测试，alpha）。</li>
               <li><a href="https://github.com/PStarH/unprompted" target="_blank" rel="noopener">unprompted ↗</a> — 本地优先的主动式智能体；12 个连接器、摘要绑定的授权、234 个测试。</li>
-              <li><a href="https://github.com/PStarH/VisiLens" target="_blank" rel="noopener">VisiLens (57 ★) ↗</a> — 面向大型 CSV / Parquet / JSONL / SQLite 的本地浏览器；已发布 PyPI 包 <code>vdweb</code>。</li>
-              <li><a href="https://github.com/PStarH/MoodNotes" target="_blank" rel="noopener">MoodNotes ↗</a> — 本地优先的 Electron 日记应用；加固 IPC、备份迁移，暂无自动化测试。</li>
-              <li><a href="https://github.com/PStarH/NIManager" target="_blank" rel="noopener">NIManager ↗</a> — 自托管 NIM 密钥池；RPM 计数、SQLite、SSE 透传。</li>
-              <li><a href="https://github.com/PStarH" target="_blank" rel="noopener">研究与开源 ↗</a> — 两篇独立作者的 RWKV 预印本；llama-modchip 13 个已合并 PR，trnrt 3 个。</li>
+              <li><a href="https://github.com/synchopate/llama-modchip" target="_blank" rel="noopener">llama-modchip ↗</a> — 13 个已合并 PR；CPU/Metal 前沿 MoE 推理引擎贡献者第 2。</li>
+              <li><a href="https://github.com/RunanywhereAI/trnrt" target="_blank" rel="noopener">trnrt ↗</a> — 3 个已合并 PR；Trainium 百万上下文推理引擎贡献者第 4。</li>
+              <li><a href="https://github.com/PStarH/MoodNotes" target="_blank" rel="noopener">MoodNotes ↗</a> — 给自己做的本地优先 Electron 日记；加固 IPC、备份迁移。</li>
+              <li><a href="https://github.com/PStarH" target="_blank" rel="noopener">研究 ↗</a> — 两篇独立作者的 RWKV arXiv 预印本。</li>
             </ul>`
         },
         ff1: {
