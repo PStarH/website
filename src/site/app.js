@@ -1869,6 +1869,21 @@
 
             // Lamp starts warming up softly at late dusk and reaches full volumetric Fresnel power at starry night
             const lampPower = clamp(duskP * 0.28 + s2Night * 0.85, 0, 1) * s2Vis;
+            if (lampPower <= 0.04) {
+              // Daylight: the lantern is off, but the glass should read as cool reflective glass, not black.
+              const glassR = Math.max(6, lb.width * 0.012);
+              const sheen = ctx.createRadialGradient(lx - glassR * 0.22, ly - glassR * 0.32, 0, lx, ly, glassR);
+              sheen.addColorStop(0, "rgba(235, 246, 252, 0.56)");
+              sheen.addColorStop(0.55, "rgba(214, 232, 244, 0.24)");
+              sheen.addColorStop(1, "rgba(214, 232, 244, 0)");
+              ctx.save();
+              ctx.globalCompositeOperation = "screen";
+              ctx.fillStyle = sheen;
+              ctx.beginPath();
+              ctx.arc(lx, ly, glassR, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
             if (lampPower > 0.04) {
               const targetAngle = Math.atan2(curY - ly, curX - lx);
               let diff = targetAngle - beamAng;
@@ -5801,13 +5816,13 @@
       const STANZAS = {
         en: [
           ["Hi, I'm Xinghan Pan.<br/>I've been to a few places,<br/>for study, work, and a bit of exploring :)", "01 · Home"],
-          ["I care about how technology works,<br/>and who it works for o.0？<br/>I build to help anyone and explore what's possible.", "02 · Projects"],
+          ["I care about how technology works,<br/>and who it works for 0.o?<br/>I build to help anyone and explore what's possible.", "02 · Projects"],
           ["Things I've been trying to understand,<br/>ideas worth writing down,<br/>and questions that lead to more questions. Σ(⊙▽⊙\"a", "03 · Blog"],
           ["Beyond what I build:<br/>freedom, curiosity, exploration,<br/>and the everyday that makes me me.<br/><br/>Happy to talk, build together, or help out.", "04 · About & Contact"]
         ],
         zh: [
           ["我去过挺多地方，<br/>不论是去玩，去学习，或是去工作，<br/>探索新事物还挺有意思的 ^_^", "01 · 首页"],
-          ["我对科技如何工作感到好奇，<br/>也在乎它为谁工作 0.o？<br/>我的项目旨在帮助任何人以及探索无限可能", "02 · 作品"],
+          ["我对科技如何工作感到好奇，<br/>也在乎它为谁工作 0.o?<br/>我的项目旨在帮助任何人以及探索无限可能", "02 · 作品"],
           ["记录一些值得琢磨的事。<br/>关于技术，关于设计，<br/>也关于那些还没有答案的问题 Σ(⊙▽⊙\"a", "03 · 随笔"],
           ["做过的事之外，<br/>是兴趣、想法和日常。<br/>自由、好奇、探索。<br/>它们都是我的一部分。<br/><br/>欢迎来和我聊聊你的点子！", "04 · 关于与联系"]
         ]
