@@ -5984,6 +5984,11 @@
         document.documentElement.lang = isZh ? "zh-CN" : "en";
         const btn = document.getElementById("hud-replay-btn");
         if (btn) btn.textContent = isZh ? "EN" : "CN";
+        const introBtn = document.getElementById("intro-lang-btn");
+        if (introBtn) {
+          introBtn.textContent = isZh ? "EN" : "中文";
+          introBtn.setAttribute("aria-label", isZh ? "Switch to English" : "切换到中文");
+        }
 
         const brand = document.querySelector(".brand-btn");
         if (brand) brand.textContent = isZh ? "潘星翰" : "Xinghan Pan";
@@ -6174,6 +6179,12 @@
 
       const hudReplayBtn = document.getElementById("hud-replay-btn");
       if (hudReplayBtn) hudReplayBtn.addEventListener("click", () => SiteI18n.toggle());
+      const introLangBtn = document.getElementById("intro-lang-btn");
+      if (introLangBtn) introLangBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        SiteI18n.toggle();
+      });
 
       // Blog tabs & in-site article reader
       const blogTabsEl = document.getElementById("blog-tabs");
