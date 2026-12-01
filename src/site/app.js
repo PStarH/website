@@ -1173,7 +1173,6 @@
       const setT = (id, en, zh) => { const el = document.getElementById(id); if (el) el.textContent = isZh ? zh : en; };
       setT("jz-role", "Student · Builder · Writer", "学生 · 创造者 · 写作者");
       setT("jz-hl-prefix", "Ideas should feel", "文字与系统，应当");
-      setT("jz-loc", "Hong Kong · Shenzhen • GMT +8:00", "香港 · 深圳 • 东八区");
       setT("jz-three-heading", "3 things I keep doing", "三件我一直在做的事情");
       setT("jz-stack-txt-0", "Dissecting model architectures.", "拆解模型底层架构。");
       setT("jz-stack-txt-1", "Building trustworthy AI agents.", "打磨可信赖的智能体。");
