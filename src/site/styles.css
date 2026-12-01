@@ -3410,6 +3410,10 @@
       #space-stage::after { background: linear-gradient(180deg, #F5F4EE 0%, rgba(245, 244, 238, 0.92) 32%, rgba(245, 244, 238, 0) 52%); }
       .poetic-rail { top: 12%; transform: none; width: calc(100vw - 48px); }
       .vignette-img { width: 92vw; height: 46vh; }
+      .vignette-stack { width: 100vw; height: 54vh; }
+      .vignette-stack .vignette-img { object-fit: cover; }
+      #vig-2 .vignette-stack .vignette-img { object-position: 72% 50%; }
+      #vig-1 .vignette-stack .vignette-img { object-position: 56% 50%; }
       .reignite-nav { display: none; }
     }
 

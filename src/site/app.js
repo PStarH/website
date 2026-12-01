@@ -179,7 +179,7 @@
       transFrom: 0,
       transTo: 0,
       transT: 1,
-      transDur: 1.05,
+      transDur: 0.82,
       catTargetX: null,
       catTargetZ: null
     };
@@ -2101,7 +2101,7 @@
         const depthTilt = clamp(cat.vz * -0.18 * cat.facing, -0.12, 0.12);
 
         const catVis = clamp(1 - catHideAlpha, 0, 1);
-        if (catVis > 0.01) {
+        if (catVis > 0.01 && window.innerWidth > 820) {
           const shR = (34 + wb * 20) * proj.scale;
           const shg = ctx.createRadialGradient(proj.sx, proj.sy + 2, 2, proj.sx, proj.sy + 2, shR);
           shg.addColorStop(0, `rgba(36, 35, 32, ${(0.18 * proj.mistAlpha * catVis).toFixed(3)})`);
