@@ -1059,6 +1059,54 @@
         descEn: "How Vue 3.6 Vapor Mode compiles templates directly to fine-grained DOM operations without Virtual DOM overhead.",
         descZh: "解析 Vue 3.6 Vapor 模式如何跳过虚拟 DOM 对比，将模板直接编译为细粒度原生 DOM 更新指令。",
         url: "https://medium.com/@sampan090611/vue-3-6-vapor-mode-opening-virtual-dom-era-dfd10023cd05"
+      },
+      {
+        theme: 1, kindEn: "Medium", kindZh: "Medium 专栏",
+        titleEn: "Why Retrying an AI Agent’s External Action Is Unsafe",
+        titleZh: "为什么重试智能体的外部动作是不安全的",
+        descEn: "A timeout is not a failure state for agent side effects. The safe control plane needs durable action identity, fenced leases, outcome queries and signed evidence.",
+        descZh: "对智能体的外部副作用来说，超时并不等于失败；安全控制面需要持久化动作标识、带栅栏的租约、结果查询与签名凭证。",
+        url: "https://medium.com/@sampan090611/why-retrying-an-ai-agents-external-action-is-unsafe-d3eaed4e3d70"
+      },
+      {
+        theme: 1, kindEn: "Medium", kindZh: "Medium 专栏",
+        titleEn: "Inside Codex CLI: The Performance Tricks OpenAI’s Technical Staff Actually Use",
+        titleZh: "深入 Codex CLI：OpenAI 技术团队真正在用的性能技巧",
+        descEn: "Why append-only, prefix-stable prompts preserve cache hits — plus typed tools, compaction and stateless requests that keep long agent runs fast.",
+        descZh: "解释只追加、前缀稳定的提示结构如何命中缓存，以及类型化工具、上下文压缩与无状态请求如何避免长任务越跑越慢。",
+        url: "https://medium.com/@sampan090611/inside-codex-cli-the-performance-tricks-openais-technical-staff-actually-use-to-make-coding-44df483aca8c"
+      },
+      {
+        theme: 2, kindEn: "Medium", kindZh: "Medium 专栏",
+        titleEn: "Product Taste Is About Protecting Attention",
+        titleZh: "产品品味，本质是保护注意力",
+        descEn: "Attention as the shared constraint for LLMs and people — and why product taste is the discipline of deciding what deserves focus.",
+        descZh: "把注意力同时视为大模型与人的稀缺资源，以此论证产品品味就是决定什么值得被关注的取舍能力。",
+        url: "https://medium.com/@sampan090611/product-taste-is-about-protecting-attention-3be78517d24b"
+      },
+      {
+        theme: 0, kindEn: "Medium", kindZh: "Medium 专栏",
+        titleEn: "Huawei’s AI Gambit: The Ambition of Ascend and Pangu",
+        titleZh: "华为的 AI 赌局：Ascend 与 Pangu 的野心",
+        descEn: "NPU interconnects, 718B MoE training at 30% MFU, edge reasoning and DeepDiver — and why the closed ecosystem limits the claim.",
+        descZh: "梳理 NPU 互联、718B MoE 以 30% MFU 训练、端侧推理与 DeepDiver，并指出封闭生态如何削弱其 AI 领导力主张。",
+        url: "https://medium.com/@sampan090611/huaweis-ai-gambit-the-staggering-ambition-of-ascend-and-pangu-and-the-questions-that-remain-f7ddb3ea1848"
+      },
+      {
+        theme: 0, kindEn: "Medium", kindZh: "Medium 专栏",
+        titleEn: "Kimi K1.5 Unveiled: Theory, Features and Differences from DeepSeek-R1",
+        titleZh: "Kimi K1.5 解析：原理、特性与 DeepSeek-R1 的关键差异",
+        descEn: "Long-context activation, value-network-free RL, length penalties and Long2short distillation — compared directly with R1.",
+        descZh: "详述长上下文激活、无价值网络强化学习、长度惩罚与 Long2short 蒸馏，并与 DeepSeek-R1 直接对比。",
+        url: "https://medium.com/@sampan090611/chinese-cot-llm-kimi-k1-5-unveiled-the-theory-features-and-key-differences-from-deepseek-r1-8ae964161573"
+      },
+      {
+        theme: 0, kindEn: "Medium", kindZh: "Medium 专栏",
+        titleEn: "MiniMax-M1: The Understated Powerhouse",
+        titleZh: "MiniMax-M1：被低估的注意力重构者",
+        descEn: "Hybrid Lightning Attention/MoE and the CISPO RL algorithm, including the FP32 head and repetition-truncation fixes that made long-context RL trainable.",
+        descZh: "拆解 Lightning Attention/MoE 混合架构与 CISPO 强化学习，以及让长上下文 RL 可训练的 FP32 输出头与重复截断修复。",
+        url: "https://medium.com/@sampan090611/minimax-m1-the-understated-powerhouse-redefining-attention-in-ai-yet-craving-yours-48a319506f0f"
       }
     ];
 
@@ -5022,27 +5070,28 @@
         about: {
           kickerEn: "LOCKER 01 · ABOUT", kickerZh: "一号柜 · 关于我",
           titleEn: "Xinghan Pan", titleZh: "潘星翰 · Xinghan Pan",
-          bodyEn: `<p>Student, builder, and writer — rooted in <strong>Taizhou</strong>, raised in <strong>Beijing</strong>, studying in <strong>Hong Kong</strong>, with two summers of engineering in <strong>Xiamen</strong>.</p>
-            <p>Most of my work sits at the boundary where agents touch real systems: approval gates, rollback compensation, signed evidence, and evaluation under real harnesses. Alongside that I build local-first tools for models and data — VisiLens, memory runtimes, key pools, cost control — and explore efficient sequence state and inference, from RWKV preprints to CPU/Metal and Trainium serving patches.</p>
-            <ul class="lk-note-list"><li>35 original repositories · 202 stars · 141 merged PRs (23 upstream across 9 projects)</li><li>Two solo-authored arXiv preprints on RWKV sequence modeling</li></ul>`,
-          bodyZh: `<p>学生、创造者与写作者——祖籍<strong>台州</strong>、成长于<strong>北京</strong>、在香港求学，也在<strong>厦门</strong>做过两个夏天的工程实习。</p>
-            <p>我的大部分工作都在智能体接触真实系统的边界上：审批门、回滚补偿、签名证据，以及在真实 harness 下的评测。除此之外，我做本地优先的模型与数据工具——VisiLens、记忆运行时、密钥池、成本控制——也研究高效的序列状态与推理，从 RWKV 预印本到 CPU/Metal 与 Trainium 服务端补丁。</p>
-            <ul class="lk-note-list"><li>35 个原创仓库 · 202 stars · 141 次已合并 PR（其中 23 次为 9 个上游项目的贡献）</li><li>两篇独立作者的 RWKV 序列建模 arXiv 预印本</li></ul>`
+          bodyEn: `<p>An INTP by personality, curious by default. I'm naturally curious and always have random questions floating around in my head. I like questioning things that people tend to take for granted and figuring out the reasoning behind them.</p>
+            <p>My interests are all over the place, so I might seem a little easily distracted. But when something genuinely catches my attention, I can go down a rabbit hole for hours, sometimes spending far too much time on questions nobody even asked.</p>
+            <p>Beyond understanding how things work, I also enjoy getting hands-on and turning ideas into something real.</p>`,
+          bodyZh: `<p>从粗浅的 MBTI 来讲我是个 INTP。我比较好奇，脑子里总有各种奇奇怪怪的问题，喜欢对理所当然的事情反复思考，思考它成立的原理。兴趣很杂，看上去有点三分钟热度，但也经常因为一个小问题一路钻研下去，最后在一些根本没人问的问题上花掉好几个小时。</p>
+            <p>比起单纯弄明白一件事，我也很喜欢亲自动手，把想法变成现实。</p>`
         },
         craft: {
           kickerEn: "LOCKER 01 · TASTES & ROOTS", kickerZh: "一号柜 · 审美与日常",
-          titleEn: "Things That Keep Me Curious", titleZh: "让我保持好奇的小事",
-          bodyEn: `<p>I believe good software should feel like a favorite sketchbook — clear, tactile, and unhurried.</p>
+          titleEn: "What I consider as a good product?", titleZh: "我眼中好的产品是什么样？",
+          bodyEn: `<p>Good products work around people, not the other way around — tight in scope, steady in reality, and unmistakably human.</p>
             <ul class="lk-note-list">
-              <li><strong>Visual Craft:</strong> Western cold-press watercolor, ink linework, and removing "AI slop" from interfaces.</li>
-              <li><strong>Open Horizons:</strong> Footprints across 29 Chinese provinces &amp; 14 international journeys from Lapland to Borneo.</li>
-              <li><strong>Small Joys:</strong> Black cats, cyan-purple chrysanthemums, Stardew Valley fishing, and late-night coffee.</li>
+              <li><strong>Earned Complexity:</strong> Real problems over bloated platforms; tight scope, local-first pragmatism, and zero complexity built just for a demo.</li>
+              <li><strong>Quiet Agency:</strong> Software that respects attention — silent when unneeded, helpful on cue, and proactive without taking control away from the user.</li>
+              <li><strong>Past the Happy Path:</strong> Speed, clear boundaries, and graceful recovery when things break; work judged by everyday use, not shiny benchmarks or screenshots.</li>
+              <li><strong>Human Trace:</strong> Honest voice, intentional feel, and zero generic templates — every layer, from system design to surface detail, with a clear reason to exist.</li>
             </ul>`,
-          bodyZh: `<p>我相信好的软件应该像一本顺手的手账——澄明、有触感、不急不躁。</p>
+          bodyZh: `<p>好的产品应该去适应人，而不是让人迁就系统——边界清晰、经得起用，并且有人的痕迹。</p>
             <ul class="lk-note-list">
-              <li><strong>界面审美：</strong>偏爱冷压水彩与钢笔手绘，也一直在总结“去掉前端 AI 味”的实战原则。</li>
-              <li><strong>山海行迹：</strong>走过中国 29 个省级行政区与 14 处海外旅途，从芬兰拉普兰到马来西亚婆罗洲。</li>
-              <li><strong>生活碎片：</strong>黑猫、青紫雏菊、星露谷紫柄鱼竿，还有深夜写代码时的一杯热茶。</li>
+              <li><strong>克制的复杂度：</strong>从真实问题出发，把有限的范围做透，砍掉一切只为了显得高级或给 Demo 撑场面的设计。</li>
+              <li><strong>安静的边界：</strong>敬畏用户的注意力与控制权——不需要时彻底隐身，该介入时自然承接，不拿自动化换走人的决定权。</li>
+              <li><strong>经得起真实运行：</strong>看重速度、可观测性和异常恢复，而不只是顺风路径下的漂亮截图或纸面指标。</li>
+              <li><strong>有理由的细节：</strong>拒绝模板化套路和空洞的营销腔；从底层架构到上手体验，每一层都诚实、自洽、有自己的性格。</li>
             </ul>`
         },
         skills: {
@@ -5133,14 +5182,6 @@
           bodyEn: `<div id="lk-books-widget" data-lang="en"></div>`,
           bodyZh: `<div id="lk-books-widget" data-lang="zh"></div>`
         },
-        radio: {
-          kickerEn: "BEYOND WORK · STUDIO RADIO",
-          kickerZh: "工作之外 · 桌面收音机",
-          titleEn: "Late-Night & Walk Playlist",
-          titleZh: "深夜写代码与散步歌单",
-          bodyEn: `<div id="lk-radio-widget" data-lang="en"></div>`,
-          bodyZh: `<div id="lk-radio-widget" data-lang="zh"></div>`
-        },
         wandering: {
           kickerEn: "LOCKER 03 · BEYOND WORK", kickerZh: "三号柜 · 工作之外",
           titleEn: "Open Horizons & Wandering", titleZh: "山海行迹与出走",
@@ -5223,7 +5264,7 @@
           "tag-skills": ["Skills", "技能栈"],
           "tag-work": ["Selected Work", "代表作品"],
           "tag-wandering": ["Wandering", "山海行迹"],
-          "tag-sports": ["Sport", "运动"], "tag-books": ["Books", "书架"], "tag-radio": ["Radio", "收音机"], "tag-phone": ["Phone", "小手机"], "tag-joys": ["Little Joys", "日常偏爱"],
+          "tag-sports": ["Sport", "运动"], "tag-books": ["Books", "书架"], "tag-phone": ["Phone", "小手机"], "tag-joys": ["Little Joys", "日常偏爱"],
           "ff-board-head": ["FUN FACTS", "趣事便利贴"],
           "ff1-k": ["29 / 34", "29 / 34"], "ff1-t": ["29 Chinese provinces visited — 5 left!", "走过 29 个省，只剩 5 块拼图！"],
           "ff2-k": ["4 CITIES", "四城记"], "ff2-t": ["HK born · TZ roots · BJ raised · SZ home", "香港生 · 台州根 · 北京长 · 深圳住"],
@@ -5244,7 +5285,6 @@
           work: ["Open Selected Work note", "打开代表作品便签"],
           sports: ["Sport note", "运动便签"],
           books: ["Open Book Stack", "打开书堆"],
-          radio: ["Open Radio Playlist", "打开收音机歌单"],
           contact: ["Open Contact note", "打开联系便签"],
           links: ["Open Links postcard", "打开链接明信片"]
         };
@@ -5328,12 +5368,13 @@
             "Stories of Your Life and Others",
             "Exhalation",
             "Asimov: The Complete Stories, Vol. 1",
+            "- The Last Question",
+            "- Nightfall",
+            "- The Feeling of Power",
+            "- Evidence",
             "Asimov: The Complete Stories, Vol. 2",
-            "The Last Question",
-            "Nightfall",
-            "The Feeling of Power",
-            "Evidence",
-            "The Billiard Ball"
+            "- The Bicentennial Man",
+            "- The Billiard Ball"
           ],
           listZh: [
             "三体",
@@ -5350,13 +5391,14 @@
             "挽救计划",
             "你一生的故事",
             "呼吸",
-            "阿西莫夫科幻短篇全集1：最后的问题",
-            "阿西莫夫科幻短篇全集2：双百人",
-            "最后的问题",
-            "日暮",
-            "能力的感受",
-            "证据",
-            "台球"
+            "阿西莫夫科幻短篇全集1",
+            "- 最后的问题",
+            "- 日暮",
+            "- 能力的感受",
+            "- 证据",
+            "阿西莫夫科幻短篇全集2",
+            "- 双百人",
+            "- 台球"
           ]
         },
         {
@@ -5408,89 +5450,14 @@
             `<button type="button" class="lk-book-tab${b.isList ? " is-list" : ""}${idx === cur ? " is-active" : ""}" data-bidx="${idx}">${isZh ? b.tabZh : b.tabEn}</button>`
           ).join("");
           const bodyHtml = item.isList
-            ? `<h4>${isZh ? item.titleZh : item.titleEn}</h4><ul class="lk-note-list">${(isZh ? item.listZh : item.listEn).map(x => `<li>${x}</li>`).join("")}</ul>`
+            ? `<h4>${isZh ? item.titleZh : item.titleEn}</h4><ul class="lk-note-list">${(isZh ? item.listZh : item.listEn).map(x => {
+                const sub = typeof x === "string" && x.startsWith("- ");
+                return `<li${sub ? ' class="lk-book-sub"' : ""}>${sub ? x.slice(2) : x}</li>`;
+              }).join("")}</ul>`
             : `<h4>${isZh ? item.titleZh : item.titleEn}</h4><p>${isZh ? item.noteZh : item.noteEn}</p>`;
           host.innerHTML = `<div class="lk-book-tabs">${tabsHtml}</div><div class="lk-book-panel">${bodyHtml}</div>`;
           host.querySelectorAll("[data-bidx]").forEach((btn) => {
             btn.addEventListener("click", () => { cur = Number(btn.getAttribute("data-bidx")); draw(); });
-          });
-        }
-        draw();
-      }
-
-      const RADIO_TRACKS = [
-        { title: "Merry-Go-Round of Life", artist: "Joe Hisaishi", moodEn: "Studio piano · 03:40", moodZh: "琴键主旋律 · 03:40", freqs: [293.66, 349.23, 440.0, 523.25] },
-        { title: "One Summer's Day", artist: "Joe Hisaishi", moodEn: "Warm afternoon · 03:10", moodZh: "夏日午后 · 03:10", freqs: [261.63, 329.63, 392.0, 493.88] },
-        { title: "Stardew Valley Overture", artist: "ConcernedApe", moodEn: "Cozy pixel breeze · 02:25", moodZh: "星露谷微风 · 02:25", freqs: [246.94, 329.63, 392.0, 493.88] },
-        { title: "Midnight Walk (HKG ↔ SZX)", artist: "Late-Night Coding Tape", moodEn: "Lo-fi rain & harbor · 04:12", moodZh: "深夜写代码 · 04:12", freqs: [220.0, 261.63, 329.63, 392.0] }
-      ];
-      let radioCtx = null, radioTimer = null, radioPlaying = false, radioTrackIdx = 0;
-
-      function stopRadioAudio() {
-        radioPlaying = false;
-        if (radioTimer) { clearInterval(radioTimer); radioTimer = null; }
-      }
-
-      function playRadioChord(freqs) {
-        try {
-          if (!radioCtx) radioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          if (radioCtx.state === "suspended") radioCtx.resume();
-          const now = radioCtx.currentTime;
-          freqs.forEach((f, idx) => {
-            const osc = radioCtx.createOscillator();
-            const g = radioCtx.createGain();
-            osc.type = "triangle";
-            osc.frequency.setValueAtTime(f, now + idx * 0.08);
-            g.gain.setValueAtTime(0.0001, now + idx * 0.08);
-            g.gain.exponentialRampToValueAtTime(0.032, now + idx * 0.08 + 0.08);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 1.65);
-            osc.connect(g); g.connect(radioCtx.destination);
-            osc.start(now + idx * 0.08);
-            osc.stop(now + idx * 0.08 + 1.75);
-          });
-        } catch (e) {}
-      }
-
-      function mountRadioWidget(isZh) {
-        const host = document.getElementById("lk-radio-widget");
-        if (!host) return;
-        function draw() {
-          const curT = RADIO_TRACKS[radioTrackIdx];
-          host.innerHTML = `
-            <div class="lk-radio-deck">
-              <div>
-                <div style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.12em;color:#A6432B;">FM 90.6 · ${radioPlaying ? (isZh ? "正在播放" : "ON AIR") : (isZh ? "待机" : "TUNED")}</div>
-                <div style="font-family:var(--font-serif);font-size:15.5px;color:#213A86;font-weight:600;">${curT.title}</div>
-              </div>
-              <button type="button" class="lk-radio-btn${radioPlaying ? " is-playing" : ""}" id="lk-radio-play-btn">${radioPlaying ? (isZh ? "❚❚ 暂停" : "❚❚ Pause") : (isZh ? "▶ 试听" : "▶ Tune In")}</button>
-            </div>
-            <div>
-              ${RADIO_TRACKS.map((tr, i) => `
-                <div class="lk-track-row${i === radioTrackIdx ? " is-active" : ""}" data-ridx="${i}">
-                  <span><strong>${String(i + 1).padStart(2, "0")}.</strong> ${tr.title} <em style="color:#6A748E;">— ${tr.artist}</em></span>
-                  <span style="font-family:var(--font-mono);font-size:10px;color:#213A86;">${isZh ? tr.moodZh : tr.moodEn}</span>
-                </div>
-              `).join("")}
-            </div>`;
-          const pBtn = document.getElementById("lk-radio-play-btn");
-          if (pBtn) pBtn.addEventListener("click", () => {
-            if (radioPlaying) {
-              stopRadioAudio();
-            } else {
-              radioPlaying = true;
-              playRadioChord(RADIO_TRACKS[radioTrackIdx].freqs);
-              radioTimer = setInterval(() => {
-                if (radioPlaying) playRadioChord(RADIO_TRACKS[radioTrackIdx].freqs);
-              }, 2200);
-            }
-            draw();
-          });
-          host.querySelectorAll("[data-ridx]").forEach((row) => {
-            row.addEventListener("click", () => {
-              radioTrackIdx = Number(row.getAttribute("data-ridx"));
-              if (radioPlaying) playRadioChord(RADIO_TRACKS[radioTrackIdx].freqs);
-              draw();
-            });
           });
         }
         draw();
@@ -5601,7 +5568,6 @@
         document.getElementById("lk-note-title").textContent = isZh ? data.titleZh : data.titleEn;
         document.getElementById("lk-note-body").innerHTML = isZh ? data.bodyZh : data.bodyEn;
         if (key === "books") mountBooksWidget(isZh);
-        if (key === "radio") mountRadioWidget(isZh);
         wireNoteActions();
       }
 
@@ -5637,7 +5603,6 @@
       }
 
       function closeNote() {
-        stopRadioAudio();
         currentNoteKey = null;
         const G = getG();
         const backdrop = document.getElementById("lk-note-backdrop");

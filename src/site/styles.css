@@ -6515,3 +6515,23 @@
       overflow-y: auto;
       padding-right: 4px;
     }
+
+    /* Nested reading-list entries (short stories inside a collection) */
+    .lk-book-panel .lk-note-list li.lk-book-sub {
+      padding-left: 34px;
+      font-size: 14px;
+      line-height: 1.35;
+      margin-bottom: 1px;
+      color: #4D6AA8;
+    }
+    .lk-book-panel .lk-note-list li.lk-book-sub::before {
+      content: "↳";
+      left: 18px;
+    }
+    @media (max-width: 640px) {
+      .lk-book-panel .lk-note-list li.lk-book-sub {
+        padding-left: 28px;
+        font-size: 13.5px;
+      }
+      .lk-book-panel .lk-note-list li.lk-book-sub::before { left: 14px; }
+    }
