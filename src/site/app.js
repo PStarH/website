@@ -4908,8 +4908,9 @@
             float flareV = exp(-abs(d.x) * 0.45) * exp(-abs(d.y) * 0.075) * 0.35;
 
             float intensity = (beam + bulb + flareH + flareV) * uPower;
-            vec3 col = mix(vec3(1.0, 0.88, 0.56), vec3(1.0, 0.99, 0.92), clamp(bulb + flareH, 0.0, 1.0));
-            gl_FragColor = vec4(col * intensity, clamp(intensity, 0.0, 0.96));
+            vec3 col = mix(vec3(1.0, 0.86, 0.52), vec3(1.0, 0.99, 0.92), clamp(bulb + flareH, 0.0, 1.0));
+            // Straight (non-premultiplied) alpha: keep the warm colour, let alpha carry the intensity.
+            gl_FragColor = vec4(col, clamp(intensity, 0.0, 0.96));
           }
         `;
         lProg = makeQuadProg(lGl, fs);
