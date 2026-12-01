@@ -2637,7 +2637,7 @@
           ctx.fill();
         }
 
-        termWrap.style.opacity = Math.max(0, 1 - Math.max(0, radius - 0.04) * 3.4).toFixed(3);
+        termWrap.style.opacity = Math.max(0, 1 - Math.max(0, radius - 0.02) * 12).toFixed(3);
 
         if (radius >= maxBurnRadius) {
           finish();
@@ -5989,6 +5989,11 @@
           introBtn.textContent = isZh ? "EN" : "中文";
           introBtn.setAttribute("aria-label", isZh ? "Switch to English" : "切换到中文");
         }
+        const galleryBtn = document.getElementById("gallery-lang-btn");
+        if (galleryBtn) {
+          galleryBtn.textContent = isZh ? "EN" : "中文";
+          galleryBtn.setAttribute("aria-label", isZh ? "Switch to English" : "切换到中文");
+        }
 
         const brand = document.querySelector(".brand-btn");
         if (brand) brand.textContent = isZh ? "潘星翰" : "Xinghan Pan";
@@ -6181,6 +6186,12 @@
       if (hudReplayBtn) hudReplayBtn.addEventListener("click", () => SiteI18n.toggle());
       const introLangBtn = document.getElementById("intro-lang-btn");
       if (introLangBtn) introLangBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        SiteI18n.toggle();
+      });
+      const galleryLangBtn = document.getElementById("gallery-lang-btn");
+      if (galleryLangBtn) galleryLangBtn.addEventListener("click", (e) => {
         e.preventDefault();
         e.stopPropagation();
         SiteI18n.toggle();

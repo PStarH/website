@@ -1155,6 +1155,8 @@
       left: 0; right: 0; top: 0;
       will-change: transform, opacity;
       pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
     }
 
     .stanza.is-active { pointer-events: auto; }
@@ -6538,26 +6540,24 @@
 
 
     /* Quiet language switch on the opening paper (before the nav appears) */
-    .intro-lang-btn {
-      position: absolute;
-      top: 22px;
-      right: 26px;
-      z-index: 6;
+    .intro-lang-btn,
+    .gallery-lang-btn {
+      background: none;
+      border: none;
+      border-radius: 0;
+      padding: 3px 0;
       font-family: var(--font-mono);
       font-size: 10.5px;
       letter-spacing: 0.08em;
-      color: rgba(46, 40, 34, 0.52);
-      background: rgba(250, 248, 242, 0.55);
-      border: 1px solid rgba(92, 82, 68, 0.16);
-      border-radius: 999px;
-      padding: 5px 11px;
+      color: rgba(46, 40, 34, 0.55);
+      opacity: 0.8;
       cursor: pointer;
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      transition: color 0.2s ease, opacity 0.2s ease;
     }
-    .intro-lang-btn:hover {
+    .intro-lang-btn { position: absolute; top: 22px; right: 26px; z-index: 6; }
+    .gallery-lang-btn { position: absolute; top: 22px; right: 26px; z-index: 12; }
+    .intro-lang-btn:hover,
+    .gallery-lang-btn:hover {
       color: #B84B32;
-      border-color: rgba(184, 75, 50, 0.35);
-      background: rgba(250, 248, 242, 0.86);
+      opacity: 1;
     }
