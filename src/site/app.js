@@ -998,6 +998,102 @@
 
     const SCRAPBOOK_ITEMS = [
       {
+        theme: 1, kindEn: "Blog · 13", kindZh: "站内长文 · 13",
+        titleEn: "A Recovered Repository Is Not the Current HEAD",
+        titleZh: "仓库恢复出来了，不等于它就是当前 HEAD",
+        descEn: "Recovered baselines can pass local tests while lacking VCS attestation; byte integrity, authenticity, provenance, trusted time, transparency and custody are different claims.",
+        descZh: "恢复基线可以通过本地测试，却没有 VCS attestation；字节完整性、真实性、来源、可信时间、透明性和托管是不同的主张。",
+        url: "/blog/recovered-tree-not-head/index.html"
+      },
+      {
+        theme: 1, kindEn: "Blog · 12", kindZh: "站内长文 · 12",
+        titleEn: "A Receipt Does Not Prove It Tested the Final Code",
+        titleZh: "有 receipt，不等于它验证了最终代码",
+        descEn: "A paired trajectory audit found exact exits and checkpoints, but most binary receipts were stale at the final digest and 95 final patches sat outside the recorded step sequence.",
+        descZh: "paired trajectory 审计有 exact exit/checkpoint，但大多数 binary receipt 在 final digest 过期，95 个 final patch 不在 recorded step sequence 内。",
+        url: "/blog/receipt-not-at-terminal/index.html"
+      },
+      {
+        theme: 1, kindEn: "Blog · 11", kindZh: "站内长文 · 11",
+        titleEn: "The PR Can Be Right and the Bot Can Still Close It",
+        titleZh: "PR 是对的，机器人还是关了它",
+        descEn: "Assignment gates, action_required checks and real code failures are different delivery states; the evidence has to keep them separate.",
+        descZh: "assignment gate、action_required 和真实代码失败是三种不同的交付状态，证据必须把它们分开。",
+        url: "/blog/process-gate-pr/index.html"
+      },
+      {
+        theme: 0, kindEn: "Blog · 08", kindZh: "站内长文 · 08",
+        titleEn: "HTTP 200, stop, and Still Wrong: Budget as Censor",
+        titleZh: "停止符不是正确性：HTTP 200、finish_reason=stop、答案仍然错",
+        descEn: "A 492-call probe where low reasoning budgets produced silent-wrong answers with successful transport semantics; saturation is a censor, not a cost knob.",
+        descZh: "492 次调用里，低 reasoning budget 在 HTTP 200 与 stop 下产出静默错误；饱和是 censor，不是 cost knob。",
+        url: "/blog/budget-as-censor/index.html"
+      },
+      {
+        theme: 0, kindEn: "Blog · 09", kindZh: "站内长文 · 09",
+        titleEn: "Simulate the Stability Rule Before the Experiment",
+        titleZh: "先模拟你的稳定性规则：100% UNSTABLE 不是数据，是设计",
+        descEn: "A 2,000-panel simulation showed the legacy 20pp/3-run rule calling every null panel UNSTABLE; the χ² replacement was often NOT_ASSESSABLE.",
+        descZh: "2,000 个模拟 panel 显示，20pp/3-run 规则把 null 全部判为 UNSTABLE；χ² 替代又大量 NOT_ASSESSABLE。",
+        url: "/blog/stability-rule-simulation/index.html"
+      },
+      {
+        theme: 1, kindEn: "Blog · 10", kindZh: "站内长文 · 10",
+        titleEn: "Alpha Can Ship Locally; Public Release Still NO-GO",
+        titleZh: "Alpha 可以发，公开发布仍然 NO-GO",
+        descEn: "158 tests, Apache-2.0, reproducible tarball, and a 50/50 manifest — yet trusted time, transparency and revocation keep the public gate closed.",
+        descZh: "158 tests、Apache-2.0、reproducible tarball 与 50/50 manifest，但 trusted time、transparency 与 revocation 让 public gate 仍 NO-GO。",
+        url: "/blog/alpha-vs-public-gate/index.html"
+      },
+      {
+        theme: 1, kindEn: "Blog · 02", kindZh: "站内长文 · 02",
+        titleEn: "After the Green: Five Verification Surfaces a First Fix Misses",
+        titleZh: "测试全绿之后：第一版修复最容易漏掉的五个验证面",
+        descEn: "Schema topology, input scale, transport semantics, business semantics and rendering constraints: five cases where a green signal was not verification.",
+        descZh: "schema 拓扑、输入规模、传输语义、业务语义和渲染约束：五个“测试全绿但验证没完成”的案例。",
+        url: "/blog/hidden-regressions/index.html"
+      },
+      {
+        theme: 0, kindEn: "Blog · 03", kindZh: "站内长文 · 03",
+        titleEn: "When a Benchmark Cannot Prove Speedup, Do Not Announce It",
+        titleZh: "基准测试跑不出结论时，先别宣布加速",
+        descEn: "Time-boxed workers, unaggregated passes, excluded scheduler RSS and a refused pressure run: the evidence was plumbing, not speedup.",
+        descZh: "time-boxed workers、未汇总的 passes、被排除的 scheduler RSS，以及一次拒绝启动的压力实验：证据只到测量管线，不到加速。",
+        url: "/blog/benchmark-inconclusive/index.html"
+      },
+      {
+        theme: 1, kindEn: "Blog · 04", kindZh: "站内长文 · 04",
+        titleEn: "A Signature Proves Bytes, Not Identity or Time",
+        titleZh: "签名证明字节没变，不证明是谁、也不证明何时",
+        descEn: "HMAC verifiers can forge; Ed25519 adds public verification, but identity, trusted time, revocation, transparency and same-UID isolation remain outside the proof.",
+        descZh: "HMAC 验证者可以伪造；Ed25519 增加公钥验证，但身份、可信时间、撤销、透明日志和 same-UID 隔离仍不在证明内。",
+        url: "/blog/signature-not-identity/index.html"
+      },
+      {
+        theme: 1, kindEn: "Blog · 05", kindZh: "站内长文 · 05",
+        titleEn: "Repeated Owners Are Not Duplicate Unique Keys",
+        titleZh: "重复 owner 组不等于唯一键冲突",
+        descEn: "QBank's 20,430 / 25,859 repeated-owner groups looked like 20k unique-key conflicts. The full scan found zero; the real blocker was review-gate key semantics.",
+        descZh: "QBank 的 20,430 / 25,859 个 repeated-owner groups 曾被看成 20k 个唯一键冲突；全量扫描后真冲突是 0，真正挡住索引的是 review-gate 的键语义。",
+        url: "/blog/unique-index-20k-duplicates/index.html"
+      },
+      {
+        theme: 0, kindEn: "Blog · 06", kindZh: "站内长文 · 06",
+        titleEn: "Does a Mechanism Survive a Change of Model?",
+        titleZh: "一个模型上的机制，换个模型还成立吗？",
+        descEn: "PI-RSI CRP-5 replication: the completed-arm result held, the mid-expression boundary fell from 4/6 to 0/6 and 1/6, and the exact-arm guard failed. Unstable, not universal.",
+        descZh: "PI-RSI CRP-5 复跑：completed 结果稳定，mid-expression 边界从 4/6 掉到 0/6、1/6，exact-arm guard 也失败。结论是不稳定，不是普遍机制。",
+        url: "/blog/one-model-is-not-a-mechanism/index.html"
+      },
+      {
+        theme: 2, kindEn: "Blog · 07", kindZh: "站内长文 · 07",
+        titleEn: "Removing AI Taste Means Reattaching Judgment to Evidence",
+        titleZh: "去 AI 味，不是把话说得像人：是把判断重新绑回证据",
+        descEn: "A polished bilingual research PDF had zero canonical evidence and an UNKNOWN result, yet was delivered as a report. The problem was not prose style.",
+        descZh: "一份排版完整的双语研究 PDF，source inventory 为 0、研究结果为 UNKNOWN，却被当成报告交付。问题不是文风，而是产出与事实断开了。",
+        url: "/blog/de-ai-taste/index.html"
+      },
+      {
         theme: 0, kindEn: "Medium", kindZh: "Medium 专栏",
         titleEn: "NVIDIA’s Nemotron and the Hybrid Transformer–Mamba Moment",
         titleZh: "NVIDIA Nemotron 与 Transformer–Mamba 混合架构时刻",
@@ -1107,6 +1203,14 @@
         descEn: "Hybrid Lightning Attention/MoE and the CISPO RL algorithm, including the FP32 head and repetition-truncation fixes that made long-context RL trainable.",
         descZh: "拆解 Lightning Attention/MoE 混合架构与 CISPO 强化学习，以及让长上下文 RL 可训练的 FP32 输出头与重复截断修复。",
         url: "https://medium.com/@sampan090611/minimax-m1-the-understated-powerhouse-redefining-attention-in-ai-yet-craving-yours-48a319506f0f"
+      },
+      {
+        theme: 0, kindEn: "Lab Note · 11", kindZh: "实验记录 · 11",
+        titleEn: "Transport Passed, Saturation Failed: CRP-6 δ=20",
+        titleZh: "传输过了，饱和门没过：CRP-6 δ=20",
+        descEn: "Config A is a clean channel result, but the route ignores the frozen reasoning budget. B-60 is PROVISIONAL_N60 descriptive only: 7,200 calls, 10/16 endpoints INCONCLUSIVE{SATURATED}, no B-80.",
+        descZh: "Config A 是干净的通道结果，但路由没有绑定冻结的 reasoning budget。B-60 只是 PROVISIONAL_N60 描述性结果：7,200 次调用、10/16 endpoints INCONCLUSIVE{SATURATED}、没有 B-80。",
+        url: "/work/pi-rsi-crp6/index.html"
       }
     ];
 
@@ -5238,13 +5342,13 @@
           kickerEn: "LOCKER 04 · LINKS", kickerZh: "四号柜 · 主页与归档",
           titleEn: "Find Me Around the Web", titleZh: "在其他地方找到我",
           bodyEn: `<ul class="lk-note-list">
-              <li><strong>Email:</strong> <a href="mailto:sampan090611@gmail.com">sampan090611@gmail.com</a></li>
+              <li><strong>Email:</strong> <a href="mailto:xpanax@connect.ust.hk">xpanax@connect.ust.hk</a></li>
               <li><strong>GitHub:</strong> <a href="https://github.com/PStarH" target="_blank" rel="noopener">github.com/PStarH ↗</a></li>
               <li><strong>Medium:</strong> <a href="https://medium.com/@sampan090611" target="_blank" rel="noopener">medium.com/@sampan090611 ↗</a></li>
               <li><strong>ORCID:</strong> <a href="https://orcid.org/0009-0006-7115-4981" target="_blank" rel="noopener">0009-0006-7115-4981 ↗</a></li>
             </ul>`,
           bodyZh: `<ul class="lk-note-list">
-              <li><strong>邮箱：</strong><a href="mailto:sampan090611@gmail.com">sampan090611@gmail.com</a></li>
+              <li><strong>邮箱：</strong><a href="mailto:xpanax@connect.ust.hk">xpanax@connect.ust.hk</a></li>
               <li><strong>GitHub：</strong><a href="https://github.com/PStarH" target="_blank" rel="noopener">github.com/PStarH ↗</a></li>
               <li><strong>Medium：</strong><a href="https://medium.com/@sampan090611" target="_blank" rel="noopener">medium.com/@sampan090611 ↗</a></li>
               <li><strong>ORCID：</strong><a href="https://orcid.org/0009-0006-7115-4981" target="_blank" rel="noopener">0009-0006-7115-4981 ↗</a></li>
@@ -5544,7 +5648,7 @@
       function wireNoteActions() {
         const isZh = typeof SiteI18n !== "undefined" && SiteI18n.getLang() === "zh";
         const copyBtn = document.getElementById("lk-copy-btn");
-        if (copyBtn) copyBtn.addEventListener("click", () => copyText("sampan090611@gmail.com", isZh ? "已复制 sampan090611@gmail.com" : "Copied sampan090611@gmail.com"));
+        if (copyBtn) copyBtn.addEventListener("click", () => copyText("xpanax@connect.ust.hk", isZh ? "已复制 xpanax@connect.ust.hk" : "Copied xpanax@connect.ust.hk"));
         const mForm = document.getElementById("lk-mail-form");
         if (mForm) {
           mForm.addEventListener("submit", (e) => {
@@ -5555,8 +5659,8 @@
             if (!n || !em || !msg) { showToast(isZh ? "请先填写完整内容" : "Please complete all fields"); return; }
             const subj = encodeURIComponent((isZh ? "来自 " : "Hello from ") + n);
             const body = encodeURIComponent(msg + "\n\n— " + n + " (" + em + ")");
-            showToast(isZh ? "已生成发往 sampan090611@gmail.com 的邮件草稿" : "Prepared mail draft to sampan090611@gmail.com");
-            try { window.location.href = `mailto:sampan090611@gmail.com?subject=${subj}&body=${body}`; } catch (err) {}
+            showToast(isZh ? "已生成发往 xpanax@connect.ust.hk 的邮件草稿" : "Prepared mail draft to xpanax@connect.ust.hk");
+            try { window.location.href = `mailto:xpanax@connect.ust.hk?subject=${subj}&body=${body}`; } catch (err) {}
             mForm.reset();
           });
         }

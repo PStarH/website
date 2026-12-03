@@ -573,7 +573,7 @@ const navigateToProjects = () => {
           </button>
           <a
             class="cta-button secondary"
-            href="mailto:s22360.pan@stu.scie.com.cn"
+            href="mailto:xpanax@connect.ust.hk"
           >
             Discuss an Idea
             <span class="arrow">→</span>

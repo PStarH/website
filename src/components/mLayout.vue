@@ -27,7 +27,9 @@ const theme = computed(() => (isDarkMode.value ? darkTheme : lightTheme))
 const menuOptions = [
   { label: 'Home', key: 'landing' },
   { label: 'Work', key: 'work' },
-  { label: 'Project', key: 'project' },
+  { label: 'Projects', key: 'project' },
+  { label: 'Experience', key: 'experience' },
+  { label: 'Blog', key: 'blog' },
   // { label: 'Competition', key: 'competition' },
   { label: 'Activity', key: 'activity' },
   { label: 'About', key: 'about' }
@@ -96,7 +98,7 @@ const renderDropdownLabel = () => {
             <n-icon size="20">
               <Mail />
             </n-icon>
-            <span class="ml-2">sampan090611@gmail.com</span>
+            <span class="ml-2">xpanax@connect.ust.hk</span>
           </n-flex>
           <n-divider vertical />
           <n-flex :align="'center'">

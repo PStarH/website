@@ -45,7 +45,7 @@ const socialMediaLinks = [
   },
   {
     name: 'Email',
-    url: 'mailto:sampan090611@gmail.com',
+    url: 'mailto:xpanax@connect.ust.hk',
     icon: Mail,
     color: '#ea4335'
   }
@@ -56,7 +56,9 @@ const hoveredItem = ref(null)
 const menuOptions = [
   { label: 'Home', key: 'landing' },
   { label: 'Work', key: 'work' },
-  { label: 'Project', key: 'project' },
+  { label: 'Projects', key: 'project' },
+  { label: 'Experience', key: 'experience' },
+  { label: 'Blog', key: 'blog' },
   // { label: 'Competition', key: 'competition' },
   { label: 'Activity', key: 'activity' },
   { label: 'About', key: 'about' }
