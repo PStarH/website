@@ -998,6 +998,22 @@
 
     const SCRAPBOOK_ITEMS = [
       {
+        theme: 1, kindEn: "Blog · 15", kindZh: "站内长文 · 15",
+        titleEn: "HTTP 200, 1/30: Same-Budget Replay Is Not Answer Reproduction",
+        titleZh: "HTTP 200，1/30：同预算 replay 不是回答复现",
+        descEn: "Transport success, trace completeness, semantic equivalence, and exact answer reproduction are different layers; 1/30 is not 24/30.",
+        descZh: "transport success、trace completeness、semantic equivalence、exact answer reproduction 不是一层；1/30 也不是 24/30。",
+        url: "/blog/answer-reproduction/index.html"
+      },
+      {
+        theme: 1, kindEn: "Blog · 14", kindZh: "站内长文 · 14",
+        titleEn: "Precision n/a: 40.4% Fewer Frozen Chars, Zero True Positives",
+        titleZh: "精确率 n/a：省下 40.4% 的分数卡，一个真阳性都没有",
+        descEn: "An archive replay where aggregation hid the denominator: 244/646 failed checkpoints came from eventually resolved runs, and precision was undefined.",
+        descZh: "archive replay 里聚合掩盖了分母：244/646 failed checkpoints 来自最终 resolved runs，precision 实际是 n/a。",
+        url: "/blog/precision-na/index.html"
+      },
+      {
         theme: 1, kindEn: "Blog · 13", kindZh: "站内长文 · 13",
         titleEn: "A Recovered Repository Is Not the Current HEAD",
         titleZh: "仓库恢复出来了，不等于它就是当前 HEAD",

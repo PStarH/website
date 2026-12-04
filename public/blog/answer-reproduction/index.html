@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTTP 200，1/30：同预算 replay 不是回答复现</title>
+<meta name="description" content="同预算重放把模型自己的前缀逐字发回、138/138 HTTP 200、前缀哈希 72/72 一致，原答案只复现 1/30。区分传输成功、轨迹完整、语义正确与精确复现，并记录 1/30 与 24/30 的更正。">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #fbfaf7;
+  --ink: #20241f;
+  --muted: #626a62;
+  --rule: #d9d3c8;
+  --accent: #245c4a;
+  --accent-soft: #e7eee9;
+  --code: #f1eee7;
+  --max: 46rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171a18;
+    --ink: #e8ece7;
+    --muted: #a8b1aa;
+    --rule: #3a423c;
+    --accent: #93c9b1;
+    --accent-soft: #22302a;
+    --code: #222824;
+  }
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  text-rendering: optimizeLegibility;
+}
+.page { max-width: var(--max); margin: 0 auto; padding: 4rem 1.25rem 5rem; }
+header { margin-bottom: 2.5rem; }
+.kicker {
+  margin: 0 0 .75rem;
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: 650;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.85rem, 4.2vw, 2.5rem);
+  line-height: 1.3;
+  letter-spacing: -.02em;
+}
+.dek { margin: 0; color: var(--muted); font-size: 1.05rem; }
+h2 {
+  margin: 2.75rem 0 1rem;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+}
+p { margin: 0 0 1.15rem; }
+code {
+  background: var(--code);
+  padding: .1em .38em;
+  border-radius: 4px;
+  font-size: .9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.lead {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  padding: .9rem 1.1rem;
+  margin: 0 0 2rem;
+  border-radius: 0 6px 6px 0;
+}
+.lead p { margin: 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0 1.75rem;
+  font-size: .96rem;
+}
+caption {
+  text-align: left;
+  color: var(--muted);
+  font-size: .86rem;
+  margin-bottom: .5rem;
+}
+th, td {
+  text-align: left;
+  padding: .55rem .7rem;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+th { font-weight: 650; color: var(--muted); }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.note {
+  color: var(--muted);
+  font-size: .9rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.25rem;
+  margin-top: 2.5rem;
+}
+strong { font-weight: 650; }
+@media (max-width: 540px) {
+  table { font-size: .9rem; }
+  th, td { padding: .45rem .5rem; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<header>
+  <p class="kicker">Pi-RSI · 同预算回放</p>
+  <h1>HTTP 200，1/30：同预算 replay 不是回答复现</h1>
+  <p class="dek">传输成功、轨迹完整、语义正确、精确复现，是四个不同的端点。</p>
+</header>
+
+<div class="lead">
+<p>把模型自己的可见前缀逐字喂回去，用同一个预算再跑一次，会拿回同一个答案吗？Pi-RSI 的 CRP-2 试了：138 次回放全部 HTTP 200、<code>finish_reason=stop</code>、内容非空，精确前缀哈希 72/72 一致；原错误答案只回来了 1 次。</p>
+</div>
+
+<p>先分清四件事，否则这个数字会被读错。第一层是<strong>传输成功</strong>：200、stop、非空、0 次 <code>length</code>、0 次重试。第二层是<strong>轨迹完整</strong>：前缀逐字到达，usage 与 fingerprint 都在。第三层是<strong>语义等价</strong>：评分器归一后，答案是否就是正确答案。第四层是<strong>精确复现</strong>：归一后的答案是否等于原来那个答案。两者判据不同：24/30 答对不等于复现了原答案。HTTP 200 只保证第一层；它不自动兑现后三层。</p>
+
+<h2>回放做了什么</h2>
+
+<p>CRP-2 从 5 个合成任务里选出 30 个被预算截断的样本，做四种回放。同预算臂 <code>exact_resume_low</code> 把原始可见前缀原样发回，预算仍是那个把它切断的 <code>B_bind</code>；高预算臂 <code>exact_resume_high</code> 前缀相同、空间放大到 4 倍；扰动臂改掉最后一个可见状态；<code>fresh_high</code> 不带前缀。判定用父评分器对答案做归一比较，数值任务按容差比对，不是逐字比字符串。</p>
+
+<table>
+<caption>同一批 30 个主样本，四个端点分开读</caption>
+<thead>
+<tr><th>端点</th><th>同预算臂</th><th>高预算臂</th><th>fresh 臂</th></tr>
+</thead>
+<tbody>
+<tr><td>HTTP 200 / stop</td><td class="num">30 / 30</td><td class="num">30 / 30</td><td class="num">30 / 30</td></tr>
+<tr><td>语义正确</td><td class="num">24 / 30</td><td class="num">30 / 30</td><td class="num">30 / 30</td></tr>
+<tr><td>复现原错误答案</td><td class="num">1 / 30</td><td class="num">0 / 30</td><td class="num">—</td></tr>
+</tbody>
+</table>
+
+<p>结果按四层拆开看。传输层：138/138 都是 200 与 stop，<code>length</code> 为 0。轨迹层：精确前缀 72/72、扰动前缀 30/30、fresh 无前缀 36/36 全部符合预期。语义层：同预算臂做对 24/30（80.0%，Wilson 62.7–90.5），高预算臂 30/30，fresh 臂 30/30。精确复现层：同预算臂复现原错误答案 1/30（3.3%，Wilson 0.6–16.7），高预算臂 0/30（0.0%，0.0–11.4）。同一个臂，24/30 的“正确”和 1/30 的“复现”是两个不同端点：样本与分母相同，分子与含义都不同。</p>
+
+<h2>1/30 和 24/30 的更正</h2>
+
+<p>这里有一处必须记录的更正。发布包 Rev 1 把同预算结果写成含混的“same-budget replay 1/30”，容易被读成“同预算下只有 1/30 答对”。Rev 2 拆成两条：<code>1/30</code> 是<strong>答案复现</strong>（<code>reproduction_exact_low</code>），<code>24/30</code> 是<strong>同预算正确率</strong>（<code>recovery_exact_low</code>）。两处正文与证据表都已改。还有一个更细的修正：运行器原始字段里的 <code>reproduction</code> 在低预算臂是 0/30，因为选样元数据漏了 <code>source_parsed</code>；分析脚本用原始 <code>source_answer</code> 重算，只改动一条记录（<code>code_trace_2</code> rep 5，答案 1），得到 1/30。所以引用的是重算后的派生值，不是运行器原字段。</p>
+
+<h2>不能把它说成“模型不确定”</h2>
+
+<p>最容易越界的一步，是把 1/30 当成“模型非确定性”的证据。这个因果主张现在拿不到。理由有三条，都写在边界文档里。其一，当前没有生效的预算执行路由：可接受的路由要么不绑定预算，要么无输出，要么 400/401；<code>HARNESS_CONSTITUTION</code> 明确规定，路由未执行 <code>thinking_token_budget</code> 时不得主张有效的预算因果效应。其二，低预算臂不是原截断的干净重放——前缀是免费的，还额外得到 <code>B_bind</code> 个新推理 token，功能空间比原截断更大。其三，温度 0 并不确定，配对设计只减小、不消除采样波动。能说的只有一句：在这条路由、这个面板上，同预算重放没有把答案带回来；原因在采样、前缀设计还是瞬时重算，没有受控执行路由就无法归因。</p>
+
+<h2>可用的规则</h2>
+
+<p>每个受预算约束的调用都记下前缀哈希、请求哈希、usage、<code>finish_reason</code> 与预算余量；传输成功只当必要不充分。把“是否复现原答案”“是否正确”“是否完整到达”分列成三张表，不要用一个 200 概括。饱和只触发放宽上限的重试，不判错，也不当作同预算重放会恢复的保证。扰动效应是任务依赖的（14/30，拆分 6/6、0/6、6/6、0/6、2/6），但跨模型与同后端复跑已把它打成 <code>MIXED</code>，不能当稳定分类器。最后：任何答案都要独立重算；未证明执行路由前，不要给“模型不确定”下因果结论。</p>
+
+<p class="note">证据包：<code>_blog_drafts/answer-reproduction/FACT_CHECK.md</code> 逐条列出 21 项核查；原始 artifact 位于 <code>pi-rsi/v3_staging/crp2_reconstruction_replay_20261130T103629Z/</code>，已独立重算得到 138/138 200、1/30、0/30、14/30、30/24/30 与 6/0/6/0/2。草稿，无模型调用，未发布。</p>
+</main>
+</body>
+</html>

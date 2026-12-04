@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>精确率 n/a：省下 40.4% 的分数卡，一个真阳性都没有</title>
+<meta name="description" content="记分卡可以报告省下 40.4% 字符、0 条关键行丢失，却在 0 个真阳性上把精确率写成 100%。P13 的 244/646 是同一类汇总问题。">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #fbfaf7;
+  --ink: #20231f;
+  --muted: #687067;
+  --rule: #d9d7cf;
+  --accent: #8b4a24;
+  --soft: #f0ece4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #191a17;
+    --ink: #e9e8df;
+    --muted: #abb0a4;
+    --rule: #3a3c36;
+    --accent: #e4a879;
+    --soft: #272721;
+  }
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 1.06rem;
+  line-height: 1.86;
+  -webkit-font-smoothing: antialiased;
+}
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 4rem 1.25rem 5rem;
+}
+header { margin-bottom: 2.4rem; }
+.kicker {
+  margin: 0 0 .75rem;
+  color: var(--accent);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.9rem, 5vw, 2.55rem);
+  line-height: 1.3;
+  letter-spacing: -.02em;
+}
+.lede {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+h2 {
+  margin: 2.9rem 0 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+p { margin: 0 0 1.15rem; }
+code {
+  padding: .1em .34em;
+  border-radius: .25rem;
+  background: var(--soft);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .88em;
+  overflow-wrap: anywhere;
+}
+blockquote {
+  margin: 1.5rem 0;
+  padding: .2rem 0 .2rem 1.1rem;
+  border-left: 3px solid var(--rule);
+  color: var(--muted);
+}
+blockquote p { margin: 0; }
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .75rem;
+  margin: 1.5rem 0 1.8rem;
+}
+.numbers div {
+  padding: .85rem .8rem;
+  border: 1px solid var(--rule);
+  border-radius: .35rem;
+  text-align: center;
+}
+.numbers strong { display: block; color: var(--accent); font-size: 1.35rem; }
+.numbers span { display: block; color: var(--muted); font-size: .82rem; line-height: 1.45; }
+footer {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: .86rem;
+}
+footer a { color: var(--accent); }
+@media (max-width: 36rem) {
+  main { padding-top: 2.5rem; }
+  body { font-size: 1rem; }
+  .numbers { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+<article>
+<header>
+  <p class="kicker">Pi-RSI · agent-autoresearch · P13</p>
+  <h1>精确率 n/a：省下 40.4% 的分数卡，一个真阳性都没有</h1>
+  <p class="lede">记分卡可以报告省下 40.4% 字符、0 条关键行丢失，却在 0 个真阳性上把精确率写成 100%。把定义补齐，它是 n/a。</p>
+</header>
+
+<p>一张记分卡上写着"省下 40.4% 字符"和"0 条关键诊断行丢失"，看上去是一次干净的胜利。可同一行里还有"Turn 15 精确率 100%"——这个 100% 是空的：分子和分母都是 0。把定义补齐，它应当写成 n/a，召回率 0.0%。这类"胜利"不是模型行为，而是汇总口径在档案重放里制造的幻觉。</p>
+
+<h2>先把那一行记分卡拆开</h2>
+<blockquote><p>15.0% chars saved | 0 Tracebacks Lost | 100% Turn 15 Precision — ✅ Approved (0 loss)</p></blockquote>
+<p>Night 2 的晨报曾有上面这一行，在 2026-11-30 复核后已改为"40.4% / 0 / n/a（0 TP）／0.0% recall"。复核把原行拆成三截：冻结语料实际省下 40.4%，也就是 1,257,222 个字符；0 条关键行丢失成立；但精确率没有定义。冻结切片是 72 条轨迹、1,643 条文本观察，其中 1,552 条来自 bash。关键诊断行 491 条，逐行匹配后 0 条丢失。早一版审计用 <code>^</code> 锚定整段观察，只有首行能命中；改成逐行匹配后，491 这个数才站得住。</p>
+
+<h2>n/a 不是 100%</h2>
+<div class="numbers" aria-label="Turn 15 Rule A counts">
+  <div><strong>0 / 0 / 11</strong><span>Turn 15 的 TP / FP / FN</span></div>
+  <div><strong>n/a</strong><span>精确率，不是 100%</span></div>
+  <div><strong>0.0%</strong><span>失败样本上的召回率</span></div>
+</div>
+<p>Rule A 在 Turn 15 上是 TP=0、FP=0、FN=11。精确率是 TP/(TP+FP)，也就是 0/0，没有定义。生成器过去把它打印成 100.0%，只因为 TP 和 FP 都是 0，比值被硬编码了。复核把这一格改成 n/a，并写清含义：没有做过阳性预测，不等于预测都很准。在失败样本上，召回率是 0.0%。重复看门狗在这批数据里一条失败运行都没抓到——这是检测器的零结果，不是"重复不存在"。规则 B 的硬截断倒是抓到了失败，代价是 Turn 15 处摧毁 19/39（48.7%）个通过的 run，以及 15/15 个长通过 run。</p>
+
+<h2>省下来的字符从哪来</h2>
+<p>40.4% 看上去像一个聪明的压缩器，其实几乎全是截断：head/tail 折叠贡献约 39.2 个百分点，ANSI 去除 0.1%，重复行合并 1.1%。实现里没有专门的进度条压缩器；<code>\r</code> 被当作换行符，进度刻度只在触发折叠时才被切掉。所以"省字符"和"抓住失败"是两件事，前者成立不能替后者背书。一个开着却没有被触发的 cleaner，只是 offer effect，不是测出来的通过率收益。</p>
+
+<h2>另一本账：P13 的 244 / 646</h2>
+<p>agent-autoresearch 的 P13 做了另一场档案重放。主队列 qwen3coder_verified_minisweagent 有 500 条轨迹，其中 175 条出现过第一个通过检查点。在首次通过之后记录的 646 个显式失败检查点里，244 个（37.8%）属于最终被判为 resolved 的轨迹；bootstrap 95% 区间是 19.2–61.0%。40 条轨迹贡献了后续失败，其中 28 条最终 resolved，而且全部在已记录的检查点上恢复。最终 resolved 组的失败检查点中位数是 3，最终 unresolved 组是 28。把 null 计为失败，比例变成 38.3%；去掉贡献最大的一条，变成 42.0%。</p>
+<p>这些数字描述的是已记录步骤状态中的暴露：一个检查点可以重复一个已经评估过的 patch，分母是步数而非轨迹数。原始 grade 文件保持未改动，P13 继承官方 evaluator。</p>
+
+<h2>两个数字，同一个毛病</h2>
+<p>两张卡讲的是同一个问题：汇总把分布折掉了。"final resolved" 把过程中 244 个失败检查点叠成一个终点；"100% precision" 把 0/0 叠成一个漂亮值。记分卡要一行能签字，档案重放给的是带区间的计数。把 40.4% 和 0 行丢失如实写下来没有错；错的是顺手写上 100% 精确率，以及把"最终 resolved"读成"中途没有失败"。</p>
+
+<h2>边界</h2>
+<p>两者都是对已保存轨迹的离线重放。P13 不证明 agent 看到了哪条 receipt，也不支持"stale receipt 造成 termination lag"的因果结论——它只揭示哪些失败状态被最终判定遮住。记分卡复核同样不运行容器、不调用 provider、不做机制有效性主张；当前切片 46.4% 只是描述性的，没有取代冻结版本。D2 执行仍然 NO-GO：guest systemd 冻结、Docker 不可用。</p>
+<p>当一个指标写着 100% 却没有任何阳性，先问分母；当一条轨迹写着 resolved，先问它中途失败过几次。n/a 和 37.8% 本身都不是失败，把它们读成别的东西才是。</p>
+
+<footer>
+  <p>草稿，未发布。证据核查见 <a href="FACT_CHECK.md">FACT_CHECK.md</a>，来源见 <a href="sources.md">sources.md</a>，Markdown 原文见 <a href="post.md">post.md</a>。</p>
+  <p>离线档案重放；不含因果 termination-lag 主张，不声称 agent 看到了 receipt。</p>
+</footer>
+</article>
+</main>
+</body>
+</html>
