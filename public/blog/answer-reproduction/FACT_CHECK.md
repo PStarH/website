@@ -4,7 +4,7 @@
 
 核查日期：2026-12-04
 
-主要证据根目录：`/Users/sampan/Documents/GitHub/pi-rsi/v3_staging/`
+主要证据根目录：`pi-rsi/v3_staging/`
 
 状态说明：**VERIFIED** = 原始 artifact 直接支持且我独立重算一致；**CONTEXT** = 数字正确但必须保留正文限定；**CORRECTION** = 记录来源文档里的更正；**BOUNDARY** = 来源支持的是不可主张的边界。
 

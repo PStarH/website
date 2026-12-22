@@ -119,6 +119,7 @@ strong { font-weight: 650; }
   <h1>HTTP 200，1/30：同预算 replay 不是回答复现</h1>
   <p class="dek">传输成功、轨迹完整、语义正确、精确复现，是四个不同的端点。</p>
 </header>
+<main>
 
 <div class="lead">
 <p>把模型自己的可见前缀逐字喂回去，用同一个预算再跑一次，会拿回同一个答案吗？Pi-RSI 的 CRP-2 试了：138 次回放全部 HTTP 200、<code>finish_reason=stop</code>、内容非空，精确前缀哈希 72/72 一致；原错误答案只回来了 1 次。</p>

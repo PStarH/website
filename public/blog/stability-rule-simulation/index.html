@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>先模拟你的稳定性规则：100% UNSTABLE 不是数据，是设计</title>
+<meta name="description" content="2,000 个合成面板下，旧的 20pp/3-run 稳定性规则在恒定速率零假设和固定效应下都是 100% UNSTABLE；χ² 替换校准了，却让 51.65% 的零假设面板和 99.95% 的效应面板无法评估。">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #fbfaf7;
+  --ink: #1f2420;
+  --muted: #5d665f;
+  --rule: #d8d2c8;
+  --accent: #245c4a;
+  --code: #f1eee7;
+  --warn: #7a3b2e;
+  --max: 48rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171a18;
+    --ink: #e8ece7;
+    --muted: #a8b1aa;
+    --rule: #3a423c;
+    --accent: #93c9b1;
+    --code: #222824;
+    --warn: #d9a08f;
+  }
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  text-rendering: optimizeLegibility;
+}
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  padding: .6rem 1rem;
+  background: var(--ink);
+  color: var(--bg);
+  z-index: 10;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+.page {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 5vw, 2rem) 5rem;
+}
+.post-header {
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+.eyebrow {
+  margin: 0 0 .9rem;
+  color: var(--accent);
+  font-size: .8rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 0 0 1.1rem;
+  font-family: ui-serif, "Songti SC", "Noto Serif SC", Georgia, serif;
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  line-height: 1.2;
+  letter-spacing: -.015em;
+}
+.dek p { color: var(--muted); }
+h2 {
+  margin: 2.8rem 0 1rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+  font-family: ui-serif, "Songti SC", "Noto Serif SC", Georgia, serif;
+  font-size: clamp(1.35rem, 3.2vw, 1.65rem);
+  line-height: 1.35;
+}
+p { margin: 0 0 1.1rem; }
+ul, ol { margin: 0 0 1.2rem; padding-left: 1.4rem; }
+li { margin: .35rem 0; }
+code {
+  padding: .08em .28em;
+  border-radius: 3px;
+  background: var(--code);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .9em;
+  overflow-wrap: anywhere;
+}
+.table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0 1.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+table {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: collapse;
+  font-size: .9rem;
+}
+th, td {
+  padding: .65rem .7rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: 0; }
+th { color: var(--muted); font-weight: 600; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.note {
+  margin: 1.4rem 0;
+  padding: .9rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--code);
+}
+.note p:last-child { margin-bottom: 0; }
+.closing {
+  margin-top: 2.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--rule);
+  font-family: ui-serif, "Songti SC", "Noto Serif SC", Georgia, serif;
+  font-size: 1.12rem;
+}
+.appendix {
+  margin-top: 3rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: .92rem;
+}
+.appendix h2 { color: var(--ink); }
+.appendix code { color: var(--ink); }
+@media (max-width: 640px) {
+  body { font-size: 1rem; }
+  table { min-width: 28rem; }
+}
+@media print {
+  .skip-link { display: none; }
+  body { background: #fff; color: #000; }
+  .page { max-width: none; padding: 0; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<main class="page" id="main">
+<article>
+<header class="post-header">
+<p class="eyebrow">设计模拟 · 2026-12-01</p>
+<h1>先模拟你的稳定性规则：100% UNSTABLE 不是数据，是设计</h1>
+<div class="dek">
+<p>如果一条稳定性规则把 100% 的模拟面板都判成 <code>UNSTABLE</code>，最容易被读成“模型很不稳定”。但在 CRP-6 的设计模拟里，同样的 100% 出现在严格恒定速率的零假设下：每个 item 在四个测试臂、三次运行中的真实概率完全相同。2,000 个合成面板，2,000 个 <code>UNSTABLE</code>。</p>
+<p>这不是数据，是规则在 n=10 下的工作特性。</p>
+</div>
+</header>
+<main>
+
+<section id="rule">
+<h2>规则长什么样</h2>
+<p>设计是 8 个任务 × 10 个 item × 4 个测试臂 × 3 次运行，另有 exact 臂。稳定性规则看 32 个 task × syntax × punctuation 单元格：任意一格三次运行极差 ≥20pp，或效应符号翻转且跨运行差 ≥10pp，就判 <code>UNSTABLE</code>。它是覆盖性标签，优先级高于 <code>REPLICATION</code> / <code>REVERSAL</code> / <code>FAILURE</code> / <code>INCONCLUSIVE</code>。</p>
+<p>模拟用 2,000 个面板/场景、10,000 次 item-cluster bootstrap。零假设下真实效应为 0；效应场景把 20–32pp 的家族效应固定在各次运行上。两种场景都是把规则放进已知答案的合成数据。</p>
+</section>
+
+<section id="two-worlds">
+<h2>两种世界，同一个 100%</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th class="num">运行数</th>
+<th class="num">真实 ΔP</th>
+<th class="num">P(UNSTABLE)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>恒定速率零假设</td><td class="num">3</td><td class="num">0.0pp</td><td class="num">100.0%</td></tr>
+<tr><td>固定效应 20–32pp</td><td class="num">3</td><td class="num">25.3pp</td><td class="num">100.0%</td></tr>
+<tr><td>恒定速率零假设</td><td class="num">5</td><td class="num">0.0pp</td><td class="num">100.0%</td></tr>
+<tr><td>固定效应 20–32pp</td><td class="num">5</td><td class="num">25.2pp</td><td class="num">100.0%</td></tr>
+<tr><td>负效应控制</td><td class="num">3</td><td class="num">−24.7pp</td><td class="num">100.0%</td></tr>
+</tbody>
+</table>
+</div>
+<p>每个场景都是 2,000/2,000。最终标签表里四个实质标签全是 0。设计不是“很难得到结论”，而是没有对实质标签的运行特性。负效应控制也被判成 <code>UNSTABLE</code>：不是方向问题，是规则覆盖了一切。</p>
+</section>
+
+<section id="binomial">
+<h2>为什么是必然而不是巧合</h2>
+<p>一次运行一个单元格只有 10 个 item；三次运行极差 ≥20pp，等价于至少两个成功数相差 ≥2。</p>
+<p>p≈.5 时，单格触发概率 77.62%，32 格至少一个触发是 1−1.6×10<sup>−21</sup>。三次 Binomial(10,.5) 的平均极差约 2.64 个成功，即 26.4pp——20pp 低于典型极差，还没取 32 格最大值。这不能证明真实模型稳定，只说明规则在零假设下必然触发。</p>
+<p>p=.05 时，单格 20.87%，32 格 99.94%。只有所有单元格都贴近地板或天花板（p&lt;.02 或 p&gt;.98）才有实质机会逃掉；CRP-5 观察到的速率从 0/6 到 6/6，不是可信的全极端面板。即使只在 8 个任务层独立，p=.5 时仍是 99.9994%。</p>
+</section>
+
+<section id="five-runs">
+<h2>五次运行不是修复</h2>
+<p>5 次运行仍是 100%，效应场景平均最大单元格极差从 52.2pp 升到 59.5pp；它能把 pooled CI 从 10.6pp 收窄到 8.5pp，但不是稳定性修复。等调用量的 5×6 更差，平均最大极差 75.4pp。</p>
+<p>加 item 数也不是免费修复：n=100、p=.5 时，20pp 原始规则的 family-wise 误报仍有 39.7%，压到 1% 以下约需 200 item/格。可行方向是换成有零分布的统计量（参数 bootstrap 最大统计量、方差成分），或者不让它门控标签。</p>
+</section>
+
+<section id="v2">
+<h2>χ² 替换：校准了，但常常无法评估</h2>
+<p>V2 把原始极差换成 T=max Q<sub>c</sub>，τ=12.923（3 次运行）、17.475（5 次），用 LOW_INFO 排除 n·p̂·(1−p̂)&lt;2 的单元格；超过 25% 单元格 LOW_INFO 就 NOT_ASSESSABLE。</p>
+<p>零假设下它校准了：3 次运行 0.85% <code>UNSTABLE</code>，5 次 1.10%；在可评估的面板中为 1.76% / 1.46%。但 3 次运行的零假设面板有 51.65% NOT_ASSESSABLE，主效应场景则高达 99.95%。NOT_ASSESSABLE 在 V2 优先级里排在实质标签之前，所以最多 0.05% 的效应面板（1/2,000）能走到实质标签；即使真实效应正好 20pp，上限也只有 3.35%。</p>
+<p>效应场景的 0% <code>UNSTABLE</code> 是空的：不是“稳定”，是“没评”。5×6 在 V2 下不可用：n=6 时 n·p̂·(1−p̂) 最大只有 1.5&lt;2，每格都 LOW_INFO。</p>
+<div class="note">
+<p>一个规则可能同时犯两种错：零假设下过度报警，效应下几乎不给出信息。替换掉 100% 假警报，不等于得到可用的稳定性判断。</p>
+</div>
+</section>
+
+<section id="v3">
+<h2>V3 之后：把稳定性从门槛降为诊断</h2>
+<p>V3 直接退役 <code>UNSTABLE</code> 作为顶层标签，把运行异质性改成非门控诊断：精确条件置换最大统计量加方差成分。状态只有 NO_DETECTED_HETEROGENEITY、HETEROGENEITY_DETECTED、NOT_ASSESSABLE，全部只作描述；不扣留、不降级、不改变实质标签。每个实质标签都明确是对“三次运行平均”的陈述，不是对潜在稳定率的陈述。</p>
+<p>V4、V5 保留了这个决定。V5 的 Rev 1 复核是 GO，没有新的 P0/P1；Rev 2 只清理四个非阻断 P2 记号，变更日志确认所有功效数字、阈值、常数和调用量未变。但“规格干净”不等于“设计已验证”：G1 阳性对照、A6 exact 偏差筛查、G2 标签产出模拟仍是 pending，且没有跑过实验。</p>
+</section>
+
+<section id="scope">
+<h2>适用范围与一个检查清单</h2>
+<p>这些数字全部来自合成面板，不是任何真实模型的行为证据；结论只适用于这条规则和这些面板形状（8×10×4、3 或 5 次运行；等调用量 5×6；恒定速率零假设与固定 20–32pp 效应；示例基线 B=[.55,.45,.25,.30]；item 异质性；无 other、无无效调用）。换一套基线或效应，百分比会变；100% 只在单元格速率不全是极端值时稳健。</p>
+<p>在跑实验之前，至少做四件事：</p>
+<ol>
+<li>在零假设下模拟规则，报告误报率，而不是只看它有没有触发。</li>
+<li>在你关心的效应下再模拟一次，报告可评估率和实质标签产出。</li>
+<li>对 100% 或 0% 做精确算术，确认它是设计必然还是样本偶然。</li>
+<li>不把“没有触发”当成“稳定”；也不要把无法校准的规则留在标签门上。</li>
+</ol>
+</section>
+
+<div class="closing">
+<p>稳定性规则本身也是一件测量仪器。先校准它，再把它对准模型；否则它最先测到的，是设计自己的噪声。</p>
+</div>
+
+<aside class="appendix" aria-labelledby="appendix-title">
+<h2 id="appendix-title">附录：证据与边界</h2>
+<p>本文的数字来自同目录下的设计模拟报告与结果文件，不是新的模型实验。完整逐条核查见 <code>FACT_CHECK.md</code>，来源与行号见 <code>sources.md</code>。</p>
+<p>主报告：<code>pi-rsi/v3_staging/crp6_design_20261201/POWER_SIM.md</code></p>
+<p>结果：<code>pi-rsi/v3_staging/crp6_design_20261201/power_sim_results.json</code></p>
+<p>规格演进：<code>SPEC_V3.md</code>、<code>SPEC_V4.md</code>、<code>SPEC_V5.md</code>；V2 复核：<code>CRP6_REVIEW_V2.md</code>；V5 复核：<code>CRP6_REVIEW_V5_REV1.md</code>；变更日志：<code>SPEC_V5_CHANGELOG.md</code>。</p>
+<p>面板是合成 Bernoulli 抽样；基线、效应、item 异质性均为文档化假设。旧的 100% 结论只适用于 8×10×4、3 或 5 次运行、20pp 极差规则及该模拟形状（等调用量 5×6 同样不修复）；V2 的 0.85%/1.10% 与 51.65%/99.95% 也依赖示例基线。V5 Rev 2 的“clean”是复核与文档状态，不是冻结门通过，也不是模型行为证据。</p>
+<p>草稿 · 未发布 · 无 commit。</p>
+</aside>
+</article>
+</main>
+</body>
+</html>

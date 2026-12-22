@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="从“感觉网又卡了”，到一份可交给电信审计的 142 段时间表、5 组对照实验和完整证据链">
+<title>让 AI 陪我修一次网：每 3 分 44 秒断 15 秒，最后定位到 PPPoE 会话</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --fg: #1c1c1e;
+    --muted: #5f6368;
+    --bg: #fbfaf7;
+    --rule: #dedad2;
+    --accent: #7a3e2f;
+    --code-bg: #f1ede5;
+    --warn-bg: #f6ece7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #e8e5df;
+      --muted: #a8a49c;
+      --bg: #171614;
+      --rule: #3a3733;
+      --accent: #d8a08c;
+      --code-bg: #23211d;
+      --warn-bg: #2a211d;
+    }
+  }
+  html { background: var(--bg); }
+  body {
+    margin: 0 auto;
+    max-width: 44rem;
+    padding: 3rem 1.25rem 5rem;
+    color: var(--fg);
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 17px;
+    line-height: 1.85;
+  }
+  header { border-bottom: 1px solid var(--rule); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+  .kicker { color: var(--accent); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 .6rem; }
+  h1 { font-size: 1.85rem; line-height: 1.35; margin: 0 0 .75rem; font-weight: 700; }
+  .subtitle { color: var(--muted); margin: 0; font-size: 1rem; }
+  h2 { font-size: 1.2rem; margin: 2.4rem 0 .8rem; line-height: 1.5; }
+  h3 { font-size: 1.05rem; margin: 1.8rem 0 .6rem; line-height: 1.5; }
+  p { margin: 0 0 1.1rem; }
+  ul, ol { margin: 0 0 1.1rem; padding-left: 1.5rem; }
+  li { margin-bottom: .55rem; }
+  strong { font-weight: 700; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .86em;
+    background: var(--code-bg);
+    padding: .1em .35em;
+    border-radius: 3px;
+    overflow-wrap: anywhere;
+  }
+  pre { background: var(--code-bg); padding: .9rem 1.1rem; border-radius: 4px; overflow-x: auto; }
+  pre code { background: transparent; padding: 0; }
+  blockquote {
+    margin: 1.6rem 0;
+    padding: .9rem 1.1rem;
+    border-left: 3px solid var(--accent);
+    background: var(--code-bg);
+    color: var(--fg);
+  }
+  blockquote p { margin: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: .88rem; line-height: 1.6; }
+  th, td { border: 1px solid var(--rule); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--code-bg); }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 2.2rem 0; }
+  footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .88rem; }
+  footer a, a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <p class="kicker">Field note</p>
+  <h1>让 AI 陪我修一次网：每 3 分 44 秒断 15 秒，最后定位到 PPPoE 会话</h1>
+  <p class="subtitle">从“感觉网又卡了”，到一份可交给电信审计的 142 段时间表、5 组对照实验和完整证据链</p>
+</header>
+<main>
+<p><strong>从“感觉网又卡了”，到一份可交给电信审计的 142 段时间表、5 组对照实验和完整证据链</strong></p>
+<p>家里的视频会隔一阵卡住，手机游戏会突然重连。最开始我也把它归到“Wi-Fi 不稳”“路由器该换”“运营商晚高峰波动”这几类含糊解释里。后来我决定换一种方式：不先猜，也不先改设置，而是让 AI 陪我把这件事做成一次可复现、可证伪、可交给第三方审计的排障。</p>
+<p>一整天之后，答案收窄到一句话：<strong>光猫的 PPPoE 会话 / WAN 链路每约 3 分 44 秒中断约 15 秒；PON 光链路一直在线，故障不在 Wi-Fi、不在 Mac、不在路由器 LAN，也不在监测程序本身。</strong></p>
+<p>这篇记录的是全过程：怎么建基线、怎么排除自己写的工具、怎么一次只动一个变量、怎么把预测窗口变成实验窗口、以及人和 AI 各自该站在哪个边界上。</p>
+<h2>0. 结果先行</h2>
+<p>截至 2026-12-22 21:13 整理报告时：</p>
+<ul>
+<li>主监测记录 <strong>137 段</strong>“干净 WAN 中断”，主监测暂停期间低频独立对照另捕获 <strong>5 段</strong>，合计 <strong>142 段</strong>。</li>
+<li>有效开始间隔（排除计划性停测空档）：n=135，均值 <strong>223.602s</strong>，中位 <strong>223.507s</strong>，标准差 <strong>0.967s</strong>，范围 220.002–228.997s。</li>
+<li>单次中断持续：n=137，均值 <strong>14.820s</strong>，中位 <strong>14.983s</strong>，标准差 <strong>0.680s</strong>，范围 11.500–16.001s。</li>
+<li>恢复后正常联网时长：n=135，均值 <strong>208.784s</strong>，标准差 <strong>0.614s</strong>；相对 224s 累计漂移 <strong>-53.691s</strong>；重启后连续段 OLS 周期 <strong>223.575s</strong>（R²=1.0）。</li>
+<li>故障期间：网关 <code>192.168.3.1</code> 和光猫 LAN <code>192.168.100.1</code> 基本持续响应，Wi-Fi 未断开或切换，5 个直连公网目标同时不可达，新建 HTTPS 失败，既有 TLS 长连接也停止，恢复瞬间收到 <code>Connection reset by peer</code>。</li>
+<li>光猫只读页面：PON 连续在线 <strong>428014 秒（约 4.95 天）</strong>，Tx 2.2 dBm / Rx -16.8 dBm，OLT 认证成功；WAN 为路由模式 PPPoE，私网 10.240.26.x，网关 <code>10.240.26.1</code>，<strong>上一次拨号失败原因：ISP服务器断开</strong>。</li>
+<li>决定性对照：故障窗口内光猫自带 Ping 测 WAN 网关 <code>10.240.26.1</code> <strong>10 发 0 收、100% 丢包</strong>；正常时段同一目标两次均 <strong>10/10 收到、0% 丢包</strong>。</li>
+</ul>
+<p>因此，最可能的机制是 <strong>BRAS/ISP 服务器周期性终止 PPPoE 会话/重认证</strong>，或 <strong>光猫 PPPoE 客户端/固件掉线</strong>。这是基于本机证据和光猫只读页面的推断，最终仍需电信核查 BRAS/AAA/OLT 与光猫日志。</p>
+<h2>1. 起点：授权，但先划边界</h2>
+<p>我没有把“全部权限”变成“随便改”。开工时给 AI 的约束很明确：</p>
+<ol>
+<li>只读优先；任何会断网、改系统/路由器/光猫设置的操作，必须先说明影响和恢复方法。</li>
+<li>不猜默认密码、不读浏览器保存的凭据、不碰宽带账号和认证信息、不恢复出厂、不刷固件、不关防火墙。</li>
+<li>每次只改一个变量；改前保存状态，准备可执行回滚。</li>
+<li>结论必须区分“已验证事实 / 合理推断 / 仍未知”，不能因为周期相似就认定根因。</li>
+</ol>
+<p>这套边界不是流程洁癖，而是排障的前提：如果一边查一边把网络配置搅乱，后面就再也分不清哪个变量导致了什么。</p>
+<h2>2. 第一阶段：把“卡一下”变成可证伪的基线</h2>
+<p>AI 先写了一个本地监测程序，而不是直接猜原因。设计上最关键的是<strong>把路径分开</strong>：</p>
+<ul>
+<li>直连 <code>en0</code> 的 ICMP 探测，用 <code>IP_BOUND_IF</code> 绑定物理无线接口，绕过 Clash TUN 和 fake-ip，盯着网关 <code>192.168.3.1</code> 与 5 个直连公网目标（阿里、腾讯、百度、Cloudflare、Google DNS）；</li>
+<li>系统/代理路径的应用层探测，用来观察真实上网体验；</li>
+<li>同步记录 Wi-Fi 状态、DHCP、系统负载、接口错误计数。</li>
+</ul>
+<p>探测间隔约 0.5 秒。到 14:24 第一阶段快照时，已覆盖约 117 分 54 秒（12:26:25→14:24:19），得到 <strong>32 段</strong>干净 WAN 中断，开始间隔中位 <strong>224.0s</strong>、持续中位 <strong>14.91s</strong>；另有 2 段与手动 Wi-Fi 切换吻合的约 2 秒短中断。规律已经清楚：不是随机丢包，而是<strong>网关稳定、Wi-Fi 不动、5 个公网目标同时全断约 15 秒，然后一起恢复</strong>。</p>
+<p>这里有个容易踩的坑：在 Clash TUN 下，系统 DNS 可能把主机名解析成 fake-ip（如 <code>198.18.0.13</code>），直接 <code>curl --interface en0 https://www.baidu.com/</code> 会超时，不能当成公网故障。因此直连探测必须使用真实 IP、<code>--resolve</code> 或 <code>IP_BOUND_IF</code> 绑定 <code>en0</code>，系统路径与直连路径严格分开。</p>
+<p>同时，AI 没有把两次约 2 秒的短中断混进统计：它们与用户手动 5G→2.4G→5G 切换的系统日志时间吻合，被单独归类为“Wi-Fi 切换相关短中断”。后来又出现了 99 个不足 5 秒的瞬时全目标超时，也按“干净 WAN 中断需 ≥5 秒”的定义单独归档，不进入周期统计。定义干净，后面的数字才有意义。</p>
+<h2>3. 第二阶段：先怀疑测量工具，再相信数据</h2>
+<p>一个很合理的质疑是：<strong>会不会是监测程序自己每 224 秒制造了一次断网？</strong> AI 没有跳过这一步，而是做了三层自查。</p>
+<p><strong>代码审查</strong>：主循环、ICMP socket 生命周期、monotonic 超时计算、HTTP 连接池、定时任务、后台进程、请求频率都逐一检查；没有 224 秒定时器、重连循环或配置写入。探测量约 15 pps、60 字节载荷，不构成宽带负载。</p>
+<p><strong>独立系统工具交叉验证</strong>：用系统 <code>/sbin/ping -b en0 -i 0.5 --apple-time</code>、<code>curl --interface en0 --noproxy &#x27;*&#x27; -k https://223.5.5.5/</code>、<code>/usr/sbin/netstat -ibn</code> 与 Python 监测程序并行跑。14:37 那段故障被两套工具在同一秒捕获：网关窗口内 30 个回复、最大间隔 0.508s、0 丢失；223.5.5.5 与 119.29.29.29 各缺失约 29 个 seq；独立 HTTPS 连续 10 次失败；en0 接收速率从约 3.08 MB/s 跌到约 103 KB/s。</p>
+<p><strong>20 分钟停测低频对照</strong>：14:49:24 用 <code>./stop.sh</code> 停掉主监测，只留 2 秒间隔系统 ping、20 秒 curl、2 秒 netstat，覆盖约 20 分钟。结果仍出现 <strong>5 段</strong>同签名中断：</p>
+<table><thead><tr><th>低频对照</th><th>开始 → 结束</th><th>估算持续</th><th>网关/ONT</th></tr></thead><tbody>
+<tr><td>L1</td><td>14:52:09.316 → 14:52:23.358</td><td>≈14.0s</td><td>0 超时</td></tr>
+<tr><td>L2</td><td>14:55:51.963 → 14:56:03.960</td><td>≈12.0s</td><td>0 超时</td></tr>
+<tr><td>L3</td><td>14:59:32.536 → 14:59:44.582</td><td>≈12.1s</td><td>0 超时</td></tr>
+<tr><td>L4</td><td>15:03:15.031 → 15:03:29.063</td><td>≈14.0s</td><td>网关 1 次、ONT 0</td></tr>
+<tr><td>L5</td><td>15:06:59.348 → 15:07:09.370</td><td>≈10.0s</td><td>0 超时</td></tr>
+</tbody></table>
+<p>首次事件 14:52:09.3 与暂停前 OLS 预测 14:52:09.1 只差 <strong>0.22 秒</strong>；L2–L5 与预测误差依次为 -0.78s、-3.85s、-5.00s、-4.32s（低频 2s 采样边缘误差 ±2s）。整个低频窗口里网关/光猫 LAN 分别回复 <strong>608/610、606/610</strong>，公网 223.5.5.5 / 119.29.29.29 各缺失约 32/34 个 seq，HTTPS 记录到 4 次连接超时，en0 接收中位约 97 B/s，正常基线约 1.7–1.9 MB/s。</p>
+<p>低频 2s 采样下观测到的中断持续为 10–14s，略短于主监测 0.5s 采样下的 13.9–15.5s；恢复后正常联网时长仍在 208.6–210.4s。这提示周期可能与“恢复后约 208–210 秒”的状态重置有关，而不一定只是固定起始时钟；具体机制仍需光猫/BRAS 日志确认。停测结束后 15:10:18 重启主监测，L5 恢复 15:07:09.370 → 重启后首段 15:10:38.022 间隔 <strong>208.652s</strong>，紧接着下一段间隔 <strong>223.035s</strong>。相位没有被停测或重启重置（此前 14:24:34 的主监测重启也跨过一段 224.154s 的完整周期）。</p>
+<p>到这里，监测程序被排除：它是温度计，不是发烧的原因。</p>
+<h2>4. 单变量对照：把嫌疑一个个关掉</h2>
+<h3>4.1 Clash / TUN / 系统代理</h3>
+<p>15:50:03 用 AppleScript 正常退出 Clash Verge。状态记录器每 5 秒采样一次，230 个采样点确认 <code>clash-verge</code>、<code>verge-mihomo</code> 进程消失，<code>utun8</code> 消失，系统 HTTP/HTTPS/SOCKS 代理全关。期间主监测仍捕获 5 段干净 WAN 中断：15:51:38.578、15:55:22.613、15:59:06.995、16:02:50.087、16:06:34.090。16:10:14 重新打开 Clash Verge，进程、TUN、系统代理全部恢复。</p>
+<p>→ <strong>排除 Clash/TUN/系统代理路径</strong>。</p>
+<h3>4.2 2.4GHz 与 5GHz</h3>
+<p>16:12:23 切到 2.4GHz，约 26 分钟窗口内仍出现 7 段干净 WAN 中断，开始间隔均值 <strong>223.818s</strong>、标准差 0.515s；5GHz 基线 17 段，均值 <strong>223.694s</strong>、标准差 0.571s。</p>
+<p>有意思的是，2.4GHz 下 CCA 约 92–94%，网关超时合计 22 次、最大 RTT 166.8ms；5GHz CCA 约 43%，网关超时合计 14 次、最大 RTT 118.4ms。2.4GHz 更拥塞，但<strong>公网周期一秒没变</strong>。</p>
+<p>→ <strong>排除 Wi-Fi 频段/信道为根因</strong>。（切回 5GHz 时 macOS 命令行报 -3900，最终由我手动点 Wi-Fi 菜单恢复；监测自动记录。）</p>
+<h3>4.3 光猫 LAN 与以太网链路</h3>
+<p>14:44 高分辨率捕获里，对光猫 LAN <code>192.168.100.1</code> 的 79 次 ping 全部回复，RTT 4.0–11.2ms；14:42–14:47 临时 HTTP 探测 287 次中 285 次 HTTP 200（仅 2 次 connect timeout）；主监测该段网关 0 超时，独立高频率系统 ping 在中断窗口内 72 次回复、仅 1 次个别超时（14:44:54.183），最大回复间隔 0.508s。en0 接收速率由约 1.2–4.7 MB/s 降至约 11–13 KB/s，<code>ierrs/oerrs/colls</code> 全程 0；DHCP 租约、Wi-Fi BSSID/信道、<code>utun8</code> 与系统负载均无同步突变。如果光猫整机掉电、重启，或光猫到华为路由器的网线闪断，那么经路由器到 192.168.100.1 的管理流量也会全断。</p>
+<p>对外出口只保留哈希片段：正常期在两个出口 hash（<code>be57e14a6241</code> / <code>7c9f7ff452f3</code>）间变化，系统路径也一致；中断时查询失败，恢复后继续可见。因此不能凭单个出口地址变化断言 PPPoE 重拨，也不能靠它排除重拨。</p>
+<p>→ <strong>排除光猫整机、电源瞬断、光猫到路由器的以太网物理链路</strong>。</p>
+<h3>4.4 旧连接也一起断</h3>
+<p>14:44 捕获还记录了两条应用层证据：</p>
+<ul>
+<li>新建 HTTPS（直连 <code>223.5.5.5:443</code>）从 14:44:41.523 起连续 17 次失败，14:44:56.604 首次成功；</li>
+<li>一条已建立的 TLS keep-alive 长连接 14:44:42.463 recv 超时，保留原 socket 约 15.17s，14:44:57.635 收到 <code>Connection reset by peer (Errno 54)</code>，14:44:57.731 新连接建立。</li>
+</ul>
+<p>→ 不是 DNS 缓存，也不只是“新连接失败”，而是整段 WAN 数据流被切掉再恢复。</p>
+<h2>5. 机器的内部视角：拓扑与光猫只读页面</h2>
+<p>Mac 侧先靠只读探测搭出拓扑：<code>traceroute -n -i en0 -s 192.168.3.9 -m 7 -q 1 -w 1 223.5.5.5</code> 显示 hop1 <code>192.168.3.1</code>（华为路由器 LAN，ARP MAC 前缀 24:a4:87，Huawei Device Co., Ltd.）→ hop2 <code>192.168.100.1</code>（私有地址）→ hop3 <code>10.240.26.1</code> → hop4 <code>10.254.78.177</code>。对 <code>http://192.168.100.1/</code> 仅做未登录静态 GET，返回 HTTP 200，页面标题 <strong>ZXHN F657GV9</strong>；未登录、未猜密码、未改任何设置。</p>
+<p>Mac 侧能证明“故障在华为路由器 WAN 口之后”，但看不到光猫 PPPoE、PON 和光功率。这部分只能由我正常登录光猫，在授权范围内读取只读页面。</p>
+<p>页面给出的事实：</p>
+<ul>
+<li>设备：中兴 <strong>ZXHN F657GV9</strong>，HGU，硬件 V9.1，软件 HGU-V9.1.7P1N1sz。</li>
+<li>PON：GPON <strong>已连接，连接时间 428014 秒（约 4.95 天）</strong>；发送光功率 <strong>2.2 dBm</strong>，接收 <strong>-16.8 dBm</strong>；OLT 认证成功。</li>
+<li>业务：上网 IPv4 <strong>路由(网关拨号)</strong>，连接名 <code>2_INTERNET_R_VID_10</code>，可用端口网口1/4；iTV 桥接；管理 TR069。</li>
+<li>WAN IPv4：PPPoE 已连接，WAN IP 为 <strong>10.240.26.x 私网地址</strong>，默认网关 <code>10.240.26.1</code>；<strong>上一次拨号失败原因：ISP服务器断开</strong>。</li>
+<li>用户侧：网口1 接华为路由器 WAN（MAC 前缀 24:a4:87），光猫 DHCP 分配 <code>192.168.100.3</code>，确认<strong>光猫路由模式负责 PPPoE + 华为路由器 WAN 侧 DHCP，双重 NAT</strong>。</li>
+</ul>
+<p>PON 连接时间跨越今天全部故障时段，等于直接排除 PON 掉线重注册、光功率异常和光猫整机重启。故障边界从“光猫或上游”进一步收窄到 <strong>PPPoE 会话层</strong>。</p>
+<h2>6. 预测窗口里的决定性实验</h2>
+<p>接下来 AI 不再让我“随便等等看”，而是按模型给出的预测时间行动。预测回测里，中位间隔模型 MAE 约 <strong>0.52s</strong>、OLS MAE 约 <strong>0.80s</strong>、最大误差约 <strong>2.3s</strong>；恢复锚定模型（上次结束 + 中位正常联网时长 208.8s）与 OLS 在中位间隔上几乎一致。误差收敛到约 1 秒后，可以提前打开光猫自带 Ping 工具，在故障窗口里直接测。</p>
+<table><thead><tr><th>时间</th><th>光猫自带 Ping 目标</th><th>结果</th><th>同期主监测</th></tr></thead><tbody>
+<tr><td>19:16 窗口</td><td><code>223.5.5.5</code></td><td>10 发 7 收，30% 丢包</td><td>19:16:37.838–19:16:49.864（12.026s）</td></tr>
+<tr><td>19:31:29</td><td><code>223.5.5.5</code></td><td>10 发 1 收，90% 丢包</td><td>19:31:28.344–19:31:42.851（14.507s）</td></tr>
+<tr><td><strong>19:35:13</strong></td><td><strong><code>10.240.26.1</code>（WAN 网关）</strong></td><td><strong>10 发 0 收，100% 丢包</strong></td><td>19:35:11.349–19:35:26.365（15.016s）</td></tr>
+<tr><td>19:38:57</td><td><code>223.5.5.5</code></td><td>10 发 3 收，70% 丢包</td><td>19:38:55.855–19:39:11.358（15.503s）</td></tr>
+<tr><td>正常时段两次</td><td><code>10.240.26.1</code></td><td>均 10/10 收到，0% 丢包，RTT 1.3–2.0ms</td><td>正常联网期</td></tr>
+</tbody></table>
+<p>这是整次排障最关键的一组对照：故障窗口里，光猫连自己的 WAN 网关都不可达；正常时段同一目标 0% 丢包；而 PON 始终在线。于是问题不是“BRAS 上游转发慢”，而是 <strong>PPPoE 会话 / WAN 链路本身在周期性中断</strong>。</p>
+<h2>7. 证据等级、排除项与仍未知</h2>
+<p>为了让这份材料能被 GPT 或电信独立审计，我们把结论拆成三层：</p>
+<ul>
+<li><strong>已验证事实（E1/E2）</strong>：周期约 223.6s、持续约 14.8s；网关与光猫 LAN 存活；PON 连续在线约 4.95 天、光功率正常；故障窗口光猫自测 WAN 网关 100% 丢包、正常时段 0%；光猫显示“上一次拨号失败原因：ISP服务器断开”。</li>
+<li><strong>合理推断（E3）</strong>：最可能是 BRAS/ISP 服务器周期性终止 PPPoE 会话/重认证，或光猫 PPPoE 客户端/固件掉线。</li>
+<li><strong>仍未知</strong>：BRAS/AAA 的会话终止原因、OLT/ONU 日志、光猫系统日志与 WAN 在线时长；以及更换光猫是否可消除故障。</li>
+</ul>
+<p>公开资料检索也做了一轮：没有找到精确匹配“约 224 秒周期 / 约 15 秒中断”的官方公开案例。相似机制包括 PON 掉线重注册、PPPoE 被 BRAS 终止（TermReq/PADT/LCP echo/会话超时）、光猫重启或电源/光功率异常；华为路由器的“定时重拨”是每日固定时刻重拨、断网约十几秒，不符合 3 分 44 秒重复周期。因此没有仅凭周期相似下结论，而是要求电信用设备日志核对。</p>
+<p>排除项可以浓缩成一张表：</p>
+<table><thead><tr><th>候选</th><th>结论</th><th>依据</th></tr></thead><tbody>
+<tr><td>监测程序</td><td>排除</td><td>停测 20 分钟仍 5 次；独立系统工具同秒捕获</td></tr>
+<tr><td>Wi-Fi / 频段</td><td>排除</td><td>2.4G/5G 均复现；Wi-Fi 未断</td></tr>
+<tr><td>Clash / TUN / 系统代理</td><td>排除</td><td>退出 20 分钟仍 5 段，状态记录器确认全关</td></tr>
+<tr><td>华为路由器 LAN/Wi-Fi</td><td>排除/降低</td><td>网关与光猫 LAN 持续可达；换过路由器仍复现</td></tr>
+<tr><td>光猫 LAN / 以太网链路</td><td>排除</td><td>14:44 窗口光猫 LAN 79 次 ping 全回复</td></tr>
+<tr><td>PON / 光功率 / 光猫重启</td><td>基本排除</td><td>PON 连续 428014 秒；Tx 2.2 / Rx -16.8 dBm</td></tr>
+<tr><td>本机 DHCP / 接口错误</td><td>排除</td><td>租约 24h 不变；ierrs/oerrs/colls 全 0</td></tr>
+<tr><td>整点/整分钟任务</td><td>排除</td><td>60s/300s/3600s 圆周集中度接近 0</td></tr>
+</tbody></table>
+<h2>8. 报修与验收：把证据变成行动</h2>
+<p>我把结果整理成四份对外材料：<code>carrier_report.md</code>（完整 142 段时间表与核查清单）、<code>telecom_ticket.md</code>（给 10000 和上门师傅的一页纸）、<code>final_report.md</code> / <code>final_report.html</code> 与 <code>NetworkDiagnosis_Final_Report_2026-12-22.pdf</code>（11 页最终报告，供 GPT 审计和留档），以及按时间记录全部操作的 <code>repair_journal.md</code>。</p>
+<p>打给电信时，话术可以很短：</p>
+<blockquote>
+<p>我家宽带每约 3 分 44 秒全公网断约 15 秒，已监测 137 段主监测 + 5 段低频对照。光猫 PON 连续在线约 4.95 天、光功率正常；故障窗口内光猫自己 ping WAN 网关 10.240.26.1 是 100% 丢包，正常时段 0%；光猫显示“上一次拨号失败原因：ISP服务器断开”。请核查 BRAS/AAA 的 PPPoE 会话终止/重认证记录与光猫日志；如果局端记录正常，请安排更换光猫对照。</p>
+</blockquote>
+<p>现场复现不要只跑一次测速：正常联网约 208 秒、断网仅约 15 秒，测速通常 10 秒内完成，很容易刚好避开。应连续 ping <code>223.5.5.5</code> 与 <code>10.240.26.1</code> 至少跨一个预测窗口，并观察光猫 Internet/PPPoE 灯（PON 灯应保持常亮）。</p>
+<p>验收标准同样分层：处理后连续 30 分钟无同类中断（初步）、连续 2 小时无同类周期中断（进一步）、持续 24 小时监测对比（最终）。主监测 PID 10793 仍在后台运行，正好用来做这组验收。</p>
+<p>还有几项实验没有做，也不写成已排除：手机独立同步测试（关闭蜂窝自动切换）、用 USB-C 有线网卡绕过华为路由器直连光猫 LAN、以及单变量重启路由器/光猫对照（必须先保存日志，避免抹掉上下线记录）。当前 Clash/TUN/系统代理已恢复，Wi-Fi 已切回 5GHz，除恢复 Clash 和切换 Wi-Fi 频段外没有改动任何系统/路由器/光猫配置，无待回滚项。</p>
+<h2>9. 我如何把 AI 当排障搭档</h2>
+<p>这次最值得沉淀的不是“AI 找到了运营商问题”，而是协作方式本身。</p>
+<p><strong>给权限，但给边界。</strong> 我授权 AI 自动做只读检查、低流量测试、写诊断脚本和离线复算；但把凭据、认证信息、设备配置变更和物理操作留在自己手里。这样 AI 可以高强度工作，而不会把现场弄乱。</p>
+<p><strong>先证明测量本身可信。</strong> 如果直接相信自己的监测脚本，很容易把工具 bug 当成运营商故障。停掉主程序、换系统工具、低频对照，这三步花的时间最值。</p>
+<p><strong>单变量 + 预测窗口。</strong> Clash 退出、频段切换、光猫自带 Ping，每次只改一个变量，并把“下一次故障”从碰运气变成可预约的实验窗口。周期模型不是为了炫技，而是为了让实验能在故障真正发生时按下按钮。</p>
+<p><strong>把事实、推断、未知分开写。</strong> AI 最有价值的输出不是一句“应该是运营商”，而是把“我已测到 / 用户只读页面显示 / 我据此推断 / 仍需电信确认”分栏写清。这样的材料才经得起审计，也不会误导维修方向。</p>
+<p><strong>人的位置在边界上。</strong> 登录光猫、按预测窗口点 Ping、决定是否授权重启、最后联系电信，这些仍是人来做。AI 负责把观测、复算、对照、证据索引和交付文档做到可复核。一次好的 AI 检修，不是替你下结论，而是把下结论需要的证据摆到桌面上。</p>
+<hr>
+<p><em>完整证据包（原始日志、复算脚本、142 段时间表、电信报修单页、最终 PDF）保存在本地 <code>NetworkDiagnosis/</code> 文件夹；对外材料已剔除宽带账号、密码、完整公网 IP、设备标识号与无线凭据。</em></p>
+</main>
+<footer>
+  <p>来源、数字与边界见同目录 FACT_CHECK.md 与 sources.md；本文不含凭据或敏感标识。</p>
+</footer>
+</body>
+</html>

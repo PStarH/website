@@ -12,8 +12,8 @@
 
 本文横跨两个 sibling workspace，均非可发布产物：
 
-- 记分卡侧：`/Users/sampan/Documents/GitHub/pi-rsi/` 的 `v3_staging/`。原始冻结报告字节未改动，复核只生成带时间戳的新快照；revalidation 状态为 `PASS_WITH_CORRECTIONS`。
-- P13 侧：`/Users/sampan/Documents/GitHub/agent-autoresearch/results/continuous/p13/`。它是 Pi-RSI 当前工作区之外的 sibling source；外部发布前需按 publication kit 标记 external 或 vendoring。本文只引用本地 artifact。
+- 记分卡侧：`pi-rsi/` 的 `v3_staging/`。原始冻结报告字节未改动，复核只生成带时间戳的新快照；revalidation 状态为 `PASS_WITH_CORRECTIONS`。
+- P13 侧：`<local>/Documents/GitHub/agent-autoresearch/results/continuous/p13/`。它是 Pi-RSI 当前工作区之外的 sibling source；外部发布前需按 publication kit 标记 external 或 vendoring。本文只引用本地 artifact。
 
 ## 记分卡侧 artifact
 

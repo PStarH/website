@@ -25,6 +25,24 @@ This is my personal website, built with Vue 3 and a modern frontend tech stack. 
 └── index.html        # Main HTML template
 ```
 
+## Blog workflow
+
+Each in-site blog post lives in `public/blog/<slug>/` with four files:
+
+- `post.md` — Markdown source; first line `# <title>`, optional bold subtitle on line 3.
+- `index.html` — generated from `post.md` (do not hand-edit).
+- `FACT_CHECK.md` — claim/evidence ledger, starts with `# FACT_CHECK`.
+- `sources.md` — source inventory, starts with `# Sources`.
+
+To add a post:
+
+1. Create `public/blog/<slug>/post.md`, `FACT_CHECK.md`, `sources.md`.
+2. Run `npm run blog:render -- <slug>` to generate `index.html`.
+3. Add a `SCRAPBOOK_ITEMS` entry in `src/site/app.js` with `url: "/blog/<slug>/index.html"`.
+4. Run `npm run check:blog` and `npm run build`.
+
+`scripts/check-blog.mjs` verifies the four files, title/meta/main structure, no absolute local paths or secrets, and registration/directory consistency for all posts.
+
 ## Automated Deployment
 
 GitHub Actions ensures continuous and automatic deployment. Every push to the main branch will:

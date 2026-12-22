@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重复 owner 组不等于唯一键冲突</title>
+<meta name="description" content="QBank 标注资产唯一索引复盘：20,430 / 25,859 是重复 owner 组，不是 (owner, schema_version) 冲突；全量扫描为 0。数据不挡索引，review gate 的产品语义才挡。">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #fbfaf7;
+  --ink: #1f2420;
+  --muted: #5d665f;
+  --rule: #d8d2c8;
+  --accent: #7a3b2e;
+  --code: #f1eee7;
+  --max: 48rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171a18;
+    --ink: #e8ece7;
+    --muted: #a8b1aa;
+    --rule: #3a423c;
+    --accent: #d9a08f;
+    --code: #222824;
+  }
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  text-rendering: optimizeLegibility;
+}
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  padding: .6rem 1rem;
+  background: var(--ink);
+  color: var(--bg);
+  z-index: 10;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+.page {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 5vw, 2rem) 5rem;
+}
+.post-header {
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+.eyebrow {
+  margin: 0 0 .9rem;
+  color: var(--accent);
+  font-size: .8rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 0 0 1.1rem;
+  font-family: ui-serif, "Songti SC", "Noto Serif SC", Georgia, serif;
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  line-height: 1.2;
+  letter-spacing: -.015em;
+}
+.dek p { color: var(--muted); }
+h2 {
+  margin: 2.8rem 0 1rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+  font-family: ui-serif, "Songti SC", "Noto Serif SC", Georgia, serif;
+  font-size: clamp(1.35rem, 3.2vw, 1.65rem);
+  line-height: 1.35;
+}
+h3 {
+  margin: 1.9rem 0 .6rem;
+  font-size: 1.08rem;
+  line-height: 1.45;
+}
+p { margin: 0 0 1.1rem; }
+ul, ol { margin: 0 0 1.2rem; padding-left: 1.4rem; }
+li { margin: .35rem 0; }
+code {
+  padding: .08em .28em;
+  border-radius: 3px;
+  background: var(--code);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .9em;
+  overflow-wrap: anywhere;
+}
+pre {
+  margin: 1.2rem 0;
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--code);
+  line-height: 1.55;
+}
+pre code {
+  padding: 0;
+  background: none;
+  font-size: .86rem;
+}
+.section-label {
+  margin: 0 0 .5rem;
+  color: var(--muted);
+  font-size: .85rem;
+  letter-spacing: .04em;
+}
+.table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0 1.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  font-size: .9rem;
+}
+th, td {
+  padding: .65rem .7rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: 0; }
+th { color: var(--muted); font-weight: 600; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.callout {
+  margin: 1.6rem 0;
+  padding: .9rem 1.1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--code);
+}
+.callout p:last-child { margin-bottom: 0; }
+.closing {
+  margin-top: 2.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--rule);
+}
+.closing h2 { border-top: 0; padding-top: 0; margin-top: 0; }
+.appendix {
+  margin-top: 3rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+}
+.appendix h2 { color: var(--ink); }
+.appendix code { color: var(--ink); }
+@media (max-width: 640px) {
+  body { font-size: 1rem; }
+  table { min-width: 26rem; }
+  pre { padding: .85rem; }
+}
+@media print {
+  .skip-link { display: none; }
+  body { background: #fff; color: #000; }
+  .page { max-width: none; padding: 0; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<main class="page" id="main">
+<article>
+
+<header class="post-header">
+<p class="eyebrow">工程复盘 · 2026-12-01</p>
+<h1>重复 owner 组不等于唯一键冲突</h1>
+<div class="dek">
+<p>我差点用一个错误的口径，把 QBank 的标注唯一索引判成「被数据挡住」。</p>
+<p>全量扫描结果：三张表的 <code>(owner, schema_version)</code> 重复组都是 0。之前写下的 20,430 / 25,859，是同一个 owner 名下不同 <code>schema_version</code> 的重复 owner 组。数据不挡索引；真正没解决的是 review gate 的产品语义。</p>
+</div>
+</header>
+<main>
+
+<h2>一、两个谓词，一个数字</h2>
+<p>先看两个 SQL。它们长得像，问的不是一件事。</p>
+<pre><code>-- 谓词 P1：重复 owner（不分 schema 版本）
+SELECT owner, COUNT(*) FROM t
+GROUP BY owner HAVING COUNT(*) &gt; 1;
+
+-- 谓词 P2：唯一键冲突（两列一起分组）
+SELECT owner, schema_version, COUNT(*) FROM t
+GROUP BY owner, schema_version HAVING COUNT(*) &gt; 1;</code></pre>
+<p>P1 把「同一道题同时有 v1 和 v2」算成重复。P2 不会——版本不同，键就不同。</p>
+<p>我最初只跑了 P1，因为 <code>owner</code> 上有单列索引，<code>GROUP BY owner</code> 很快；<code>schema_version</code> 不在任何索引里，P2 要走全表扫描。外置卷只有 ~10 MB/s，一次单表扫描要十几分钟，所以 P2 被推迟了。文档里留了一句「P1 是 P2 的上界」，然后 20,430 / 25,859 这两个数字被当成阻塞证据，一路写进了状态页和迁移方案。</p>
+<p>问题在于：<strong>上界只有在紧的时候才有决策价值。</strong></p>
+<p>P1 数的是「一个 owner 有几行」，P2 数的是「一个 owner 的同一个版本有几行」。当前数据里，每个重复 owner 恰好两行，而这两行必然属于不同版本——因为每个版本内部，行数等于 distinct owner 数。所以 P1 的每一组都落在 P2 的允许范围内。上界离真实值有多远，不是差一点，是全部。</p>
+<p>一个宽松的上界对「能不能建索引」这个问题，信息量为零。它只说明「不用立刻担心有几百万组」，不说明「有多少组」。把上界写进结论，等于把「还没测」说成了「测出来很糟」。</p>
+
+<h2>二、全量扫描：0</h2>
+<p>修正靠的是把 P2 真正跑完。三个表各扫一遍，<code>NOT INDEXED</code>，一次性物化进内存临时表，后续聚合都在内存里做；没有抽样，没有并发扫描。只读副本以 <code>mode=ro&amp;immutable=1</code> 打开。</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>表</th>
+<th class="num">行数</th>
+<th class="num">distinct owner</th>
+<th class="num">distinct pair</th>
+<th class="num">重复组</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>question_annotations</code></td>
+<td class="num">105,007</td>
+<td class="num">84,577</td>
+<td class="num">105,007</td>
+<td class="num"><strong>0</strong></td>
+</tr>
+<tr>
+<td><code>question_hints</code></td>
+<td class="num">110,436</td>
+<td class="num">84,577</td>
+<td class="num">110,436</td>
+<td class="num"><strong>0</strong></td>
+</tr>
+<tr>
+<td><code>mark_point_annotations</code></td>
+<td class="num">351,249</td>
+<td class="num">294,266</td>
+<td class="num">351,249</td>
+<td class="num"><strong>0</strong></td>
+</tr>
+</tbody></table></div>
+<p>两个独立信号指向同一结论：每张表 <code>distinct pairs == rows</code>；组大小直方图是「size 1 → 全部行」。这不是「重复很少」，是没有重复。</p>
+<p>代价也记录一下：单次扫描分别是 691.9 s、1,122.7 s、628.1 s。行数不预测耗时——<code>mark_point_annotations</code> 行数是 <code>question_hints</code> 的 3.2 倍，扫描时间却只有 56%。页的局部性比行数更能决定成本。两个扫描进程同时跑时，单独 691.9 s 能完成的表在 600 s 内跑不完，所以必须串行。</p>
+
+<h3>那些「重复」到底是什么</h3>
+<p>它们是同一张表里的两代 schema 命名。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>表</th>
+<th class="num">当前 schema 行</th>
+<th class="num">legacy v1</th>
+<th class="num">legacy v2</th>
+<th class="num">legacy 合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>question_annotations</code></td>
+<td class="num">84,577</td>
+<td class="num">19,487</td>
+<td class="num">943</td>
+<td class="num">20,430</td>
+</tr>
+<tr>
+<td><code>question_hints</code></td>
+<td class="num">84,577</td>
+<td class="num">24,916</td>
+<td class="num">943</td>
+<td class="num">25,859</td>
+</tr>
+<tr>
+<td><code>mark_point_annotations</code></td>
+<td class="num">283,714</td>
+<td class="num">67,535</td>
+<td class="num">—</td>
+<td class="num">67,535</td>
+</tr>
+</tbody></table></div>
+<p><code>question_annotations</code> 和 <code>question_hints</code> 的 legacy 合计，精确等于重复 owner 组数。这说明每条 legacy 行都落在一个已经有当前行的 owner 上——正是 P2 允许的「同 owner、不同版本」。mark points 的 67,535 条 legacy 行里，56,983 条属于这种共存；剩下 10,552 条是另一回事：这些 mark point 只有 legacy <code>v1</code>，没有当前 schema 的行。这是<strong>覆盖缺口</strong>，不是唯一性问题；只有当读路径不再读 <code>v1</code> 时才会变成问题。</p>
+<p>顺带一个必须说清的事实：三张表所有行都是 <code>pending</code>。<code>approved</code> = 0，<code>rejected</code> = 0，NULL = 0。这个数字在后面的选项分析里会决定 C 是不是一句空话。</p>
+
+<h2>三、数据不挡了，为什么还是不能上</h2>
+<p>如果故事停在「0 重复」，下一步就是建索引。但真正卡住的是另一件事。</p>
+<p><code>questions-review-gate.spec.ts</code> 里，同一道题的同一个 <code>schema_version</code> 下，同时存在 approved 和 pending 两条标注；hint 还会再多一条 rejected。这不是测试写错了。reviewer 视图要同时看到待审和已通过的内容，学习者视图只取 approved；审核是原地改 <code>review_status</code>，一行可以从 pending 走到 approved。</p>
+<p>我按最直觉的做法给三个 entity 加了 <code>@Unique</code>。测试当场变红。选择很清楚：改测试去迁就约束，还是撤约束。我选后者，<code>@Unique</code> 全部回退。</p>
+<p>于是三个选项摆出来，数据账都是 0：</p>
+<ul>
+<li><strong>A</strong> <code>UNIQUE (owner, schema_version)</code>：0 行要清理，和导入器的身份判断一致；但它拒绝 review gate 的 approved + pending 共存。</li>
+<li><strong>B</strong> <code>UNIQUE (owner, schema_version, review_status)</code>：0 行要清理，满足 gate；代价是键和导入器不一致，而且同键同状态仍只能有一行。</li>
+<li><strong>C</strong> approved-only 部分唯一索引：0 行要清理，但今天 <code>approved</code> 行是 0，所以它什么都不约束；而且 MySQL 不支持。</li>
+</ul>
+<p>另外两个选项也在这张桌上：<strong>D</strong> 不加数据库约束，<strong>E</strong> 先归档再上严格键——E 今天可归档的行同样是 0，等于 A 加两张空表。</p>
+<div class="callout">
+<p>「0 行要清理」只回答 DDL 会不会失败，不回答键选得对不对。A 和 B 都能建，差别不在数据，在产品允不允许一个键对应多种审核状态。</p>
+</div>
+<p>所以状态从 <strong>BLOCKED</strong> 改成了 <strong>CONDITIONAL</strong>：数据侧清白，产品侧待定。不是 READY。</p>
+
+<h2>四、这一轮交付的东西</h2>
+<p>不是可上线的迁移，而是一套「就算被误跑也不会伤到数据」的工具：</p>
+<ul>
+<li>opt-in 的 TypeORM 迁移，放在 <code>migrations/opt-in/</code> 下，默认 <code>db:migrate</code> 的 glob 扫不到；<code>up()</code> 先数重复组，有重复就在任何 DDL 之前抛错。</li>
+<li>显式 runner：<code>db:migrate:annotation-integrity</code> 与 <code>db:revert:annotation-integrity</code>，revert 只删它自己建的那三个索引。</li>
+<li>SQLite 排练孪生 <code>prep/annotation_integrity.py</code>：preflight 只读，apply 在同一连接里先重跑预检，rollback 只删自己的索引；生产路径硬拒绝，即使传了 <code>--allow-non-temp-db</code>。</li>
+<li>退出码当契约：0 干净，2 被重复挡住，3 路径不安全。</li>
+</ul>
+<p>验证跑过：Python 16 + 4 + 14 + 5 个测试通过，Jest 3 个 suite / 12 个测试通过，<code>tsc --noEmit</code> 退出 0；合成 legacy 库上 up 建出 3 个索引加 1 行 migration 记录，revert 回到 0 / 0；默认 DataSource 的 22 个迁移里不含这一个。</p>
+<p>这些绿色只证明机制正确。它们不证明产品语义正确，也不构成上线授权。有一个细节值得记住：数据干净之后，迁移里的 fail-closed 预检<strong>不会</strong>再拦住任何东西——它会放行。防线仍然正确，但它已经不是这道题的闸门了。</p>
+
+<h2>五、三个可以带走的教训</h2>
+<ol>
+<li><strong>报数字必须报谓词。</strong>「20,430 个重复组」这句话里，真正决定含义的是 <code>GROUP BY</code> 后面那串列。列换了，20,430 就从「严重冲突」变成「正常的多版本共存」。数字是对的，标签是错的，结论就整个反过来。以后写 artifact，数字旁边直接贴谓词，不写「重复组」这种省掉主语的简称。</li>
+<li><strong>松上界不能替代测量。</strong>说「P1 是 P2 的上界」在逻辑上没错，但它保护不了决策，因为上界可能离真实值无限远。上界只适合排除最坏情况，不适合下结论。如果某个数字会影响「做不做」，就必须把它测成点估计，而不是留着区间。</li>
+<li><strong>数据干净不等于可以上线。</strong>索引的合法性由两件事决定：存量数据是否满足键，以及产品是否允许这个键的未来写入。第一件这次测清楚了，第二件还在人手里。把两件事混成一个「BLOCKED」，看起来谨慎，其实是把产品决策藏进了数据结论里；修掉它，不是放松标准，是把问题放回正确的位置。</li>
+</ol>
+
+<div class="closing">
+<h2>小结</h2>
+<p>起点是一行索引。中途我把它写成了「被几万组重复挡住」，那是把重复 owner 组当成了唯一键冲突。全量扫描推翻了它：0 组冲突，0 行要迁移，三张表全部是 pending。</p>
+<p>但结论不是「可以上了」。真正没解决的是 review gate：一个键能不能对应多种审核状态。数据说 A 能建，产品还没说 A 能不能活。状态因此是 CONDITIONAL——比 BLOCKED 准确，离 READY 还有一个人做的决定。</p>
+</div>
+
+<aside class="appendix" aria-labelledby="appendix-title">
+<h2 id="appendix-title">附录：证据位置</h2>
+<p>本页只做记录，未发布，也未对生产库执行任何写操作。逐条断言核查见同目录 <code>FACT_CHECK.md</code>，来源清单见 <code>sources.md</code>。</p>
+<ul>
+<li>全量分布报告：<code>Qbank/artifacts/annotation_duplicate_distribution_20261201.md</code> / <code>.json</code></li>
+<li>状态页：<code>Qbank/artifacts/annotation_integrity_status_20261201.md</code></li>
+<li>迁移方案与关键选项：<code>Qbank-worktrees/qbank-annotation-integrity/prep/ANNOTATION_INTEGRITY_MIGRATION.md</code></li>
+<li>合成重复演示（非生产）：<code>Qbank/artifacts/annotation_integrity_preflight_demo_20261201.json</code></li>
+</ul>
+</aside>
+
+</article>
+</main>
+</body>
+</html>

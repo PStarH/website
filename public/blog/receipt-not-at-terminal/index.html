@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>有 receipt，不等于它验证了最终代码</title>
+<meta name="description" content="Pi-RSI / agent-autoresearch P14：测试收据可以绑定过程中的 checkpoint，却不必然验证最终提交的代码。">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #fbfaf7;
+  --ink: #20231f;
+  --muted: #687067;
+  --rule: #d9d7cf;
+  --accent: #8b4a24;
+  --soft: #f0ece4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #191a17;
+    --ink: #e9e8df;
+    --muted: #abb0a4;
+    --rule: #3a3c36;
+    --accent: #e4a879;
+    --soft: #272721;
+  }
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 1.06rem;
+  line-height: 1.86;
+  -webkit-font-smoothing: antialiased;
+}
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 4rem 1.25rem 5rem;
+}
+header { margin-bottom: 2.4rem; }
+.kicker {
+  margin: 0 0 .75rem;
+  color: var(--accent);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.9rem, 5vw, 2.55rem);
+  line-height: 1.3;
+  letter-spacing: -.02em;
+}
+.lede {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+h2 {
+  margin: 2.9rem 0 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+p { margin: 0 0 1.15rem; }
+code {
+  padding: .1em .34em;
+  border-radius: .25rem;
+  background: var(--soft);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .88em;
+  overflow-wrap: anywhere;
+}
+.callout {
+  margin: 1.8rem 0;
+  padding: 1rem 1.2rem;
+  border-left: 3px solid var(--accent);
+  background: var(--soft);
+}
+.callout p { margin: 0; }
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .75rem;
+  margin: 1.5rem 0 1.8rem;
+}
+.numbers div {
+  padding: .85rem .8rem;
+  border: 1px solid var(--rule);
+  border-radius: .35rem;
+  text-align: center;
+}
+.numbers strong { display: block; color: var(--accent); font-size: 1.35rem; }
+.numbers span { display: block; color: var(--muted); font-size: .82rem; line-height: 1.45; }
+footer {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: .86rem;
+}
+footer a { color: var(--accent); }
+@media (max-width: 36rem) {
+  main { padding-top: 2.5rem; }
+  body { font-size: 1rem; }
+  .numbers { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+<article>
+<header>
+  <p class="kicker">Pi-RSI · agent-autoresearch · P14</p>
+  <h1>有 receipt，不等于它验证了最终代码</h1>
+  <p class="lede">测试收据可以精确绑定到过程中的 checkpoint，却不必然落在最终提交的 patch 上。P14 的终点身份门禁因此失败。</p>
+</header>
+
+<p>Pi-RSI / agent-autoresearch 的 P14 做了一件容易被忽略、却决定结论边界的事：先问一条测试收据究竟对应哪一版代码，再问它是不是最终提交的代码。答案分成两半。收据可以被精确地绑定到某个 checkpoint；但很多收据并没有到达最终 patch 的 digest。</p>
+
+<h2>先把收据钉在 checkpoint 上</h2>
+<p>P14 使用固定 revision 的 mini-SWE 数据，匿名获取了成对的 <code>trajectories.parquet</code> 和 <code>patches.parquet</code>。两份文件的 SHA-256 都与发布的 LFS 元数据一致：前者是 <code>a996fe79…b159a2e</code>，后者是 <code>028e3a1b…c68dc0cf</code>。这一步证明的是输入文件没有被悄悄替换，不是测试已经覆盖了最终代码。</p>
+<p>在 500 条轨迹中，分析器筛出 567 条有完整整数退出码的 standalone pytest receipt。根据 recorder 的 step 语义，step <code>k</code> 后的 patch 是 <code>step_patch_ids[k-1]</code>；pytest 本身不应修改 tracked files，所以可以用前后 patch 是否相同来判断收据落在哪个 checkpoint。结果是 566 条能绑定到一个精确 checkpoint，另 1 条被标成 ambiguous。于是“这条收据测试了哪一版”在这个子集里是可回答的。</p>
+<p>但这不是“它测试了最终提交版”。checkpoint 是过程中的快照，<code>final_patch_id</code> 是轨迹提交的终点；两者只有在 digest 相同时才是同一身份。</p>
+
+<h2>终点才是缺口</h2>
+<div class="numbers" aria-label="P14 terminal identity counts">
+  <div><strong>355 / 404</strong><span>最终 digest 没有 binary receipt</span></div>
+  <div><strong>237 / 270</strong><span>至少一个 stale binary group</span></div>
+  <div><strong>28</strong><span>有 final-digest binary receipt</span></div>
+</div>
+<p>在 404 个 binary command group 中，355 个在最终 digest 没有 binary receipt。270 条有 receipt 的轨迹里，237 条至少有一个 stale binary group；只有 28 条有 binary receipt 正好落在最终 digest。这些数字描述的是 receipt 与终点的身份关系：历史上确实跑过命令，不等于最终 patch 也跑过同一个命令。</p>
+<p>终点还存在更早的结构问题。500 条轨迹中，最终 patch 有 95 条在 step 序列之外，另有 3 条是 null；因此 final patch 出现在 step sequence 的比例只有 402/500，低于协议要求的 95%，terminal identity gate 失败。不能把缺失的终点快照补出来，也不能把最后一个已知 receipt 静默地贴到提交 patch 上。</p>
+<div class="callout"><p><strong>可识别范围：</strong>有 receipt 且 final patch 在 step sequence 的 209 条轨迹。其余有 receipt 但终点在序列外或为 null 的 61 条，终点收据有效性无法由已发布 checkpoint 识别。</p></div>
+
+<h2>哈希键也不是运行环境</h2>
+<p>P14 还检查了 <code>(source, argv, cwd)</code> 这个观察键。加上 cwd 后，重复键之间没有 binary pass/fail conflict；但仍有一个 exact-code conflict：相同 source、参数和工作目录，在不同 step 得到过 pytest exit 4（usage error）和 exit 5（no tests collected）。这不是 pass 与 fail 的矛盾，却说明这个键不能决定完整的终端代码。</p>
+<p>原因并不神秘：发布数据中的 runtime fingerprint 没有释放，<code>runtime_id</code> 对所有 receipt 都是 null。Python、操作系统、依赖版本、环境变量和进程配置都不在这个键里。依赖闭包也没有发布；只看声明的测试路径只能给出 freshness 的下界，整份 patch 的比较则是上界。即使 source、argv、cwd 都相同，也不能把它写成同一次可复现运行。</p>
+<p>还要区分“有 binary receipt”和“最终代码通过了测试”。P14 只有把 <code>pass</code> 与 <code>fail</code> 视为 binary；单独的 exit 0 不足以确认测试真的通过，567 条 receipt 中有 26 条属于 zero exit 但未确认通过。因此 28 条 final-digest binary receipt 说明终点确实出现过可分类的二元结果，却没有把它升级为整份最终 patch 的全面验证。</p>
+
+<h2>把主张留在证据能到达的地方</h2>
+<p>P14 能支持的主张很具体：在可识别的 checkpoint 上，receipt 的退出码和代码身份可以被审计；对终点，则只能在上述 209 条轨迹内讨论有限的 terminal identity。209 条也不意味着每条都新鲜通过；它只是允许我们谈终点身份的分析边界。</p>
+<p>它不能证明 agent 依赖了某条收据，也不能从 stale receipt 推出终止滞后由此造成。这里测到的是收据暴露与代码身份，不是终止行为的因果实验。</p>
+<p>“有 receipt”回答的是“某次观察发生过什么”；“验证最终代码”还必须回答“观察发生时的 source digest 是否就是终点”。少了第二个问题，绿色的 receipt 仍然可能只是过程中的历史记录。</p>
+
+<footer>
+  <p>草稿，未发布。证据核查见 <a href="FACT_CHECK.md">FACT_CHECK.md</a>，来源见 <a href="sources.md">sources.md</a>，Markdown 原文见 <a href="post.md">post.md</a>。</p>
+  <p>终点结论限于 209 条 exact terminal-identity trajectories；不包含因果 termination-lag 主张。</p>
+</footer>
+</article>
+</main>
+</body>
+</html>

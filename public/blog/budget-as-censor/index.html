@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>预算不是成本旋钮，是推理链的截断器</title>
+<meta name="description" content="Pi-RSI 预算探针：HTTP 200、finish_reason=stop、内容非空，答案仍然可以是错的。预算不是成本旋钮，而是推理链的硬截断；饱和是必要信号，不是判决。">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #fbfaf7;
+  --ink: #20241f;
+  --muted: #626a62;
+  --rule: #d9d3c8;
+  --accent: #245c4a;
+  --accent-soft: #e7eee9;
+  --code: #f1eee7;
+  --max: 48rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171a18;
+    --ink: #e8ece7;
+    --muted: #a8b1aa;
+    --rule: #3a423c;
+    --accent: #93c9b1;
+    --accent-soft: #22302a;
+    --code: #222824;
+  }
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  text-rendering: optimizeLegibility;
+}
+.page {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 4rem 1.25rem 5rem;
+}
+header { margin-bottom: 2.5rem; }
+.kicker {
+  margin: 0 0 .75rem;
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: 650;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.85rem, 4.2vw, 2.5rem);
+  line-height: 1.3;
+  letter-spacing: -.02em;
+}
+h2 {
+  margin: 3rem 0 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+p { margin: 0 0 1.15rem; }
+strong { font-weight: 680; }
+a { color: var(--accent); text-underline-offset: .18em; }
+code {
+  padding: .1em .35em;
+  border-radius: .25rem;
+  background: var(--code);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .88em;
+  overflow-wrap: anywhere;
+}
+.lede {
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+.verdict {
+  margin: 1.75rem 0;
+  padding: 1rem 1.2rem;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+.verdict p { margin: 0; }
+.table-wrap {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: .4rem;
+}
+table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: .92rem;
+  line-height: 1.55;
+}
+caption {
+  padding: .75rem 1rem;
+  color: var(--muted);
+  text-align: left;
+  font-size: .82rem;
+}
+th, td {
+  padding: .65rem .8rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--accent-soft);
+  font-weight: 650;
+  white-space: nowrap;
+}
+tbody tr:last-child td { border-bottom: 0; }
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.note {
+  margin: 2.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: .9rem;
+}
+footer {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: .85rem;
+}
+footer p { margin: 0 0 .35rem; }
+@media (max-width: 38rem) {
+  .page { padding-top: 2.5rem; }
+  body { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<article>
+<header>
+  <p class="kicker">Pi-RSI · 预算探针</p>
+  <h1>预算不是成本旋钮，是推理链的截断器</h1>
+  <p class="lede">HTTP 200，<code>finish_reason=stop</code>，内容非空。客户端看到的是成功；答案可以是错的。</p>
+</header>
+<main>
+
+<div class="verdict">
+  <p><strong>一句话：</strong>预算不只是让模型“少想一点”。当预算低于这一次的天然推理长度时，它是在第 B 个 token 处切断推理链；响应里没有“我被打断了”的信号。截断之后，客户端拿到的是一个格式正确的错误。</p>
+</div>
+
+<p>Pi-RSI 的预算探针里，这种“静默错误”不是边角案例。8 题易面板、每题 3 次重复；这一轮探针共 492 次 HTTP 调用、0 次传输失败：预算 8 和 16 都是 18/24，各带 6 个静默错误；两个任务各 3 次重复，同一任务内输出逐字相同。预算 32 及以上回到 24/24。到了 12 题难面板，24/32/48/64 的正确数是 9/18/26/30（每档 36 次），64 仍有 6 个静默错误。</p>
+
+<p>失败的样子很一致。响应里没有“我被打断了”的信号，<code>finish_reason</code> 由可见内容怎么结束决定，而可见内容正常结束，所以永远是 <code>stop</code>。515 次网关调用里，<code>finish_reason=length</code> 一次都没出现；所有失败都是 200、stop、非空。模型把截断点附近的中间量（有时是运行值，有时是别的部分结果）当成最终答案发出来。<code>base_seven</code> 在 48 返回 310/311，正确答案是 313；<code>weighted_score</code> 在 64 返回 82.0/82.8，正确答案是 83.8。客户端没有任何错误字段可读。</p>
+
+<h2>一、96 不是地板</h2>
+
+<p>难面板的网格在 96 是 36/36，看起来像膝点。先看整条曲线：</p>
+
+<div class="table-wrap">
+<table>
+  <caption>表 1：12 题难面板的主网格与上延；每档 n=36，静默错误均为 HTTP 200 + <code>stop</code> + 非空。</caption>
+  <thead>
+    <tr>
+      <th scope="col">预算</th>
+      <th scope="col" class="num">24</th>
+      <th scope="col" class="num">32</th>
+      <th scope="col" class="num">48</th>
+      <th scope="col" class="num">64</th>
+      <th scope="col" class="num">80</th>
+      <th scope="col" class="num">96</th>
+      <th scope="col" class="num">112</th>
+      <th scope="col" class="num">128</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>正确 / 36</td>
+      <td class="num">9</td>
+      <td class="num">18</td>
+      <td class="num">26</td>
+      <td class="num">30</td>
+      <td class="num">33</td>
+      <td class="num">36</td>
+      <td class="num">36</td>
+      <td class="num">36</td>
+    </tr>
+    <tr>
+      <td>静默错误</td>
+      <td class="num">27</td>
+      <td class="num">18</td>
+      <td class="num">10</td>
+      <td class="num">6</td>
+      <td class="num">3</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>但在 binding 任务 <code>code_trace_2</code> 上，把聚焦复跑合并进来，96 是 17/18，含 1 个静默错误；104 是 9/10。Pi CLI 的 12 题 × 5 次更直接：96 是 56/60（4 个静默错误），128 是 58/60（2 个），256 和 1024 都是 60/60。288 次线缆调用逐字发送了配置的预算，所以这不是“配置没生效”，是“生效了，但不够”。</p>
+
+<p>96 是点估计，不是下限。128 也只比 <code>code_trace_2</code> 观察到的天然最大长度 127 高一个 token；在 Pi CLI 里，128 的 2 个静默错误落在 <code>logic_order</code> 上，而它的天然长度可以到 330。256 在原始 HTTP 的 <code>code_trace_2</code> 聚焦复跑是 15/15，在 Pi CLI 面板是 60/60；最大推理长度 246，离上限只剩 10 个 token——是余量，不是证书。</p>
+
+<h2>二、饱和是必要信号，不是判决</h2>
+
+<p>难面板的 413 个受预算约束调用里，74 个静默错误全部饱和（<code>reasoning_tokens == budget</code>），219 个未饱和调用没有一个错。敏感度 100%。但 120 个正确答案也饱和，特异度只有 64.6%，PPV 38.1%。把“饱和”当拒绝规则，会误杀 120 个正确调用。</p>
+
+<p>所以正确用法是：饱和触发一次放宽上限的重试，不是判错。也不要把它当省钱开关。工具轮次里，预算 8 把平均 completion token 从 49.17 压到 47.00，只省 4.4%，算术正确率却掉了 25 个百分点；Pi 在 256 与 1024 的平均 completion token 是 85.95 与 86.27，几乎没有差别。省下的是 token，赔上的是答案的完整性。</p>
+
+<h2>三、截断之后，不是简单的“复制前缀”</h2>
+
+<p>CRP-1 否掉了“答案就是最后一个运行值”：85 个静默错误里只有 32 个（37.6%）等于字面前缀值，放宽到前缀家族也只有 44 个（51.8%）。但因果截断成立：85/85 在 4 倍预算下恢复，且沿同一操作前缀继续。</p>
+
+<p>CRP-2 进一步把“截断后重构”拆成任务依赖：精确前缀回放只复现了 0/30 个原错误答案，给足空间却恢复 30/30；扰动最后一个可见状态，只有 14/30 沿用扰动后的值，分布是 6/6、0/6、6/6、0/6、2/6。也就是说，有的任务沿用前缀，有的从题目重算。CRP-4 又发现，末尾那个 <code>?</code> 在 <code>discount_stack</code> 有效（6/6→0/6），在 <code>weighted_score</code> 完全无效（0/6→0/6）。CRP-5 连“句法完成”这个调节变量也否掉了；同后端复跑还把 mid-expression 的 4/6 打成 0/6，跨模型标签只拿到单次 <code>TASK_IDENTITY_PARTIAL</code>，第二次运行 MIXED、exact-arm 守卫 44/48。</p>
+
+<p>结论不是“找到更准的分类器”，而是：切点、任务标签、标点都不是可靠分类器。任何受预算约束的答案都要独立重算。</p>
+
+<h2>四、可用的规则</h2>
+
+<p>把预算下限设到任务类天然推理长度的上尾，而不是某个全局膝点；换任务分布就重新标定。饱和只触发放宽上限的重试。每次调用记录 <code>reasoning_tokens / budget</code>，并验证线缆——Pi 的 288/288 只证明字段逐字到达，不证明值足够；<code>maxTokens</code> 小到留不出 1024 个答案 token 时（<code>maxTokens ≤ 1024</code>），预算字段会静默消失；要保证配置值原样到达，<code>maxTokens</code> 至少要是预算加 1024。</p>
+
+<p>最后是边界：这些证据来自一个后端（<code>vllm-0.34.0-dp8-ep-eb648798</code>）、合成任务、小样本；温度 0 也不完全确定。256 是这个面板的余量，不是通用地板。能说的只有一句：HTTP 200 和 <code>stop</code> 是传输层的真，不是答案层的真。预算不是成本旋钮，它决定推理链在哪里被切断；切断之后，客户端拿到的是一个格式正确的错误。</p>
+
+<p class="note">证据包：<code>_blog_drafts/budget-as-censor/FACT_CHECK.md</code> 逐条列出 20 条核查；原始 artifact 位于 <code>pi-rsi/v3_staging/</code>，包括 492 次调用的易面板、515 次调用的难面板扫描、288 次 Pi CLI 线缆记录，以及 CRP-1/2/4/5 的重建回放。没有新的模型调用，没有发布。</p>
+</article>
+
+</main>
+
+<footer>
+  <p>Draft only · 未发布 · 2026-12-02</p>
+  <p>一个后端、合成任务、小样本；不要把 256 当作通用地板，也不要把 HTTP 200 当作答案正确。</p>
+</footer>
+</main>
+</body>
+</html>

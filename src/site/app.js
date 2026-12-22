@@ -998,6 +998,14 @@
 
     const SCRAPBOOK_ITEMS = [
       {
+        theme: 1, kindEn: "Blog · 16", kindZh: "站内长文 · 16",
+        titleEn: "Repairing a Network With an AI: 142 Outages, Five Controls, One PPPoE Boundary",
+        titleZh: "让 AI 陪我修一次网：每 3 分 44 秒断 15 秒，最后定位到 PPPoE 会话",
+        descEn: "137 monitored WAN outages plus 5 low-frequency controls, independent system tools, Clash-off and 2.4G/5G comparisons, and ONT read-only pages that narrowed the fault to the PPPoE session layer.",
+        descZh: "137 段主监测 + 5 段低频对照，独立系统工具、退出 Clash 与 2.4G/5G 对照，加上光猫只读页面与预测窗口 Ping，把故障收窄到 PPPoE 会话层。",
+        url: "/blog/ai-network-pppoe/index.html"
+      },
+      {
         theme: 1, kindEn: "Blog · 15", kindZh: "站内长文 · 15",
         titleEn: "HTTP 200, 1/30: Same-Budget Replay Is Not Answer Reproduction",
         titleZh: "HTTP 200，1/30：同预算 replay 不是回答复现",

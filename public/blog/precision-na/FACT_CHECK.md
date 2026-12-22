@@ -5,8 +5,8 @@
 核查日期：2026-12-03
 
 主要证据根目录：
-- 记分卡侧：`/Users/sampan/Documents/GitHub/pi-rsi/`
-- P13 侧：`/Users/sampan/Documents/GitHub/agent-autoresearch/results/continuous/p13/`
+- 记分卡侧：`pi-rsi/`
+- P13 侧：`<local>/Documents/GitHub/agent-autoresearch/results/continuous/p13/`
 
 状态说明：**VERIFIED** 表示原始 artifact 直接支持；**CONTEXT** 表示数字正确但必须保留正文限定；**BOUNDARY** 表示来源支持的是可识别范围或不可主张的边界；**CORRECTED** 表示正文描述的是被修正的旧口径。
 

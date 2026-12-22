@@ -8,6 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "check:site": "node scripts/check-site.mjs",
+    "check:blog": "node scripts/check-blog.mjs",
+    "blog:render": "python3 scripts/render_blog_post.py",
     "check:dist": "node scripts/check-dist.mjs",
     "check:syntax": "node --check src/data/work.js && node --check src/data/articlesAndPapers.js && node --check src/data/projectArchive.js && node --check src/router/router.js && node --check scripts/check-site.mjs && node --check scripts/check-dist.mjs"
   },
