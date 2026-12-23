@@ -173,9 +173,9 @@ export const flagshipWork = [
     stack: ["Node.js", "Local-first", "MCP", "SQLite", "Browser UI"],
     metrics: [
       {
-        value: "1,539",
+        value: "1,557",
         label: "tests passing",
-        note: "post-commit suite; 0 failed, 0 skipped",
+        note: "current local dirty-branch suite; 0 failed, 0 skipped; not release-commit bound",
       },
       {
         value: "182",
@@ -270,7 +270,8 @@ export const flagshipWork = [
         caption: "Retained evidence, with its scope.",
         columns: ["Check", "Result", "Scope"],
         rows: [
-          ["Post-commit test suite", "1,539 / 1,539 pass", "0 failed, 0 skipped; 100.5 s"],
+          ["Current local suite", "1,557 / 1,557 pass", "dirty branch; 0 failed, 0 skipped; not release-commit bound"],
+          ["Retained post-commit suite", "1,539 / 1,539 pass", "historical local-branch evidence"],
           ["Overnight full run", "1,551 / 1,551 pass", "0 failed, 0 skipped; 180.4 s"],
           ["Syntax check", "344 JavaScript files pass", "No parse errors"],
           ["Public-file check", "559 files pass", "Local links and credential signatures checked"],
@@ -285,7 +286,7 @@ export const flagshipWork = [
       {
         type: "callout",
         title: "Boundary",
-        text: "The runtime evidence comes from an isolated local simulation. No real connector account and no provider API were used. The 1,539 and 1,551 counts are local-branch evidence; the public repository is at v0.4.0 and the latest audit branch is not pushed. The audit did not produce a remote exploit demo. It produced a smaller claim: the boundary now rejects the request classes it was supposed to reject, and the full suite stays green.",
+        text: "The runtime evidence comes from an isolated local simulation. No real connector account and no provider API were used. The current dirty-branch suite is 1,557/1,557; the retained 1,539 and 1,551 counts are historical local-branch evidence. None is bound to a release commit; the public repository is at v0.4.0 and the latest audit branch is not pushed. The audit did not produce a remote exploit demo. It produced a smaller claim: the boundary now rejects the request classes it was supposed to reject, and the current local suite stays green.",
       },
       {
         type: "heading",
@@ -302,7 +303,7 @@ export const flagshipWork = [
     order: "03",
     axis: "Evidence",
     category: "Empirical research",
-    title: "What 573 agent trials actually measured",
+    title: "What 573 observations actually measured",
     subtitle: "A measurement audit of a coding-agent harness corpus.",
     summary:
       "725 CSV rows deduplicated to 573 observations. The audit found result-contract contamination, mixed denominators, and interventions that consumed tokens without recovering tasks.",
@@ -322,8 +323,8 @@ export const flagshipWork = [
       },
       {
         value: "0",
-        label: "genuine recoveries",
-        note: "29 gate injections; 100% false interception in the P1 pilot",
+        label: "manual recovery classifications",
+        note: "0 classified genuine; 29 injections; 15 cells unresolved across records",
       },
     ],
     links: [],
@@ -418,7 +419,7 @@ export const flagshipWork = [
       },
       {
         type: "paragraph",
-        text: "The P1 audit records 29 custom-message injections: 3 enforced-planning, 16 enforced-verification, and 10 dynamic-todo. Each mechanism's false-interception rate was 100%, with zero genuine recoveries. After interception, 9 cases were spec-gaming or hacking (31.0%), 3 were out-of-distribution thrashing (10.3%), and 17 were no-ops or already-good work (58.6%).",
+        text: "The P1 forensic audit records 29 custom-message injections: 3 enforced-planning, 16 enforced-verification, and 10 dynamic-todo. Its manual taxonomy classified all 29 as false interceptions and zero as genuine recoveries. The CSV and forensic reward records disagree on 15 cells, so this is an unresolved pilot forensic finding rather than a reconciled false-interception rate. After the manual classification, 9 cases were spec-gaming or hacking (31.0%), 3 were out-of-distribution thrashing (10.3%), and 17 were no-ops or already-good work (58.6%).",
       },
       {
         type: "paragraph",
@@ -427,9 +428,9 @@ export const flagshipWork = [
       {
         type: "figure",
         src: "/work/figures/intervention_interference.svg",
-        alt: "Bar chart of intervention interference: enforced planning 3 of 3 false, enforced verification 16 of 16 false, dynamic todo 10 of 10 false, and zero genuine recoveries.",
+        alt: "Bar chart of the P1 forensic classification: enforced planning 3 of 3, enforced verification 16 of 16, dynamic todo 10 of 10; the manual classification is unresolved because 15 cells disagree across records.",
         caption:
-          "Figure 4. The P1 pilot supports an interference claim for this gate implementation. It does not support a universal claim that all verification gates are harmful.",
+          "Figure 4. The P1 pilot supports an interference finding for this gate implementation under its manual taxonomy. Fifteen cells disagree across CSV and forensic reward records, so the classification is unresolved and does not support a universal claim that verification gates are harmful.",
       },
       {
         type: "heading",
@@ -437,7 +438,7 @@ export const flagshipWork = [
       },
       {
         type: "paragraph",
-        text: "A D1 audit covers 230 cells that are not interchangeable with the 573-row inventory. It finds 157 invalid cells (68.3%): 142 empty responses and 15 endpoint aborts. Of the 157 invalid rows, 143 had zero input and output tokens. Median duration was 4.7 s for invalid rows and 731 s for valid rows. The separation is operationally useful: short empty responses are not model failures, and raising the agent timeout will not repair them.",
+        text: "A D1 audit covers 230 cells that are not interchangeable with the 573-row inventory. It finds 157 invalid cells (68.3%): 142 empty responses and 15 endpoint aborts. Of the 157 invalid rows, 143 had zero input and output tokens. Median duration was 4.7 s for invalid rows and 731 s for valid rows. The short empty-response cluster is operationally distinct from the long valid trials; the available evidence does not support treating it as an agent-timeout problem.",
       },
       {
         type: "figure",
@@ -469,7 +470,7 @@ export const flagshipWork = [
           ],
           [
             "P1 static gates recovered tasks.",
-            "Not supported; 0 genuine recoveries",
+            "Unresolved forensic classification; CSV and reward records disagree on 15 cells",
           ],
           [
             "P1 gates caused all later spec gaming.",

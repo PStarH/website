@@ -38,7 +38,7 @@ export const articlesAndPapers = [
 
   // Articles (appear after papers)
   {
-    title: "Coding-Agent Harness Evidence: what 573 trials actually measured",
+    title: "Coding-Agent Harness Evidence: what 573 observations actually measured",
     type: "article",
     description:
       "A local measurement audit of result contracts, cost concentration, intervention interference, and the claims that remain unrun. Full case study with figures.",

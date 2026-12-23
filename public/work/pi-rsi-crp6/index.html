@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRP-6 δ=20: Transport Passed, Saturation Failed</title>
+<meta name="description" content="Pi-RSI CRP-6 δ=20 status: Config A is a clean transport result but fails the A.6 saturation gate; B-60 is PROVISIONAL_N60 descriptive only — 7,200 calls, 10/16 endpoints INCONCLUSIVE{SATURATED}, no B-80, no confirmatory claim.">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #fbfaf7;
+  --ink: #20241f;
+  --muted: #626a62;
+  --rule: #d9d3c8;
+  --accent: #245c4a;
+  --accent-soft: #e7eee9;
+  --code: #f1eee7;
+  --max: 48rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171a18;
+    --ink: #e8ece7;
+    --muted: #a8b1aa;
+    --rule: #3a423c;
+    --accent: #93c9b1;
+    --accent-soft: #22302a;
+    --code: #222824;
+  }
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  text-rendering: optimizeLegibility;
+}
+.page {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 4rem 1.25rem 5rem;
+}
+header { margin-bottom: 2.5rem; }
+.kicker {
+  margin: 0 0 .75rem;
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: 650;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.85rem, 4.2vw, 2.5rem);
+  line-height: 1.3;
+  letter-spacing: -.02em;
+}
+h2 {
+  margin: 3rem 0 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+p { margin: 0 0 1.15rem; }
+strong { font-weight: 680; }
+a { color: var(--accent); text-underline-offset: .18em; }
+code {
+  padding: .1em .35em;
+  border-radius: .25rem;
+  background: var(--code);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .88em;
+  overflow-wrap: anywhere;
+}
+.lede {
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+.verdict {
+  margin: 1.75rem 0;
+  padding: 1rem 1.2rem;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+.verdict p { margin: 0; }
+.table-wrap {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: .4rem;
+}
+table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  font-size: .92rem;
+  line-height: 1.55;
+}
+caption {
+  padding: .75rem 1rem;
+  color: var(--muted);
+  text-align: left;
+  font-size: .82rem;
+}
+th, td {
+  padding: .65rem .8rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--accent-soft);
+  font-weight: 650;
+  white-space: nowrap;
+}
+tbody tr:last-child td { border-bottom: 0; }
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+ol, ul { padding-left: 1.35rem; }
+li { margin: 0 0 .65rem; }
+.note {
+  margin: 2.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: .9rem;
+}
+footer {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: .85rem;
+}
+footer p { margin: 0 0 .35rem; }
+@media (max-width: 38rem) {
+  .page { padding-top: 2.5rem; }
+  body { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<article>
+<header>
+  <p class="kicker">Pi-RSI · CRP-6 · δ = 20 · status</p>
+  <h1>Transport passed. The saturation gate did not.</h1>
+  <p class="lede">On <code>workbuddy-ai/deepseek-v4.1-flash-sg</code>, Config A is a clean channel and exactness result, but the frozen reasoning budget is not binding. B-60 finished as a provisional checkpoint: descriptive only, 10 of 16 endpoints routed as <code>INCONCLUSIVE{SATURATED}</code>. No B-80. No confirmatory claim.</p>
+</header>
+
+<div class="verdict">
+  <p><strong>Status:</strong> <code>PROVISIONAL_N60</code> · descriptive only. Config A passes the five retry §6 transport gates and fails the parent V5 A.6 saturation gate. B-60 records 7,200/7,200 HTTP 200 and a complete exact arm, but 23.8% of calls are saturated. B-80 was not run.</p>
+</div>
+
+<h2>What was frozen and run</h2>
+
+<p>The design is CRP-6 at δ = 0.20 (20pp), ε = 0.05, <code>k_family=16</code>, 3 runs. Config A used n=10 items per task and 1,200 calls. B-60 used n=60 items per task: 7,200 panel calls plus 6 canaries. Both ran on the same route, <code>workbuddy-ai/deepseek-v4.1-flash-sg</code>, through a local gateway.</p>
+
+<div class="table-wrap">
+<table>
+  <caption>Table 1: stage-level status. Saturation is the parent V5 A.6 gate.</caption>
+  <thead>
+    <tr>
+      <th scope="col">Stage</th>
+      <th scope="col" class="num">Calls</th>
+      <th scope="col">Transport</th>
+      <th scope="col">Exact arm</th>
+      <th scope="col">A.6 saturation</th>
+      <th scope="col">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Config A</td>
+      <td class="num">1,200</td>
+      <td>1,200/1,200 HTTP 200; 0 retries</td>
+      <td>240/240</td>
+      <td>272/1,200 (22.7%); 20/32 cells &gt;10%; max 80.0%</td>
+      <td>Five retry gates pass; parent A.6 <strong>FAIL</strong></td>
+    </tr>
+    <tr>
+      <td>B-60</td>
+      <td class="num">7,200 + 6</td>
+      <td>7,200/7,200 HTTP 200; 0 retries</td>
+      <td>1,440/1,440</td>
+      <td>1,711/7,200 (23.8%); 23/32 &gt;10%; 18/32 &gt;20%; max 64.4%</td>
+      <td><strong>PROVISIONAL_N60</strong>; A.6 <strong>FAIL</strong></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Config A: the wire is clean, the treatment is not</h2>
+
+<p>Config A passed the five named retry §6 gates. Throughput was 1.906 calls/s over 629.4 s. All 1,200 calls returned HTTP 200 with zero retries, zero zero-token responses, zero prefix-hash mismatches, 3/3 valid runs, 6/6 canaries, and a 240/240 exact arm. As a <strong>channel gate</strong> and a <strong>transport/exactness stability gate</strong>, it is clean.</p>
+
+<p>It failed A.6. Saturation reached 272/1,200 calls (22.7%); 20 of 32 task×cell combinations exceeded 10%, 17 exceeded 20%, and the maximum was 80.0% at <code>profit_two__isomorph/open_plain</code>. All 1,200 calls finished with <code>finish_reason=stop</code>, so the saturation signal is entirely reasoning-token driven. 235/1,200 calls (19.6%) exceeded <code>B_token+2</code>, with a maximum of 566 reasoning tokens at <code>B=128</code>.</p>
+
+<p>The over-budget calls are not evenly distributed across arms: 73/240 for <code>open_plain</code>, 56/240 for <code>closed_plain</code>, 59/240 for <code>closed_question</code>, and 41/240 for <code>open_question</code>. The budget is not holding reasoning length constant across the treatment arms, which is the variable the pre-registered contrast needs fixed.</p>
+
+<p>Retry §6 makes A.6 a reported diagnostic rather than a stop gate, so Config A proceeded. That procedural choice does not erase the parent V5 failure: A is not a clean <strong>treatment-stability</strong> gate. The retry contract said the route accepts the budget but treats it as inert; the observed over-budget calls falsify that reading.</p>
+
+<h2>B-60: a complete checkpoint, not a confirmation</h2>
+
+<p>The B-60 artifact is operationally complete: 7,200 panel calls plus 6 canaries, 7,200/7,200 HTTP 200, zero errors and zero retries, 3/3 valid runs, 1,440/1,440 exact calls, every task at 180/180, and every task×run cell at 60/60. Throughput was 1.955 calls/s over 3,681.9 s, with mean latency 1.53 s. All artifact hashes re-verify.</p>
+
+<p>A.6 still fails. 1,711/7,200 calls (23.8%) meet the saturation definition; 23/32 cells exceed 10% and 18/32 exceed 20%. The maximum is 64.4% at <code>profit_two__isomorph/open_question</code>. <code>finish_reason=length</code> is zero, and every call ends with <code>stop</code>. 1,442 calls (20.0%) exceed <code>B_token+2</code>; 1,501 exceed <code>B_token</code> strictly. Maximum reasoning length is 1,500 tokens against budgets of 128/256.</p>
+
+<p>Under the frozen routing rule, five of eight tasks and <strong>10 of 16 endpoints</strong> are <code>INCONCLUSIVE{SATURATED}</code>:</p>
+
+<ul>
+  <li><code>discount_stack__isomorph</code>: <code>delta_p</code>, <code>delta_s</code></li>
+  <li><code>profit_two__original</code>: <code>delta_p</code>, <code>delta_s</code></li>
+  <li><code>profit_two__isomorph</code>: <code>delta_p</code>, <code>delta_s</code></li>
+  <li><code>schedule_breaks__original</code>: <code>delta_p</code>, <code>delta_s</code></li>
+  <li><code>schedule_breaks__isomorph</code>: <code>delta_p</code>, <code>delta_s</code></li>
+</ul>
+
+<p>The six remaining endpoints are provisional and descriptive only. <code>discount_stack__original</code> estimates +3.89pp for ΔP (95% CI [+1.94, +6.11]) and +2.78pp for ΔS ([+0.83, +5.00]); the four <code>weighted_score</code> endpoints are 0.00pp degenerate point masses. Their <code>FAILURE</code> labels mean the δ=20 TOST ruled out |E| ≥ 20pp with |E| ≤ 5pp; they do not mean the effect is exactly zero. Holm adjustment uses the full <code>k=16</code> family, and the smallest adjusted p is 0.0032.</p>
+
+<p><code>REPLICATION</code> is 0/16, Wilson 95% [0.0%, 19.4%]. That is not evidence of absence, especially in the underpowered 20–29pp band. The artifact's own fixed line is the correct summary: <strong>“n=60 is <code>PROVISIONAL_N60</code>. It is a complete operational checkpoint, not the confirmatory family; the confirmatory family is n=80.”</strong></p>
+
+<h2>Why there is no B-80</h2>
+
+<p>The route accepts <code>thinking_token_budget</code> but does not bind it. Reasoning length is an uncontrolled outcome correlated with task and arm. Adding 20 items per task would estimate the saturation share more precisely, but it cannot make a saturated cell unsaturated, and it cannot restore the pre-registered budget-held-constant estimand. B-80 was therefore not run on this route, and no endpoint from B-60 enters a confirmatory family.</p>
+
+<h2>The route blocker</h2>
+
+<p>A 40-call screen across ten routes found no viable replacement. Six routes were dead, quota-blocked, or nonexistent. <code>linuxdo</code>, the only backend with a clean hard-cap record, returned <code>401 Invalid token</code> on all four calls. <code>qitain</code> was live but reports no <code>reasoning_tokens</code>, is over budget at <code>B=8</code> by inference, and takes 25.9–61.6 s per call. The workbuddy family returned <code>reasoning_tokens=0</code> on the bare arithmetic prompt, which is a vacuous pass, not enforcement; with the Pi-shaped panel payload, <code>-sg</code> produced 235/1,200 over-budget calls and a maximum of 566 reasoning tokens.</p>
+
+<p>No <code>system_fingerprint</code> was present on any of the 16 HTTP 200 responses, so backend revision drift cannot be detected from the response. A route string is not a contract. The next attempt needs a gateway that binds the frozen budget, a fresh Pi-shaped probe with <code>reasoning_tokens</code> present on 100% of 200s and at least 12 calls per budget, then a re-frozen Config A that passes A.6 at ≤10% saturation per task×cell before any B run.</p>
+
+<h2>What this supports — and what it does not</h2>
+
+<p><strong>Supported:</strong> the route is fast, reliable, and exact on the wire. 1,200/1,200 and 7,200/7,200 HTTP 200 with zero retries, complete exact arms, and the recorded throughput are real channel evidence. The six estimable B-60 endpoints are local, descriptive estimates at n=60.</p>
+
+<p><strong>Not supported:</strong> any confirmatory claim, any null result, any capability or benchmark claim, any cross-route identity (<code>workbuddy-sg</code> ≠ <code>linuxdo</code>), any budget-causal claim, or any deployment or population claim. A null or <code>INCONCLUSIVE{SATURATED}</code> result is not evidence of absence. No public release accompanies this checkpoint.</p>
+
+<p>The exact blocker is the route's non-enforcement of the frozen reasoning budget: A.6 fails, saturation is task/arm-correlated, and the pre-registered budget-held-constant contrast is unavailable.</p>
+
+<p class="note">Sources: <code>B60_PROVISIONAL_REPORT.md</code>, <code>A_GATE_DEVIATION.md</code>, and <code>ROUTE_BUDGET_PROBE.md</code> in the local Pi-RSI staging tree. This page is a status summary; it is not the artifact and it adds no new calls or claims. No model or API calls were made to produce it.</p>
+</article>
+
+<footer>
+  <p>Local status page · not published · 2026-12-02</p>
+  <p>δ=20 · PROVISIONAL_N60 · 10/16 endpoints INCONCLUSIVE{SATURATED} · no B-80 · no confirmatory claim</p>
+</footer>
+</main>
+</body>
+</html>

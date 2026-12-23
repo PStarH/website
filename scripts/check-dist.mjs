@@ -73,9 +73,21 @@ for (const slug of slugs) {
   if (!bundle.includes(slug)) failures.push(`case study slug "${slug}" missing from built JS`)
 }
 
+const archiveStrings = ['MSTSearch', 'VisiLens', 'TalkToMe', 'synchopate/llama-modchip', 'Full archive']
+for (const value of archiveStrings) {
+  if (!bundle.includes(value)) failures.push(`archive content "${value}" missing from built JS`)
+}
+
 const indexHtml = readFileSync(join(dist, 'index.html'), 'utf8')
 if (!indexHtml.includes('Agent Systems')) failures.push('dist/index.html missing updated title metadata')
 if (!indexHtml.includes('og:description')) failures.push('dist/index.html missing og:description')
+
+const blogSlugs = readdirSync(join(root, 'public', 'blog'), { withFileTypes: true })
+  .filter((e) => e.isDirectory()).map((e) => e.name).sort()
+for (const slug of blogSlugs) {
+  if (!existsSync(join(dist, 'blog', slug, 'index.html'))) failures.push(`missing dist/blog/${slug}/index.html`)
+  if (!bundle.includes(`/blog/${slug}/index.html`)) failures.push(`blog link "/blog/${slug}/index.html" missing from built JS`)
+}
 
 const totalBytes = files.reduce((sum, file) => sum + statSync(file).size, 0)
 const largest = files

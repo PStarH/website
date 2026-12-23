@@ -65,6 +65,7 @@ for (const file of files) {
 const workSource = readFileSync(join(root, 'src/data/work.js'), 'utf8')
 const routerSource = readFileSync(join(root, 'src/router/router.js'), 'utf8')
 const articleSource = readFileSync(join(root, 'src/data/articlesAndPapers.js'), 'utf8')
+const archiveSource = readFileSync(join(root, 'src/data/projectArchive.js'), 'utf8')
 
 const slugs = [...workSource.matchAll(/slug:\s*["']([^"']+)["']/g)].map((match) => match[1])
 check('work slugs', slugs.length >= 5, `expected at least 5 case studies, found ${slugs.length}`)
@@ -86,7 +87,18 @@ for (const link of internalLinks) {
 }
 check('research card', articleSource.includes('/work/pi-rsi-harness'), 'missing local pi-rsi research card')
 
-const requiredRoutes = ['work', 'work/:slug']
+const archiveRepoUrls = [...archiveSource.matchAll(/url:\s*["'](https:\/\/github\.com\/PStarH\/[^"']+)["']/g)].map((match) => match[1])
+check('archive repository cards', archiveRepoUrls.length >= 30, `expected at least 30 GitHub repository cards, found ${archiveRepoUrls.length}`)
+check('archive page component', existsSync(join(root, 'src/components/project/landing/ProjectArchive.vue')), 'missing ProjectArchive.vue')
+check('archive route', routerSource.includes('path: "project"'), 'missing project archive route')
+
+const archiveInternalLinks = [...archiveSource.matchAll(/to:\s*["'](\/work\/[^"']+)["']/g)].map((match) => match[1])
+for (const link of archiveInternalLinks) {
+  const slug = link.replace('/work/', '')
+  check('archive internal link', slugs.includes(slug), `link ${link} has no matching slug`)
+}
+
+const requiredRoutes = ['work', 'work/:slug', 'path: "project"']
 for (const route of requiredRoutes) {
   check('router entry', routerSource.includes(route), `missing route ${route}`)
 }
