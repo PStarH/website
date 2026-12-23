@@ -18,7 +18,7 @@ const forbidden = [
   { label: 'private key block', pattern: /-----BEGIN [A-Z ]*PRIVATE KEY-----/ },
   { label: 'blocked review marker', pattern: /BLOCKED_PENDING_MANUAL_REVIEW/ }
 ]
-const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;')
 
 function check(label, ok, detail) {
   if (!ok) failures.push(`${label}: ${detail}`)

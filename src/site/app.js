@@ -998,6 +998,22 @@
 
     const SCRAPBOOK_ITEMS = [
       {
+        theme: 2, kindEn: "Blog · 21", kindZh: "站内长文 · 21",
+        titleEn: "An AI Agent Shouldn't Spend the Same Effort on Everything",
+        titleZh: "AI Agent 不应该为每件事花同样的力气",
+        descEn: "Separate permission from effort, scale verification to the cost of being wrong, and count human attention as a real expense.",
+        descZh: "权限与努力分开，验证按代价分配，人的注意力也要计入成本。",
+        url: "/blog/proportional-effort-for-agents/index.html"
+      },
+      {
+        theme: 0, kindEn: "Blog · 20", kindZh: "站内长文 · 20",
+        titleEn: "A Few Judgments on Where AI Technology Stands",
+        titleZh: "我对现阶段 AI 技术发展的几个判断",
+        descEn: "Foundation models, understanding intelligence, programming education, and what matters once implementation turns cheap.",
+        descZh: "基础模型、理解智能、编程教育，以及实现变便宜之后什么才更重要。",
+        url: "/blog/judgments-on-ai-progress/index.html"
+      },
+      {
         theme: 1, kindEn: "Blog · 19", kindZh: "站内长文 · 19",
         titleEn: "How AI Changed My Life",
         titleZh: "AI 是怎么改变我的生活的",
