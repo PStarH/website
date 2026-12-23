@@ -998,6 +998,30 @@
 
     const SCRAPBOOK_ITEMS = [
       {
+        theme: 1, kindEn: "Blog · 19", kindZh: "站内长文 · 19",
+        titleEn: "How AI Changed My Life",
+        titleZh: "AI 是怎么改变我的生活的",
+        descEn: "From desktop pets and a shouting penguin to how I learn — and why not every minute needs to be efficient.",
+        descZh: "从远程桌宠、喊 SIU 的企鹅，到学习方式的变化；以及为什么不必把每一分钟都变得高效。",
+        url: "/blog/how-ai-changed-my-life/index.html"
+      },
+      {
+        theme: 2, kindEn: "Blog · 18", kindZh: "站内长文 · 18",
+        titleEn: "If Technology Could Truly Liberate Us",
+        titleZh: "如果技术真的能够解放人",
+        descEn: "Productivity, the unknown, and why some things between people I still want to face myself.",
+        descZh: "生产力、未知性，以及有些人与人之间的事，我仍希望亲自面对。",
+        url: "/blog/if-technology-liberates/index.html"
+      },
+      {
+        theme: 0, kindEn: "Blog · 17", kindZh: "站内长文 · 17",
+        titleEn: "When Code Gets Easier to Write, What Is Worth Writing?",
+        titleZh: "当代码越来越容易写，什么才值得写？",
+        descEn: "When execution grows cheap, noticing that three clicks were never necessary becomes the scarce skill.",
+        descZh: "当实现成本不断下降，能意识到「原来那三次点击并不必要」反而成了稀缺的判断力。",
+        url: "/blog/what-is-worth-writing/index.html"
+      },
+      {
         theme: 1, kindEn: "Blog · 16", kindZh: "站内长文 · 16",
         titleEn: "Repairing a Network With an AI: 142 Outages, Five Controls, One PPPoE Boundary",
         titleZh: "让 AI 陪我修一次网：每 3 分 44 秒断 15 秒，最后定位到 PPPoE 会话",

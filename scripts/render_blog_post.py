@@ -187,15 +187,11 @@ def convert(md):
     return "\n".join(out)
 
 
-def render(slug):
-    post_path = os.path.join(BLOG_DIR, slug, "post.md")
-    out_path = os.path.join(BLOG_DIR, slug, "index.html")
-    if not os.path.exists(post_path):
-        raise SystemExit(f"missing {post_path}")
-    md = open(post_path, encoding="utf-8").read()
+def parse_post(path):
+    md = open(path, encoding="utf-8").read()
     lines = md.splitlines()
     if not lines or not lines[0].startswith("# "):
-        raise SystemExit(f"{post_path} must start with '# <title>'")
+        raise SystemExit(f"{path} must start with '# <title>'")
     title = lines[0][2:].strip()
     subtitle = ""
     for line in lines[1:8]:
@@ -209,8 +205,89 @@ def render(slug):
                 subtitle = strip_markdown(line)
                 break
     description = strip_markdown(subtitle or title)[:180]
-    body = convert("\n".join(lines[1:]))
-    doc = f"""<!DOCTYPE html>
+    return title, subtitle, description, convert("\n".join(lines[1:]))
+
+
+BILINGUAL_CSS = """
+  .lang-switch { display: inline-flex; gap: 6px; margin-top: .4rem; }
+  .lang-switch button { border: 1px solid var(--rule); background: transparent; color: var(--muted); padding: .25rem .7rem; border-radius: 999px; font: .78rem inherit; cursor: pointer; }
+  .lang-switch button.active { border-color: var(--accent); color: var(--accent); }
+  .lang-zh[hidden], .lang-en[hidden] { display: none; }
+"""
+
+BILINGUAL_JS = """
+<script>
+(function () {
+  var key = 'pwebsite_blog_lang';
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.lang-switch button'));
+  var zh = document.querySelector('.lang-zh');
+  var en = document.querySelector('.lang-en');
+  function setLang(lang) {
+    var useEn = lang === 'en';
+    if (zh) zh.hidden = useEn;
+    if (en) en.hidden = !useEn;
+    buttons.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-set-lang') === (useEn ? 'en' : 'zh')); });
+    try { localStorage.setItem(key, useEn ? 'en' : 'zh'); } catch (e) {}
+    document.documentElement.lang = useEn ? 'en' : 'zh-CN';
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); }); });
+  var initial = 'zh';
+  try { initial = localStorage.getItem(key) || 'zh'; } catch (e) {}
+  setLang(initial);
+})();
+</script>
+"""
+
+
+def render(slug):
+    post_path = os.path.join(BLOG_DIR, slug, "post.md")
+    en_path = os.path.join(BLOG_DIR, slug, "post.en.md")
+    out_path = os.path.join(BLOG_DIR, slug, "index.html")
+    if not os.path.exists(post_path):
+        raise SystemExit(f"missing {post_path}")
+    title, subtitle, description, body = parse_post(post_path)
+    extra_css = ""
+    if os.path.exists(en_path):
+        en_title, en_subtitle, _, en_body = parse_post(en_path)
+        extra_css = BILINGUAL_CSS
+        doc = f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{html.escape(description, quote=True)}">
+<title>{html.escape(title)} · {html.escape(en_title)}</title>
+<style>{CSS}{extra_css}</style>
+</head>
+<body>
+<header>
+  <p class="kicker">Field note · 中文 / English</p>
+  <div class="lang-switch" aria-label="Language / 语言">
+    <button type="button" data-set-lang="zh">中文</button>
+    <button type="button" data-set-lang="en">EN</button>
+  </div>
+</header>
+<main>
+  <article lang="zh-CN" class="lang-zh">
+  <h1>{html.escape(title)}</h1>
+  <p class="subtitle">{html.escape(subtitle)}</p>
+{body}
+  </article>
+  <article lang="en" class="lang-en" hidden>
+  <h1>{html.escape(en_title)}</h1>
+  <p class="subtitle">{html.escape(en_subtitle)}</p>
+{en_body}
+  </article>
+</main>
+<footer>
+  <p>来源、数字与边界见同目录 FACT_CHECK.md 与 sources.md；本文不含凭据或敏感标识。</p>
+</footer>
+{BILINGUAL_JS}
+</body>
+</html>
+"""
+    else:
+        doc = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">

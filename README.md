@@ -30,7 +30,8 @@ This is my personal website, built with Vue 3 and a modern frontend tech stack. 
 Each in-site blog post lives in `public/blog/<slug>/` with four files:
 
 - `post.md` — Markdown source; first line `# <title>`, optional bold subtitle on line 3.
-- `index.html` — generated from `post.md` (do not hand-edit).
+- `post.en.md` — optional English full translation; when present, `index.html` renders a clean 中文 / EN switch.
+- `index.html` — generated from `post.md` (+ `post.en.md`) (do not hand-edit).
 - `FACT_CHECK.md` — claim/evidence ledger, starts with `# FACT_CHECK`.
 - `sources.md` — source inventory, starts with `# Sources`.
 
